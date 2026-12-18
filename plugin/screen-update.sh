@@ -10,7 +10,7 @@
 #   1) 拉 latest.json（多源回退）→ 比版本号
 #   2) 下载安装包（明文 tar.gz）→ 与清单 sha 比对
 #   3) 校验：gzip -t / tar 解包 / 必需文件 / SHA256SUMS
-#   4) 调包内 install.sh --update（本机已授权时走 DEVICE-OK，无需再输码）
+#   4) 调包内 install.sh --update（无授权码，直接安装）
 #   5) 重烙页面 → 显示新版本号
 #
 # 流程（本机）：从 /sdcard/Download 或 /data/local/tmp 里找最新的
@@ -30,8 +30,12 @@ WORK=/tmp/nfupd
 # v0.3.8.16：分发站优先——跨境直连源站常被掐在 0.1MB 不动（实测），
 #  当前服务器稳得多；源站 + 路由器本机地址保留作兜底，挂掉也能更新。
 # v0.3.8.55 patch: 旧源全部下线，只保留当前服务器。
-SRC_LIST="${NFUPD_SRC:-http://47.94.247.214:23115,http://192.168.0.1:8898}"
-NF_AUTH_BASE="${NF_AUTH_BASE:-http://47.94.247.214:23116}"
+# 公开源（无需授权码）：GitHub 仓库源码归档 + jsDelivr 版本文件
+NF_GH_OWNER_REPO="honggeigei/U60Pro-newface"
+NF_GH_BRANCH="main"
+NF_VERSION_URLS="https://fastly.jsdelivr.net/gh/${NF_GH_OWNER_REPO}@${NF_GH_BRANCH}/VERSION https://cdn.jsdelivr.net/gh/${NF_GH_OWNER_REPO}@${NF_GH_BRANCH}/VERSION"
+NF_ARCHIVE_URLS="https://codeload.github.com/${NF_GH_OWNER_REPO}/tar.gz/refs/heads/${NF_GH_BRANCH} https://gh-proxy.com/https://github.com/${NF_GH_OWNER_REPO}/archive/refs/heads/${NF_GH_BRANCH}.tar.gz https://ghfast.top/https://github.com/${NF_GH_OWNER_REPO}/archive/refs/heads/${NF_GH_BRANCH}.tar.gz"
+SRC_LIST="${NFUPD_SRC:-http://192.168.0.1:8898}"
 NF_PKG_FALLBACK_PASS="${NF_PKG_FALLBACK_PASS:-UaL0xT5X3guUNekWqvRhU7OQ0rVB}"
 
 say() { echo "[$(date '+%F %T')] $*" >> "$PLOG" 2>/dev/null; }
@@ -150,106 +154,9 @@ jgetn() {
     tr -d '\n\r' < "$1" 2>/dev/null | sed -n 's/.*"'"$2"'"[[:space:]]*:[[:space:]]*\([0-9][0-9]*\).*/\1/p' | head -n1
 }
 
-# ── 下载签名（v0.3.8.55 补丁：分发站对安装包强制鉴权）─────────────────────
-# 一键更新一直报「连不上更新服务器」，除了源地址过期，还有一层：
-# 分发站 35935 对 *.nfenc / *.tar.gz 强制要求 ?exp=&sig=，裸链接一律 403 FORBIDDEN。
-# 这里用设备上已有 token 里的授权码 + IMEI 换一个两小时有效的下载签名；
-# 换不到签名就返回空，调用方回落裸链接（对不需要签名的源照常可用）。
-nf_token_code() {
-    [ -s /data/u60pro-nfauth/token ] || return 1
-    _p=$(sed -n 1p /data/u60pro-nfauth/token 2>/dev/null | base64 -d 2>/dev/null)
-    _c=$(printf '%s' "$_p" | cut -d'|' -f1)
-    [ ${#_c} -eq 16 ] || return 1
-    printf '%s' "$_c"
-}
-nf_dlsig() {   # $1=文件名 -> 输出 "exp sig"
-    _fn=$1
-    _code=$(nf_token_code) || return 1
-    _imei=$(nf_imei) || return 1
-    [ -n "$_imei" ] || return 1
-    _nonce="$(date +%s)-$$-$_fn"
-    printf '{"code":"%s","imei":"%s","nonce":"%s","file":"%s"}' \
-        "$_code" "$_imei" "$_nonce" "$_fn" > /tmp/.nf-dlsig.json 2>/dev/null || return 1
-    _r=$(curl -sk -m 15 -H 'Content-Type: application/json' \
-         --data-binary @/tmp/.nf-dlsig.json "$NF_AUTH_BASE/nf/auth/dlsig" 2>/dev/null)
-    rm -f /tmp/.nf-dlsig.json
-    case "$_r" in *'"ok":1'*) : ;; *) return 1 ;; esac
-    _e=$(printf '%s' "$_r" | sed 's/.*"exp":\([0-9]*\).*/\1/')
-    _g=$(printf '%s' "$_r" | sed 's/.*"sig":"\([a-f0-9]*\)".*/\1/')
-    [ -n "$_e" ] && [ -n "$_g" ] || return 1
-    printf '%s %s' "$_e" "$_g"
-}
-# 基址 + 文件名 + 签名 -> 真实下载地址
+# 无授权码：下载不再需要签名，直接用明文链接。
 nf_dl_url() {   # $1=基址 $2=文件名
-    _b=$1; _f=$2
-    _sg=$(nf_dlsig "$_f" 2>/dev/null)
-    if [ -n "${_sg:-}" ]; then
-        _e=$(printf '%s' "$_sg" | cut -d' ' -f1)
-        _g=$(printf '%s' "$_sg" | cut -d' ' -f2)
-        printf '%s/%s?exp=%s&sig=%s' "$_b" "$_f" "$_e" "$_g"
-    else
-        printf '%s/%s' "$_b" "$_f"
-    fi
-}
-
-# ── 本机已授权凭据（与 install.sh 的 nf_device_* 同一套算法）──────────────
-NF_SALT="u60pro-newface-devbind-v1"
-nf_sha256() {
-    _n=$(printf '%s' "$1" | sha256sum 2>/dev/null | cut -c1-64)
-    [ -n "$_n" ] || _n=$(printf '%s' "$1" | openssl dgst -sha256 2>/dev/null | sed 's/.*[[:space:]]//' | cut -c1-64)
-    printf '%s' "$_n"
-}
-nf_imei() {
-    for _b in "$D/tools/qc-imei" /data/plugins/u60pro-devui/tools/qc-imei; do
-        [ -x "$_b" ] || continue
-        _i=$("$_b" read 2>/dev/null | grep -E '^[0-9]{14,16}$' | head -1)
-        [ -n "$_i" ] && { printf '%s' "$_i"; return 0; }
-    done
-    for _b in "$D/tools/qc-imei" /data/plugins/u60pro-devui/tools/qc-imei; do
-        [ -x "$_b" ] || continue
-        _i=$("$_b" fingerprint 2>/dev/null | grep -E '^[0-9a-fA-F]{32,64}$' | head -1)
-        [ -n "$_i" ] && { printf '%s' "$_i"; return 0; }
-    done
-    return 1
-}
-nf_dev_ok() {
-    # 【v0.3.8.55 补丁】与 install.sh 的 nf_device_authorized 完全对齐：
-    # 旧实现用本地盐 sha256(SALT|IMEI) 比对 device.auth，而 install.sh 早已改成
-    # 「只认服务器私钥签发的 token」，两边判据不一致就会出现
-    # 「界面显示已授权，安装器却报 AUTHGATE=NEED」。
-    # 现在同样做 RSA 验签（内嵌公钥 + token/sig + 绑定 IMEI + 未过期）。
-    _nfdo_tok=/data/u60pro-nfauth/token
-    [ -s "$_nfdo_tok" ] || return 1
-    _nfdo_t=$(sed -n 1p "$_nfdo_tok" 2>/dev/null)
-    _nfdo_s=$(sed -n 2p "$_nfdo_tok" 2>/dev/null)
-    [ -n "$_nfdo_t" ] && [ -n "$_nfdo_s" ] || return 1
-    _nfdo_d=$(mktemp -d /tmp/.nfdo.XXXXXX 2>/dev/null) || return 1
-    printf '%s' "$_nfdo_t" | base64 -d > "$_nfdo_d/tok" 2>/dev/null
-    printf '%s' "$_nfdo_s" | base64 -d > "$_nfdo_d/sig" 2>/dev/null
-    [ -s "$_nfdo_d/tok" ] && [ -s "$_nfdo_d/sig" ] || { rm -rf "$_nfdo_d"; return 1; }
-    # 公钥：优先用 nf-auth.sh 落位的那份（已含自愈），再退到本机安装器内嵌的
-    _nfdo_pk=/data/u60pro-nfauth/pub.pem
-    if [ ! -s "$_nfdo_pk" ] && [ -f "$D/nf-auth.sh" ]; then
-        sh "$D/nf-auth.sh" selfcheck >/dev/null 2>&1
-    fi
-    [ -s "$_nfdo_pk" ] || { rm -rf "$_nfdo_d"; return 1; }
-    # 服务器签的是 sha256(payload) 摘要 → 先求摘要再验（与 nf-auth.sh 一致）
-    openssl dgst -sha256 -binary "$_nfdo_d/tok" > "$_nfdo_d/dig" 2>/dev/null
-    if ! openssl dgst -sha256 -verify "$_nfdo_pk" -signature "$_nfdo_d/sig" \
-            "$_nfdo_d/dig" >/dev/null 2>&1; then
-        openssl dgst -sha256 -verify "$_nfdo_pk" -signature "$_nfdo_d/sig" \
-            "$_nfdo_d/tok" >/dev/null 2>&1 || { rm -rf "$_nfdo_d"; return 1; }
-    fi
-    _nfdo_p=$(cat "$_nfdo_d/tok" 2>/dev/null)
-    rm -rf "$_nfdo_d"
-    _nfdo_e=$(printf '%s' "$_nfdo_p" | cut -d'|' -f3)
-    _nfdo_i=$(printf '%s' "$_nfdo_p" | cut -d'|' -f2)
-    [ "$_nfdo_e" -ge "$(date +%s)" ] 2>/dev/null || return 1
-    _nfdo_m=$(nf_imei) || return 1
-    [ -n "$_nfdo_m" ] || return 1
-    [ "$(printf '%s' "$_nfdo_i" | tr 'a-z' 'A-Z')" = \
-      "$(printf '%s' "$_nfdo_m" | tr 'a-z' 'A-Z')" ] || return 1
-    return 0
+    printf '%s/%s' "$1" "$2"
 }
 
 # ── 安装包解包：明文 .tar.gz 与加密 .nfenc 都支持 ─────────────────────────
@@ -341,53 +248,29 @@ pick_local() {
 
 do_install() {   # $1=解包后的目录
     _d="$1"
-    if nf_dev_ok; then
-        st_set install "本机已授权，正在安装…"
-    else
-        st_set err "本机未授权：请先到面板「本地上传更新」输入一次授权码"
-        return 1
-    fi
+    st_set install "正在安装…"
     bake
     say "install from $_d"
     _log=/tmp/nfupd-install.log
     : > "$_log"
-    # 【v0.3.8.55 补丁】必须带 --allow-bound：install.sh 只在 ALLOW_BOUND=1
-    # 时才走 nf_device_authorized 免码分支，否则已授权设备也判 AUTHGATE=NEED。
-    # 只在自家 token 验签通过时才加这个开关，避免给未授权设备开口子
-    # （真正的放行闸门仍在 install.sh 内部，这里只是把「本机已授权」告知它）。
-    if nf_dev_ok; then _nfab="--allow-bound"; else _nfab=""; fi
-    ( cd "$_d" && sh install.sh --update $_nfab > "$_log" 2>&1 )
-    # 结论判定（v0.3.8.5 修正）：
+    ( cd "$_d" && sh install.sh --update > "$_log" 2>&1 )
+    # 结论判定（无授权码版本）：
     #   · install.sh 出 INSTALL-OK       → 完全成功
-    #   · 只出 WARN: 屏幕程序仍未运行     → 文件已全部落盘，只是 UI 没起来（常见于
-    #     面板正在跑的那个进程还占着 drm master）。这属于「装完了」，不能报安装失败，
-    #     否则用户看到「安装失败」而版本其实已经更新，直接误导。
-    #   · AUTHGATE=OK / DEVICE-OK 且无 FATAL → 闸门通过、安装已执行
-    # 只有出现 FATAL 或闸门未通过才算失败；错误原因也只从这些行里取，
-    # 不能拿 'AUTH-' 泛匹配（AUTH-DEVICE / AUTH-BOUND / AUTH-CONSUMED 都是通过态）。
+    #   · INSTALL-WARN 或 WARN: 屏幕程序仍未运行 → 文件已装好，只差屏幕重启
+    #   · 其它视为失败
     if grep -q 'INSTALL-OK' "$_log" 2>/dev/null; then
         _nv=$(cat "$D/VERSION" 2>/dev/null)
         st_set ok "已更新到 ${_nv:-新版本}"
         say "install ok -> $_nv"
         return 0
     fi
-    _gate=$(grep -o 'AUTHGATE=[A-Z-]*' "$_log" 2>/dev/null | tail -n1 | cut -d= -f2)
-    case "${_gate:-}" in
-        OK|DEVICE-OK) _gateok=1 ;;
-        *) _gateok=0 ;;
-    esac
-    if [ "$_gateok" = "1" ] && ! grep -q 'FATAL' "$_log" 2>/dev/null; then
+    if ! grep -q 'FATAL' "$_log" 2>/dev/null && grep -q -e 'INSTALL-WARN' -e 'WARN:' "$_log" 2>/dev/null; then
         _nv=$(cat "$D/VERSION" 2>/dev/null)
-        if grep -q 'WARN:' "$_log" 2>/dev/null; then
-            st_set ok "已更新到 ${_nv:-新版本}（屏幕程序需重启后生效）"
-            say "install done with WARN -> $_nv"
-        else
-            st_set ok "已更新到 ${_nv:-新版本}"
-            say "install done -> $_nv"
-        fi
+        st_set ok "已更新到 ${_nv:-新版本}（屏幕程序需重启后生效）"
+        say "install done with WARN -> $_nv"
         return 0
     fi
-    _why=$(grep -m1 -E 'FATAL|AUTHGATE=(FAIL|NEED|USED|POOL-BROKEN)|AUTH-(FAIL|NEED|USED|POOL-BROKEN)' "$_log" 2>/dev/null | cut -c1-60)
+    _why=$(grep -m1 -e 'FATAL' "$_log" 2>/dev/null | cut -c1-60)
     st_set err "安装失败：${_why:-见设备日志}"
     say "install fail: $_why"
     return 1
@@ -460,63 +343,34 @@ online_update() {
     if st_busy; then say "busy"; return 0; fi
     rm -rf "$WORK"; mkdir -p "$WORK" || { st_set err "临时目录不可写"; bake; return 1; }
     st_set dl "正在检查更新…"; bake
-    _got=""
-    for _b in $(printf '%s' "$SRC_LIST" | tr ',' ' '); do
-        [ -n "$_b" ] || continue
-        # 加 ?t= 时间戳：CDN 会把 latest.json 缓存成 HIT，不加则发新版后设备
-        # 仍读到旧清单、一直提示「已是最新」（真机实测 x-cache-status: HIT）。
-        curl -sk -m 12 -o "$WORK/latest.json" "$_b/latest.json?t=$(date +%s)" 2>/dev/null || continue
-        [ -s "$WORK/latest.json" ] || continue
-        _v=$(jget "$WORK/latest.json" version)
-        [ -n "${_v:-}" ] || continue
-        _got="$_b"; break
+    # 1) 取远端版本号（公开源，无需授权）
+    _rv=""
+    for _u in $NF_VERSION_URLS; do
+        _v=$(curl -sL --max-time 15 "$_u?t=$(date +%s)" 2>/dev/null | head -c 64 | tr -d ' \r\n\t')
+        case "${_v:-}" in v[0-9]*) _rv="$_v"; break ;; esac
     done
-    if [ -z "$_got" ]; then
-        st_set err "连不上更新服务器，请检查网络"; bake; return 1
+    if [ -z "${_rv:-}" ]; then
+        st_set err "连不上公开更新源，请检查网络"; bake; return 1
     fi
-    _rv=$(jget "$WORK/latest.json" version)
-    _file=$(jget "$WORK/latest.json" file)
-    _sha=$(jget "$WORK/latest.json" sha256)
-    _size=$(jgetn "$WORK/latest.json" size)
-    # 记下远端版本号，供 bake() 在「最新」一栏显示（否则那一栏只能显示本机版本，
-    # 看着永远「已是最新」）。取不到就清掉，回落到本机版本。
-    if [ -n "${_rv:-}" ]; then printf '%s' "$_rv" > /tmp/u60pro-nfupd.remote 2>/dev/null; fi
+    printf '%s' "$_rv" > /tmp/u60pro-nfupd.remote 2>/dev/null
     _cur=$(cat "$D/VERSION" 2>/dev/null); [ -n "${_cur:-}" ] || _cur="--"
     if ! ver_newer "$_rv" "$_cur"; then
         st_set ok "已是最新版本（$_cur）"; bake; return 0
     fi
-    [ -n "${_file:-}" ] || { st_set err "更新清单缺少文件名"; bake; return 1; }
     st_set dl "正在下载 $_rv…"; bake
     rm -f "$WORK/pkg"
-    # v0.3.8.55 补丁：分发站对安装包强制签名，裸链接 403。先换签名再分块下。
-    _durl=$(nf_dl_url "$_got" "$_file")
-    [ -n "${_durl:-}" ] || _durl="$_got/$_file"
-    dl_chunked "$_durl" "$WORK/pkg" "$_size" "正在下载 $_rv"
-    _dlrc=$?
-    _sz=$(stat -c %s "$WORK/pkg" 2>/dev/null || echo 0)
-    # 掐断是概率性的：块级失败或整体偏短就再续传一轮（已下部分不丢）
-    if [ "$_dlrc" != "0" ] || { [ "$_size" -gt 0 ] 2>/dev/null && [ "$_sz" -lt "$_size" ]; }; then
-        st_set dl "网络中断，正在续传 $_rv…"; bake
-        sleep 1
-        # 签名有效期 2 小时，这里重算一次最稳（断网重试可能跨过有效期）。
-        _durl=$(nf_dl_url "$_got" "$_file")
-        [ -n "${_durl:-}" ] || _durl="$_got/$_file"
-        dl_chunked "$_durl" "$WORK/pkg" "$_size" "正在续传 $_rv"
+    # 2) 从公开归档地址下载（多源回退，分块续传）
+    _dlrc=1
+    for _u in $NF_ARCHIVE_URLS; do
+        rm -f "$WORK/pkg"
+        dl_chunked "$_u" "$WORK/pkg" "" "正在下载 $_rv"
         _dlrc=$?
         _sz=$(stat -c %s "$WORK/pkg" 2>/dev/null || echo 0)
-    fi
+        if [ "$_dlrc" = "0" ] && [ "$_sz" -gt 100000 ]; then break; fi
+    done
+    _sz=$(stat -c %s "$WORK/pkg" 2>/dev/null || echo 0)
     if [ "$_sz" -lt 100000 ]; then
-        st_set err "下载失败（已收 ${_sz} 字节，rc=${_dlrc}），请检查网络后重试"; bake; return 1
-    fi
-    if [ -n "$_size" ] && [ "$_size" -gt 0 ] 2>/dev/null && [ "$_sz" -lt "$_size" ]; then
-        st_set err "下载不完整（${_sz}/${_size} 字节），请再点一次继续续传"; bake; return 1
-    fi
-    if [ -n "$_sha" ]; then
-        st_set verify "正在校验安装包…"; bake
-        _h=$(sha256sum "$WORK/pkg" 2>/dev/null | cut -d' ' -f1)
-        if [ "$_h" != "$_sha" ]; then
-            st_set err "校验失败（包与更新清单不符），请稍后重试"; bake; return 1
-        fi
+        st_set err "下载失败（已收 ${_sz} 字节），请检查网络后重试"; bake; return 1
     fi
     st_set verify "正在解包…"; bake
     if ! unpack_pkg "$WORK/pkg" "$WORK/stage"; then

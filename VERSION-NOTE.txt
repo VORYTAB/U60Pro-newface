@@ -1,3 +1,26 @@
+U60Pro新面孔 v0.4.3（完全公开版 · 无授权码）
+
+本版重点：移除整套授权码机制，安装 / 更新 / 一键在线安装全部免授权码。
+- 安装器 install.sh：
+  · 删除发行码池（NF_CODEPOOL）、云端核销（nf_cloud_consume）、
+    本机绑定（nf_device_authorized / nf_device_bind）与 --check-auth 预检；
+  · 删除授权闸门 §0 与装机成功后的核销 / 绑定 / 自检逻辑；
+  · 删除 plugin/nf-auth.sh（授权运行时）及其下发 / 自检；
+  · 旧版面板传来的 --auth / --allow-bound / --require-code / --check-auth
+    参数保留兼容忽略，不报错。
+- 面板 u60pro-newface-panel.js：
+  · 本地上传更新去掉授权码输入框与提示，选包后直接校验并安装；
+  · 卸载范围去掉「彻底+清授权」档位与授权凭据清理；
+  · 删除依赖授权码的在线更新旧代码（无入口）。
+- 屏幕端更新桥 screen-update.sh：
+  · 去掉下载签名换取（dlsig）、本机授权判定（nf_dev_ok）与 DEVICE-OK 分支；
+  · 在线更新改为从公开 GitHub 仓库归档下载（codeload / gh-proxy / ghfast 多源回退），
+    版本号从 jsDelivr 读取，不再访问原授权服务器。
+- 一键在线安装插件 nf-install.js：
+  · 重写为公开源安装：读取 GitHub 仓库 VERSION，下载源码归档，校验解包后
+    运行 install.sh --update；不再有授权码输入、云端校验、下载签名或一机一码。
+- 加密包（.nfenc）仍可用内置发布口令解开，解开后照常过 gzip / tar / SHA256SUMS 校验。
+
 U60Pro新面孔 v0.4.2
 基线：v0.4.1（在线安装修复）
 

@@ -5,7 +5,7 @@
 在保留官方屏幕程序的前提下，通过脚本、静态页面与增量补丁给设备加上一整套新界面和工具：
 信号/流量监控、Wi-Fi 中继、广告拦截、内网穿透面板、Mihomo 控制、定时与能耗管理等等。
 
-- 版本：`v0.4.2`（见 [VERSION](VERSION)；变更记录见 [VERSION-NOTE.txt](VERSION-NOTE.txt)）
+- 版本：`v0.4.3`（见 [VERSION](VERSION)；变更记录见 [VERSION-NOTE.txt](VERSION-NOTE.txt)）
 - 许可证：MIT（见 [LICENSE](LICENSE)）
 - 目标设备：中兴 U60 Pro（`MU5250`，Android 侧无关，设备端为 OpenWrt 风格嵌入式 Linux）
 
@@ -18,13 +18,8 @@ sh install.sh                              # 安全安装 / 自动修复
 sh install.sh --status                     # 只打印诊断，不改动任何东西
 sh install.sh --diag                       # 导出完整诊断报告到 /sdcard/Download/
 sh install.sh --restore                    # 强制回滚到上次可用版本
-sh install.sh --auth=XXXX-XXXX-XXXX-XXXX   # 附带安装授权码
 sh install.sh --with-binary                # 同时替换屏幕二进制（默认不换，慎用）
 ```
-
-> 安装授权码：安装器内置了发行码池与云端核销闸门（`AUTHGATE=OK/FAIL/NEED/USED`）。
-> 未绑定的设备需要一枚未用过的授权码；已经绑定成功的设备后续更新自动免码。
-> 授权码不随本仓库分发，请向项目维护者获取。
 
 安装完成后，屏幕界面由 `plugin/start.sh` 拉起，`plugin/guard.sh` 负责看护：进程异常退出会重启，连续失败 3 次则交还厂商界面，避免黑屏。
 
@@ -53,7 +48,6 @@ sh install.sh --with-binary                # 同时替换屏幕二进制（默�
 | `guard.sh` / `start.sh` / `install-autostart.sh` | 启动、看护与自启动（`rc.local` 整段重建 + 语法自检） |
 | `screen-update.sh` / `srcupdate.sh` | 屏幕端一键更新与单源规则下载转换 |
 | `finddevice.sh` / `findreport.sh` | 查找设备与定位上报 |
-| `nf-auth.sh` | 本地授权状态自检（RSA 验签） |
 
 ### 工具与后台插件（`plugin/tools/`）
 
@@ -83,7 +77,6 @@ sh install.sh --with-binary                # 同时替换屏幕二进制（默�
 ## 已知限制
 
 - 需要 root 权限与设备端 `adb` 通道，不适用于非 U60 Pro 机型。
-- 安装需要授权码（云端核销），无码无法完成安装。
 - 部分功能依赖设备固件里存在的节点与命令（`ubus`、`qc-imei`、`datad` 等），
   换固件版本后可能失效。
 - 仓库中含预编译二进制（`plugin/u60pro-devui`、`plugin/datad/zwrt-datad` 等），

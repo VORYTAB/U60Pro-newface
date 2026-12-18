@@ -430,32 +430,6 @@ body #ua_overlay .ua-prog i{background:linear-gradient(90deg,#8be9fd,#5cc9e8);bo
     const b64e = s => btoa(unescape(encodeURIComponent(s)))
     const b64d = s => { try { return decodeURIComponent(escape(atob(String(s).trim()))) } catch (e) { return String(s) } }
     // 兼容解析 latest.json：服务器可能因上传/缓存问题存成 base64，自动检测并解码
-    const netupParseJson = (raw) => {
-        const t = String(raw || '').trim()
-        if (!t) return null
-        // 先直接试明文 JSON（兼容历史）
-        try {
-            const j = JSON.parse(t)
-            if (j && j.version) return j
-        } catch (e) {}
-        // 尝试从第一个 '{' 切片（兼容带 BOM/注释/前缀）
-        const bi = t.indexOf('{')
-        if (bi >= 0) {
-            try {
-                const j = JSON.parse(t.slice(bi))
-                if (j && j.version) return j
-            } catch (e) {}
-        }
-        // 尝试 base64 解码（服务器可能存成 base64 文本）
-        try {
-            const d = b64d(t)
-            if (d && /\{/.test(d)) {
-                const j = JSON.parse(d.slice(d.indexOf('{')))
-                if (j && j.version) return j
-            }
-        } catch (e) {}
-        return null
-    }
     const toast = (m, c) => { try { if (typeof createToast === 'function') createToast(m, c || ''); else console.log('[' + PLUGIN_NAME + ']', m) } catch (e) { console.log('[' + PLUGIN_NAME + ']', m) } }
 
     const sh = async (cmd, t) => {
@@ -570,42 +544,16 @@ body #ua_overlay .ua-prog i{background:linear-gradient(90deg,#8be9fd,#5cc9e8);bo
     }
     let S = {}, tab = 'dev', isOpen = false
     let job = null, timer = 0, sigTimer = 0, upBusy = false, mmBusy = false, atBusy = false
-    // 卸载范围：lite=只删新面孔本体（保留广告拦截/中继/凭据），
-    //          full=彻底（含中继引擎、拦截数据、注入插件、测速插件），
-    //          full-auth=彻底并清除本机授权凭据（重装需新授权码）
+    // 卸载范围：lite=只删新面孔本体（保留广告拦截/中继），
+    //          full=彻底（含中继引擎、拦截数据、注入插件、测速插件）
     let uninstScope = 'full'
-    // ── 本地上传更新：选包 → 弹密码框 → 校验通过才上传安装 ──
-    let pkgPanelOpen = false     // 密码输入区是否展开
-    let pkgPendingFile = null    // 已选中的文件（密码通过后才真正上传）
-    let pkgDevAuthorized = false // 本机是否已授权（一机一码，装过一次就永久有效）
-    /* 本机授权状态探测：只读 /data/u60pro-nfauth/device.auth 并比对 IMEI 签名，
-     * 与 install.sh 里 nf_device_authorized 的判定完全一致。
-     * 命中就说明这台设备已经用掉过一枚授权码，后续更新不必再输入。
-     * 【v0.3.8.27 修复】qc-imei 随插件目录一起被卸载删除后，必须还能取到设备标识，
-     * 否则「卸载 → 重装」会退化成必须输入授权码、而旧码又已被核销 ⇒ 死锁。
-     * 现在三级回退：包内 payload → 插件目录 → device.imei 缓存（卸载不删）。 */
-    const DEVICE_AUTH_CHK = `A=/data/u60pro-nfauth/device.auth; ` +
-      `[ -f "$A" ] || { echo DEVICE-AUTH=NO; exit 0; }; ` +
-      `S=$(sed -n 's/^sig=//p' "$A" 2>/dev/null | head -1); ` +
-      `C=$(sed -n 's/^code=//p' "$A" 2>/dev/null | head -1); ` +
-      `[ -n "$S" ] && [ -n "$C" ] || { echo DEVICE-AUTH=NO; exit 0; }; ` +
-      `I=""; for B in /tmp/nf-stage/plugin/tools/qc-imei ` +
-      `/data/plugins/u60pro-devui/tools/qc-imei ` +
-      `/data/ufi-tools/qualcomm-imei-one/qc-imei; do ` +
-      `[ -x "$B" ] || continue; ` +
-      `I=$("$B" read 2>/dev/null | grep -E '^[0-9]{14,16}$' | head -1); [ -n "$I" ] && break; done; ` +
-      `[ -n "$I" ] || { I=$(head -1 /data/u60pro-nfauth/device.imei 2>/dev/null | tr -d ' \r\n\t'); ` +
-      `case "$I" in ''|*[!0-9a-f]*) I="" ;; esac; }; ` +
-      `[ -n "$I" ] || { echo DEVICE-AUTH=NO; exit 0; }; ` +
-      `H=$(printf '%s' "u60pro-newface-devbind-v1|$I" | sha256sum | cut -d' ' -f1); ` +
-      `[ "$H" = "$S" ] || { echo DEVICE-AUTH=NO; exit 0; }; ` +
-      `grep -qF "$C" /data/u60pro-nfauth/used.sha256 2>/dev/null || { echo DEVICE-AUTH=NO; exit 0; }; ` +
-      `echo DEVICE-AUTH=OK`
+    // ── 本地上传更新：选包 → 校验通过才上传安装 ──
+    let pkgPanelOpen = false     // 兼容变量：新版本已不再询问任何口令
+    let pkgPendingFile = null    // 已选中的文件
     /* ── 共享安装主体：上传 → 解密(如为.nfenc) → 校验 → nohup install.sh → 轮询日志 ──
-     * 本地上传更新 / 在线更新 共用这一份，避免两套逻辑分叉。
-     * 授权码只由 install.sh 判（码池 + 一码一次；已授权设备 AUTHGATE=DEVICE-OK 免码）。
+     * 无授权码：包只做 gzip/tar/SHA256SUMS 完整性校验。
      * srcLabel 只用于把 toast 文案区分成「本地上传更新」/「在线更新」。 */
-    async function installPkgFile(f, typed, srcLabel) {
+    async function installPkgFile(f, srcLabel) {
         const tag = srcLabel || '本地上传更新'
         await sh('rm -rf /tmp/nf-up /tmp/nf-stage').catch(() => {})
         job = { kind: 'pkg', msg: '正在上传…', t: Date.now() }
@@ -623,21 +571,14 @@ body #ua_overlay .ua-prog i{background:linear-gradient(90deg,#8be9fd,#5cc9e8);bo
             job.msg = '正在校验…'
             await render()
             // 校验脚本：兼顾 .tar.gz 与 .nfenc（NFENC1 头 + AES-256-CBC 解密）
-            const AUXC = String(typed || '').replace(/[^0-9A-Fa-f]/g, '').toUpperCase()
+            // 无授权码：加密包用内置发布口令解开（与 screen-update.sh 一致），
+            // 解开后仍过 gzip / tar / SHA256SUMS 三重校验。
+            const NF_PKG_FALLBACK_PASS = 'UaL0xT5X3guUNekWqvRhU7OQ0rVB'
             const VF = `S=$(stat -c %s /tmp/nf-up/pkg.tar.gz 2>/dev/null || echo 0); [ "$S" -gt 100000 ] || { rm -rf /tmp/nf-up; echo rc=1; exit 1; }; ` +
                 `NFH=$(head -c 6 /tmp/nf-up/pkg.tar.gz 2>/dev/null); case "$NFH" in NFENC1) ` +
-                `rm -f /tmp/.nf-pkgpass; ` +
-                `PKAPI="http://47.94.247.214:23116/nf/auth/pkgkey"; ` +
-                `IM=$(cat /data/u60pro-nfauth/device.imei 2>/dev/null); ` +
-                `[ -n "$IM" ] || IM=$(/data/plugins/u60pro-devui/tools/qc-imei read 2>/dev/null); ` +
-                `if [ -n "${AUXC}" ] && [ -n "$IM" ]; then ` +
-                `NB=$(date +%s)$$; ` +
-                `RB=$(curl -sk -m 12 -H "Content-Type: application/json" --data-binary "{\"code\":\"${AUXC}\",\"imei\":\"$IM\",\"nonce\":\"$NB\"}" "$PKAPI" 2>/dev/null); ` +
-                `PP=$(printf %s "$RB" | sed -n "s/.*pkgpass.:.\\([^\"]*\\)\".*/\\1/p"); ` +
-                `[ -n "$PP" ] && printf %s "$PP" > /tmp/.nf-pkgpass; ` +
-                `fi; ` +
-                `PWS=$(cat /tmp/.nf-pkgpass 2>/dev/null); DEC=0; ` +
-                `for K in "$PWS"; do [ -n "$K" ] || continue; ` +
+                `PWS=$(grep -m1 '^NF_PKG_PASS=' /data/plugins/u60pro-devui/install.sh 2>/dev/null | cut -d= -f2- | tr -d "'"); ` +
+                `DEC=0; ` +
+                `for K in "$PWS" '${NF_PKG_FALLBACK_PASS}'; do [ -n "$K" ] || continue; ` +
                 `tail -c +8 /tmp/nf-up/pkg.tar.gz | openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -md sha256 -pass "pass:$K" > /tmp/nf-up/plain.tgz 2>/dev/null; ` +
                 `gzip -t /tmp/nf-up/plain.tgz 2>/dev/null && { DEC=1; break; }; done; ` +
                 `[ "$DEC" = 1 ] || { rm -rf /tmp/nf-up; echo rc=6; exit 6; }; mv -f /tmp/nf-up/plain.tgz /tmp/nf-up/pkg.tar.gz ;; esac; ` +
@@ -661,36 +602,9 @@ body #ua_overlay .ua-prog i{background:linear-gradient(90deg,#8be9fd,#5cc9e8);bo
             await render()
             // install.sh 中途会重启 ufi-tools 两次，同步等待必被 HTTP 断连打断，
             // 所以后台 nohup 跑、日志落盘，面板按 2 秒轮询读进度与最终结论。
-            const authSafe = String(typed || '').replace(/['"\\`$;|&<>()*?!#~]/g, '')
             const RUNDIR = '/tmp/nf-run'
-            const authArg = authSafe ? ` --auth='${authSafe}'` : ''
-            /* 【2026-11-16 修复 · 本机已授权却仍被要求输码】
-             *
-             * 现场故障：面板明确显示「本机已授权」，用户按提示留空，安装却报
-             *   「安装包没有收到授权码；本次未产生任何文件改动」。
-             *
-             * 原因：install.sh 的授权闸门要求「只有显式 --allow-bound 才认可
-             * 本机绑定凭据」，其初衷是堵住「留空/随便填也能装」的漏洞；而面板
-             * 三处调用（本地选包 / 本地选包旧路径 / 在线更新）从来不传这个参数。
-             * 于是界面说免码、安装器说必输，两边互相打脸。
-             *
-             * 修法：不放宽 install.sh 的安全策略（它仍然拒绝空码直装），而是让
-             * 面板在「本机凭据确实有效」时显式传 --allow-bound —— 这正是该参数
-             * 存在的意义。pkgDevAuthorized 由 DEVICE_AUTH_CHK 探测得到，判据是
-             * IMEI 签名匹配 且 核销码已在 used.sha256 账本里，与 install.sh 的
-             * nf_device_authorized 等价，不是「无条件放行」。
-             *
-             * 另外：用户真的填了码时也带上 --allow-bound，二者不冲突 —— 安装器
-             * 仍会先验码池与一码一次，只是不会再因为本机已绑定而误拒。 */
-            let authArg2 = authArg
-            try {
-                const devOk = await sh(DEVICE_AUTH_CHK, 15000)
-                const ok = /DEVICE-AUTH=OK/.test(String(devOk || ''))
-                pkgDevAuthorized = ok
-                if (ok) authArg2 = authArg + ' --allow-bound'
-            } catch (e0) {}
             await sh(`rm -rf ${RUNDIR}; mkdir -p ${RUNDIR}; : > ${RUNDIR}/install.log; ` +
-                     `cd /tmp/nf-stage && nohup sh install.sh --update${authArg2} ` +
+                     `cd /tmp/nf-stage && nohup sh install.sh --update ` +
                      `> ${RUNDIR}/install.log 2>&1 </dev/null & echo STARTED`, 30000)
             job.msg = '安装已启动，正在等待设备完成…'
             await render()
@@ -710,33 +624,13 @@ body #ua_overlay .ua-prog i{background:linear-gradient(90deg,#8be9fd,#5cc9e8);bo
                     job.msg = '服务正在重启，等待恢复…'
                     continue
                 }
-                // AUTHGATE 合法值：OK / DEVICE-OK / FAIL / NEED / USED / POOL-BROKEN。
-                // OK 与 DEVICE-OK 都是通过（DEVICE-OK = 本机已授权免码）。
-                if (/INSTALL-OK|FATAL:/.test(log)) break
-                if (/AUTHGATE=(?!OK\b|DEVICE-OK\b)/.test(log)) break
-                if (/AUTH-(FAIL|NEED|USED|POOL-BROKEN)/.test(log)) break
+                if (/INSTALL-OK|INSTALL-WARN|FATAL:/.test(log)) break
                 const sec = Math.round((Date.now() - t0) / 1000)
                 job.msg = `安装中…已等待 ${sec} 秒（服务会重启一次，属正常）`
                 const mEl = $('#nf_jmsg'); if (mEl) mEl.textContent = job.msg
                 if (Date.now() - t0 > 300000) break
             }
             const gateTxt = String(log || '')
-            const GATE_PASS = ['OK', 'DEVICE-OK']
-            const mGate = /AUTHGATE=([A-Z-]+)/.exec(gateTxt)
-            const mOld = /AUTH-(OK|FAIL|NEED|USED|POOL-BROKEN)/.exec(gateTxt)
-            const gateVerdict = mGate ? mGate[1] : (mOld ? mOld[1] : '')
-            if (gateVerdict && GATE_PASS.indexOf(gateVerdict) < 0) {
-                job = null
-                const whyGate = {
-                    'FAIL': '安装授权码无效（不在本批发行码池内，或输入不完整）',
-                    'USED': '该授权码已被使用过（一码一次），请换一枚未使用的',
-                    'NEED': '安装包没有收到授权码，请重新输入后再上传',
-                    'POOL-BROKEN': '安装包内的授权码池读不出来（包被改动或不完整），请重新下载正式包'
-                }
-                toast((whyGate[gateVerdict] || ('安装被授权码阻止（' + gateVerdict + '）')) + '，未产生任何文件改动', 'red')
-                await sh(`rm -rf ${RUNDIR} /tmp/nf-up /tmp/nf-stage`).catch(() => {})
-                await render(); return
-            }
             job = null
             await sh(`rm -rf ${RUNDIR} /tmp/nf-up /tmp/nf-stage`).catch(() => {})
             if (/INSTALL-OK/.test(gateTxt)) {
@@ -763,49 +657,6 @@ body #ua_overlay .ua-prog i{background:linear-gradient(90deg,#8be9fd,#5cc9e8);bo
     // 设备端通过 sh() 用 curl 拉取自建站点 latest.json 与安装包，
     // 下载到 /tmp/nf-net-up 后走与 pkg:go 相同校验+install.sh 流程。
     // ── 直连分发站：旧 CDN 已被其服务商拦截(未备案页)，改用当前服务器直连 IP + 高端口。
-    // ── v0.3.9.3 只保留唯一服务器 47.94.247.214 ──
-    // 旧宝塔与旧源站地址均已在源码树内清零：多源兜底看着稳，实际会在主源正常时
-    // 也把请求摊到已下线的地址上，表现为「偶发卡在 0%」和「下载到旧包」。
-    // 现在只有这一个源。
-    const NETUP_DIRECT = 'http://47.94.247.214:23115'   // 唯一分发站
-    const NETUP_BASE_DEF = 'http://47.94.247.214:23115'
-    // ── v0.3.8.3 多源：支持主源 + 多个镜像，逗号分隔，主源失败自动切下一个 ──
-    // 用户可在「更新源」框里覆盖，存 localStorage nf_netup_bases
-    let netupBases = (() => {
-        try {
-            const v = localStorage.getItem('nf_netup_bases')
-            const arr = String(v || '').split(/[,;\n]/).map(s => s.trim()).filter(s => /^https?:\/\//.test(s)).map(s => s.replace(/\/+$/, ''))
-            if (arr.length) return arr
-        } catch (e) {}
-        return [NETUP_DIRECT, NETUP_BASE_DEF]
-    })()
-    // 兼容旧单源键 nf_netup_base：若用户此前配过单源，合并进多源列表（去重）
-    try {
-        const oldV = localStorage.getItem('nf_netup_base')
-        if (oldV && /^https?:\/\//.test(oldV)) {
-            const oldB = oldV.replace(/\/+$/, '')
-            if (netupBases.indexOf(oldB) < 0) netupBases.unshift(oldB)
-        }
-    } catch (e) {}
-    const NETUP_BASE = () => netupBases[0]      // 当前活动源（默认第一个，失败时回退）
-    const NETUP_JSON = () => NETUP_BASE() + '/latest.json'
-    // 依次探测各源的可达性：返回第一个能拿到 latest.json 的源（带短超时，主源慢则切镜像）
-    async function netupPick() {
-        const tried = []
-        for (const b of netupBases) {
-            tried.push(b)
-            try {
-                const raw = String(await sh(`curl -s -m 12 '${b}/latest.json?t='$(date +%s) | head -c 6000`, 16000) || '')
-                const jj = netupParseJson(raw)
-                if (jj && jj.version) return b
-            } catch (e) {}
-        }
-        return netupBases[0]   // 都不可达则回退主源（下载时再报错）
-    }
-    let netupBusy = false        // 在线更新进行中（检测/下载/安装）
-    let netupInfo = null         // latest.json 解析结果 {version,file,size,sha256,date,notes}
-    let netupAuth = ''           // 在线更新授权码（本机已授权则免码）
-    let netupAuthorized = false  // 本机已授权（一机一码，装过一次免码）
     // 多次点一级/二级 tab 时，旧的异步 shell 请求可能晚于新请求返回；序号令旧请求
     // 只能丢弃结果，不能把新页重新渲染回上一页（之前表现为「点了节点仍停在总览」）。
     let refreshSeq = 0
@@ -991,7 +842,7 @@ i=0; while [ $i -lt 10 ]; do sleep 1; i=$((i+1)); for p in /proc/[0-9]*; do read
     const uninstallScript = () => `SC=${uninstScope}; #!/bin/sh
 #!/bin/sh
 # U60Pro新面孔 卸载（面板注入，BusyBox ash 兼容）
-# SC = lite（仅新面孔） | full（彻底） | full-auth（彻底 + 清本机授权凭据）
+# SC = lite（仅新面孔） | full（彻底）
 W=/tmp/u60-nf-uninst
 D=${D}
 RP=${RP}
@@ -1256,26 +1107,6 @@ if [ "$SC" != "lite" ]; then
     rm -rf /data/local/tmp/nfupd 2>/dev/null
     rm -rf /data/u60pro /data/ui 2>/dev/null
     say "随装的测速插件 / 备份 / 安装包残留已清理"
-fi
-
-# 9. 本机授权凭据
-if [ "$SC" = "full-auth" ]; then
-    step "正在清除本机授权凭据"
-    rm -rf /data/u60pro-nfauth 2>/dev/null
-    say "授权凭据已删除（重装需新授权码）"
-else
-    # 【v0.3.8.27】保留凭据时，顺手把设备标识缓存补上（老版本装机没有这份缓存）。
-    # 没有它，卸载后 qc-imei 随目录消失 → 重装验不出本机 → 旧码又已核销 ⇒ 锁死。
-    if [ ! -s /data/u60pro-nfauth/device.imei ] && [ -x "$D/tools/qc-imei" ]; then
-        _un_im=$("$D/tools/qc-imei" read 2>/dev/null | grep -E '^[0-9]{14,16}$' | head -1)
-        [ -n "$_un_im" ] || _un_im=$("$D/tools/qc-imei" fingerprint 2>/dev/null | grep -E '^[0-9a-f]{32,}$' | head -1)
-        if [ -n "$_un_im" ] && [ -d /data/u60pro-nfauth ]; then
-            printf '%s\n' "$_un_im" > /data/u60pro-nfauth/device.imei 2>/dev/null \
-                && chmod 600 /data/u60pro-nfauth/device.imei 2>/dev/null
-            say "已补记设备标识缓存（卸载重装可继续免码）"
-        fi
-    fi
-    step "保留本机授权凭据"
 fi
 
 # 10. 残留自检：把还剩下的东西明确列出来（有就是没清干净，别让用户猜）
@@ -1717,7 +1548,6 @@ true`
   <div class="nf-row" style="margin-top:10px"><span>卸载范围</span><div class="nf-seg">
     <button data-a="scope:lite" class="${uninstScope === 'lite' ? 'on' : ''}" ${job ? 'disabled' : ''}>仅新面孔</button>
     <button data-a="scope:full" class="${uninstScope === 'full' ? 'on' : ''}" ${job ? 'disabled' : ''}>彻底</button>
-    <button data-a="scope:full-auth" class="${uninstScope === 'full-auth' ? 'on' : ''}" ${job ? 'disabled' : ''}>彻底+清授权</button>
   </div></div>
   ${job && job.kind !== 'pkg' ? `<div class="nf-bar"><i id="nf_jbar" style="width:0"></i></div><div class="nf-msg" id="nf_jmsg">${esc(job.msg)}</div>` : ''}
 </div>
@@ -1727,18 +1557,8 @@ true`
     <button class="pri" data-a="pkg:upload" ${job ? 'disabled' : ''}>选择压缩包并更新</button>
   </div>
   <input type="file" id="nf_pkg_file" accept=".tar.gz,.nfenc,application/gzip,application/octet-stream" style="display:none">
-  ${pkgPanelOpen ? `
-  <div class="nf-gate">
-    <div class="nf-gate-hd">安装授权码</div>
-    <input class="nf-input nf-gate-inp" id="nf_pkg_pass" type="password" autocomplete="off" spellcheck="false" placeholder="请输入安装授权码" value="" data-a="pkg:pass">
-    <div class="nf-note" id="nf_pkg_gate_msg">已选择：<b>${esc(pkgPendingName)}</b>（${esc(pkgPendingSize)}）· 每台设备只需输入一次，之后同机更新自动跳过。</div>
-    <div class="nf-btns">
-      <button class="pri" data-a="pkg:go">上传并安装</button>
-      <button data-a="pkg:cancel">取消</button>
-    </div>
-  </div>` : ''}
   ${job && job.kind === 'pkg' ? `<div class="nf-bar"><i id="nf_jbar" style="width:0"></i></div><div class="nf-msg" id="nf_jmsg">${esc(job.msg)}</div>` : ''}
-  <div class="nf-note">需 <b>install.sh + plugin/ + SHA256SUMS</b> 结构的 .tar.gz 或 .nfenc 加密包；选包后输入授权码，三重校验通过才替换安装。</div>
+  <div class="nf-note">需 <b>install.sh + plugin/ + SHA256SUMS</b> 结构的 .tar.gz 或 .nfenc 加密包；选包后自动校验并替换安装，无需授权码。</div>
 </div>`
     }
 
@@ -2855,11 +2675,6 @@ echo SETOK`, 20000)
 
     const rootEl = $('#KANO_NF')
     rootEl.addEventListener('input', ev => {
-        // 安装密码输入框：只同步状态，不重渲染（重渲染会打断输入）
-        const pEl = ev.target && ev.target.closest ? ev.target.closest('[data-a="pkg:pass"]') : null
-        if (pEl) { pkgInput = pEl.value || ''; return }
-        const nEl = ev.target && ev.target.closest ? ev.target.closest('[data-a="netup:pass"]') : null
-        if (nEl) { netupAuth = nEl.value || ''; return }
         const el = ev.target && ev.target.closest ? ev.target.closest('[data-a="ywconn:filter"]') : null
         if (!el) return
         YW.connFilter = el.value || ''
@@ -2915,7 +2730,7 @@ echo SETOK`, 20000)
                 toast(a === 'boot:off' ? '已关闭开机自启' : '已开启开机自启', 'green')
                 return refresh()
             }
-            if (a === 'scope:lite' || a === 'scope:full' || a === 'scope:full-auth') {
+            if (a === 'scope:lite' || a === 'scope:full') {
                 uninstScope = a.slice(6)
                 return render()
             }
@@ -2923,8 +2738,7 @@ echo SETOK`, 20000)
                 if (a === 'uninstall') {
                     const SCOPE_TXT = {
                         lite: '仅新面孔：删屏幕程序与后台注入，保留广告拦截、Wi-Fi 中继、云控/OTA 屏蔽、本机授权凭据',
-                        full: '彻底：屏幕程序 + 广告拦截规则与数据 + Wi-Fi 中继引擎 + 注入插件 + 测速插件 + 云控/OTA 屏蔽 + 全部临时残留',
-                        'full-auth': '彻底 + 清除本机授权凭据（重装需要一枚新的授权码）'
+                        full: '彻底：屏幕程序 + 广告拦截规则与数据 + Wi-Fi 中继引擎 + 注入插件 + 测速插件 + 云控/OTA 屏蔽 + 全部临时残留'
                     }[uninstScope]
                     if (!confirm('确认卸载 U60Pro新面孔？\n范围：' + SCOPE_TXT + '\n屏幕恢复系统桌面，操作不可撤销。')) return
                 }
@@ -2943,21 +2757,17 @@ echo SETOK`, 20000)
             }
             if (a.startsWith('font:')) { await fontAction(a.slice(5)); return }
             if (a.startsWith('ring:')) { await ringAction(a.slice(5)); return }
-            if (a === 'pkg:pass') return   // 密码框自身：点击/聚焦不做任何事，避免打断输入
-            if (a === 'netup:pass') return  // 在线更新授权码输入框：不拦截
-            if (a === 'netup:check') { await netupCheck(); return }
-            if (a === 'netup:install') { await netupInstall(); return }
 
             if (a === 'pkg:cancel') {
                 // 取消：清掉待上传文件与密码，不上传任何东西
                 pkgPanelOpen = false; pkgPendingFile = null
-                pkgPendingName = ''; pkgPendingSize = ''; pkgInput = ''
+                pkgPendingName = ''; pkgPendingSize = ''
                 const fi0 = document.getElementById('nf_pkg_file'); if (fi0) fi0.value = ''
                 return render()
             }
 
             if (a === 'pkg:upload') {
-                // 第一步：只选包，不做任何 shell 操作；选完才展开授权码输入区
+                // 选包 → 直接进入共享安装流程（无授权码）
                 const fi = document.getElementById('nf_pkg_file')
                 if (!fi) return
                 fi.value = ''
@@ -2966,398 +2776,29 @@ echo SETOK`, 20000)
                     if (!f) return
                     if (!/\.(tar\.gz|nfenc)$/i.test(f.name)) return toast('请选择 .tar.gz 或 .nfenc 安装包', 'red')
                     if (f.size < 100000 || f.size > 120 * 1048576) return toast('包大小异常（' + fsz(f.size) + '），合法包约 5-30 MB', 'red')
-                    // 只存起来，等用户填好授权码再上传
                     pkgPendingFile = f
                     pkgPendingName = f.name
                     pkgPendingSize = fsz(f.size)
-                    // 先问一下本机是否已经授权过（一机一码 · 一次输入永久有效）。
-                    // 已授权就直接进安装，不再弹授权码输入区。
-                    pkgDevAuthorized = false
-                    try {
-                        const chk = await sh(DEVICE_AUTH_CHK, 20000)
-                        pkgDevAuthorized = /DEVICE-AUTH=OK/.test(String(chk || ''))
-                    } catch (e) { pkgDevAuthorized = false }
-                    if (pkgDevAuthorized) {
-                        // 【v0.3.8.22 修复】原代码先 pkgPanelOpen=false 再 render()，
-                        // 而 pkg:go 按钮只在 ${pkgPanelOpen ? ...} 块里渲染 —— 此时按钮已不在 DOM，
-                        // querySelector 返回 null，click() 静默失败，表现为「已授权设备选完包什么也没发生」。
-                        // 改为直接调共享安装主体 installPkgFile（与源码版同一份逻辑），不再依赖按钮。
-                        pkgPanelOpen = false
-                        pkgInput = ''
-                        const f0 = pkgPendingFile
-                        pkgPendingFile = null
-                        pkgPendingName = ''
-                        pkgPendingSize = ''
-                        await render()
-                        toast('本机已授权，直接开始安装（无需再次输入授权码）', 'green')
-                        return installPkgFile(f0, '', '本地上传更新')
-                    }
-                    pkgPanelOpen = true
-                    pkgInput = ''
-                    const inp = document.getElementById('nf_pkg_pass'); if (inp) inp.value = ''
+                    pkgPanelOpen = false
+                    const f0 = f
+                    pkgPendingFile = null
+                    pkgPendingName = ''
+                    pkgPendingSize = ''
                     await render()
-                    const p2 = document.getElementById('nf_pkg_pass'); if (p2) { try { p2.focus() } catch (e) {} }
+                    return installPkgFile(f0, '本地上传更新')
                 }
                 fi.click()
                 return
             }
 
             if (a === 'pkg:go') {
-                // 第二步：把授权码原样交给安装包（install.sh --auth=…）由它来判。
-                // 面板这里不做任何本地派生/比对 —— 唯一的一层校验（码池 + 一码一次核销）在包里。
-                const inp = document.getElementById('nf_pkg_pass')
-                const typed = String((inp ? inp.value : pkgInput) || '').trim()
+                // 兼容旧模板残留按钮：只要有选中的包就直接安装，不再索要任何口令
                 if (!pkgPendingFile) return toast('请先选择安装包', 'red')
-                if (!typed && !pkgDevAuthorized) {
-                    toast('请输入安装授权码', 'red')
-                    if (inp) { try { inp.focus() } catch (e) {} }
-                    return
-                }
                 const f = pkgPendingFile
                 pkgPanelOpen = false; pkgPendingFile = null
-                pkgPendingName = ''; pkgPendingSize = ''; pkgInput = ''
-                await sh('rm -rf /tmp/nf-up /tmp/nf-stage').catch(() => {})
-                job = { kind: 'pkg', msg: '正在上传…', t: Date.now() }
+                pkgPendingName = ''; pkgPendingSize = ''
                 await render()
-                try {
-                    const b64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej(new Error('文件读取失败')); r.readAsDataURL(f) })
-                    if (!b64) throw new Error('文件内容为空')
-                    const CHUNK = 50000
-                    for (let o = 0; o < b64.length; o += CHUNK) {
-                        const part = b64.slice(o, o + CHUNK)
-                        await sh(`mkdir -p /tmp/nf-up; printf '%s' '${part}' | base64 -d >> /tmp/nf-up/pkg.tar.gz || exit 1; echo OK`, 60000)
-                        job.msg = '正在上传 ' + Math.min(100, Math.round(o * 100 / b64.length)) + '%'
-                        if (o % (CHUNK * 4) === 0) await render()
-                    }
-                    job.msg = '正在校验…'
-                    await render()
-                    try {
-                        await sh(`S=$(stat -c %s /tmp/nf-up/pkg.tar.gz 2>/dev/null || echo 0); [ "$S" -gt 100000 ] || { rm -rf /tmp/nf-up; echo rc=1; exit 1; }; NFH=$(head -c 6 /tmp/nf-up/pkg.tar.gz 2>/dev/null); case "$NFH" in NFENC1) PWS=$(cat /tmp/.nf-pkgpass 2>/dev/null); DEC=0; for K in "$PWS"; do [ -n "$K" ] || continue; tail -c +8 /tmp/nf-up/pkg.tar.gz | openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -md sha256 -pass "pass:$K" > /tmp/nf-up/plain.tgz 2>/dev/null; gzip -t /tmp/nf-up/plain.tgz 2>/dev/null && { DEC=1; break; }; done; [ "$DEC" = 1 ] || { rm -rf /tmp/nf-up; echo rc=6; exit 6; }; mv -f /tmp/nf-up/plain.tgz /tmp/nf-up/pkg.tar.gz ;; esac; gzip -t /tmp/nf-up/pkg.tar.gz || { rm -rf /tmp/nf-up; echo rc=2; exit 2; }; rm -rf /tmp/nf-stage; mkdir -p /tmp/nf-stage; tar -xzf /tmp/nf-up/pkg.tar.gz -C /tmp/nf-stage || { rm -rf /tmp/nf-up /tmp/nf-stage; echo rc=3; exit 3; }; TOP=$(ls /tmp/nf-stage | head -1); [ -d /tmp/nf-stage/$TOP ] && { mv /tmp/nf-stage/$TOP/* /tmp/nf-stage/; rmdir /tmp/nf-stage/$TOP 2>/dev/null; }; [ -f /tmp/nf-stage/install.sh ] && [ -f /tmp/nf-stage/plugin/u60pro-devui ] || { rm -rf /tmp/nf-up /tmp/nf-stage; echo rc=4; exit 4; }; if [ -f /tmp/nf-stage/SHA256SUMS ]; then cd /tmp/nf-stage; BAD=0; while read -r H F; do [ -n "$H" ] || continue; FF=$(echo "$F" | sed 's/^\*//; s|^\./||'); [ -f "$FF" ] || continue; A=$(sha256sum "$FF" 2>/dev/null | cut -d' ' -f1); [ "$A" = "$H" ] || { BAD=1; break; }; done < SHA256SUMS; cd /; [ "$BAD" = 0 ] || { rm -rf /tmp/nf-up /tmp/nf-stage; echo rc=5; exit 5; }; fi; echo CHECK-OK`, 120000)
-                    } catch (ve) {
-                        const cm = ve.message.match(/rc=(\d+)/) || ve.message.match(/(\d+)\s*$/) || []
-                        const code = cm ? +cm[1] : 0
-                        const why = { 1: '包过小', 2: 'gzip 校验失败（包损坏）', 3: 'tar 解包失败', 4: '缺 install.sh / SHA256SUMS / plugin/u60pro-devui', 5: 'SHA256SUMS 校验失败（内容被改动）', 6: '加密包无法解开（本机安装器口令不可用或包损坏）' }[code] || ve.message
-                        throw new Error('校验失败：' + why)
-                    }
-                    job.msg = '校验通过，正在安装…'
-                    await render()
-                    // ── v0.3.3 修复：install.sh 中途会重启 ufi-tools 两次，同步等待
-                    //    必然被 HTTP 断连打断，旧代码把它当成"命令已发出、状态未知"
-                    //    弹橘色提示。现在改成：后台 nohup 跑，日志落盘，
-                    //    面板按 1 秒轮询读 install.log 的进度与最终结论。
-                    //    这样既不再弹假告警，也能拿到真实的授权码判定与安装结果。
-                    const authSafe = typed.replace(/['"\\`$;|&<>()*?!#~]/g, '')
-                    const RUNDIR = '/tmp/nf-run'
-                    /* 【2026-11-16 修复】同 installPkgFile：本机凭据有效时显式
-                     * --allow-bound，否则面板说免码、install.sh 说必输（现场故障：
-                     * 「安装包没有收到授权码」）。判据仍是 IMEI 签名 + 账本核销，
-                     * 不是无条件放行。 */
-                    let boundArg = ''
-                    try {
-                        const devOk2 = await sh(DEVICE_AUTH_CHK, 15000)
-                        if (/DEVICE-AUTH=OK/.test(String(devOk2 || ''))) boundArg = ' --allow-bound'
-                    } catch (e1) {}
-                    await sh(`rm -rf ${RUNDIR}; mkdir -p ${RUNDIR}; : > ${RUNDIR}/install.log; ` +
-                             `cd /tmp/nf-stage && nohup sh install.sh --update --auth='${authSafe}'${boundArg} ` +
-                             `> ${RUNDIR}/install.log 2>&1 </dev/null & echo STARTED`, 30000)
-                    job.msg = '安装已启动，正在等待设备完成…'
-                    await render()
-                    // 轮询日志：直到出现 INSTALL-OK / FATAL / AUTHGATE=非OK，或超时 5 分钟。
-                    // 每次读都做断连兜底——服务重启时读不到属正常，下一轮继续。
-                    let log = ''
-                    const t0 = Date.now()
-                    for (;;) {
-                        await new Promise(r => setTimeout(r, 2000))
-                        try {
-                            // 【v0.3.8.39 修复 · 装完了秒数还在跳】
-                            // 本地上传这条路径原来只读 /tmp/nf-run/install.log。
-                            // 但 install.sh 中段会 `service.sh restart` 重启 ufi-tools，
-                            // /tmp 一并被清 → 日志消失 → 面板永远读不到 INSTALL-OK，
-                            // 于是「已等待 N 秒」一路数到 300 秒超时才停，用户看到的就是
-                            // 明明装完了、屏幕也重启了，面板还在数秒。
-                            // install.sh 每个终态都会额外写一份持久结果
-                            // /data/plugins/u60pro-devui/.nf-install-result（不在 /tmp），
-                            // 这里和另一条安装路径一样把它一起读回来，任一命中即结束。
-                            const nfR = String(await sh(`cat /data/plugins/u60pro-devui/.nf-install-result 2>/dev/null`, 15000) || '').trim()
-                            log = String(await sh(`cat ${RUNDIR}/install.log 2>/dev/null | tail -c 4000`, 15000) || '')
-                            // 刚启动的 3 秒内不认持久结果：install.sh 是异步拉起的，
-                            // 它跑起来后才清上一轮的 .nf-install-result，
-                            // 这中间读到残留会把「上一轮的 INSTALL-OK」当成这一轮的结论。
-                            if (nfR && Date.now() - t0 > 3000) log += '\n' + nfR
-                        } catch (e1) {
-                            // 服务正在重启，读不到日志；保持 job 继续等
-                            if (Date.now() - t0 > 300000) break
-                            job.msg = '服务正在重启，等待恢复…'
-                            continue
-                        }
-                        // 只在「真正有结论」时跳出。注意 AUTHGATE 的合法值是 OK / DEVICE-OK / FAIL /
-                        // NEED / USED / POOL-BROKEN，其中 OK 和 DEVICE-OK 都是通过 —— 旧写法
-                        // /AUTHGATE=(?!OK)/ 会匹配到 DEVICE-OK（"D" 不是 "O"），安装才刚开始就被
-                        // 判成被阻止，这是「安装被授权码阻止（DEVICE-OK）」的直接成因。
-                        if (/INSTALL-OK|FATAL:|AUTH-BOUND|AUTH-CONSUMED/.test(log)) break
-                        if (/AUTHGATE=(?!OK\b|DEVICE-OK\b)/.test(log)) break
-                        if (/AUTH-(FAIL|NEED|USED|POOL-BROKEN)/.test(log)) break
-                        const sec = Math.round((Date.now() - t0) / 1000)
-                        job.msg = `安装中…已等待 ${sec} 秒（服务会重启一次，属正常）`
-                        const mEl = $('#nf_jmsg'); if (mEl) mEl.textContent = job.msg
-                        if (Date.now() - t0 > 300000) break
-                    }
-                    const out = log
-                    // 安装包返回的授权码结论（唯一的一层校验就在那里，js 只翻译成人话）
-                    const gateTxt = String(out || '')
-                    // 闸门结论只有这几个是「通过」：OK（新码校验通过）、DEVICE-OK（本机已授权的
-                    // 免码放行）。v0.3.3 修复：上一版只认 'OK'，把 DEVICE-OK 当成失败，
-                    // 于是已授权设备每次更新都会弹「安装被授权码阻止（DEVICE-OK）」的假告警，
-                    // 而实际上安装是完全成功跑完的。
-                    const GATE_PASS = ['OK', 'DEVICE-OK']
-                    const mGate = /AUTHGATE=([A-Z-]+)/.exec(gateTxt)
-                    const mOld = /AUTH-(OK|FAIL|NEED|USED|POOL-BROKEN)/.exec(gateTxt)
-                    const gateVerdict = mGate ? mGate[1] : (mOld ? mOld[1] : '')
-                    if (gateVerdict && GATE_PASS.indexOf(gateVerdict) < 0) {
-                        job = null
-                        const whyGate = {
-                            'FAIL': '安装授权码无效（不在本批发行码池内，或输入不完整）',
-                            'USED': '该授权码已被使用过（一码一次），请换一枚未使用的',
-                            'NEED': '安装包没有收到授权码，请重新输入后再上传',
-                            'POOL-BROKEN': '安装包内的授权码池读不出来（包被改动或不完整），请重新下载正式包'
-                        }
-                        toast((whyGate[gateVerdict] || ('安装被授权码阻止（' + gateVerdict + '）')) + '，未产生任何文件改动', 'red')
-                        await sh(`rm -rf ${RUNDIR} /tmp/nf-up /tmp/nf-stage`).catch(() => {})
-                        await render(); return
-                    }
-                    job = null
-                    await sh(`rm -rf ${RUNDIR} /tmp/nf-up /tmp/nf-stage`).catch(() => {})
-                    if (/INSTALL-OK/.test(gateTxt)) {
-                        toast('本地上传更新完成，屏幕程序已重启', 'green')
-                    } else if (/FATAL:/.test(gateTxt)) {
-                        const mf = /FATAL:\s*(.+)/.exec(gateTxt)
-                        toast('安装失败：' + (mf ? mf[1] : '未知原因') + '（详见设备 /tmp/u60pro-panel-stage 日志）', 'red')
-                    } else if (/WARN:/.test(gateTxt)) {
-                        toast('安装已完成，但屏幕程序未起来。可在「离线重装」再试一次', 'orange')
-                    } else {
-                        toast('安装已提交，设备正在后台完成，请稍后刷新页面确认版本', 'orange')
-                    }
-                } catch (e) {
-                    await sh('rm -rf /tmp/nf-run /tmp/nf-up /tmp/nf-stage').catch(() => {})
-                    job = null
-                    toast('上传更新失败：' + e.message, 'red')
-                }
-                await render(); return refresh()
-            }
-            /* ── 在线更新：检测 / 一键下载并安装（自建静态源）── */
-            async function netupCheck() {
-                netupBusy = '正在检测远端版本…'
-                await render()
-                try {
-                    // 多源回退：依次尝试各源，取第一个返回有效 latest.json 的源作为活动源
-                    let got = null
-                    let gotRaw = ''
-                    let lastErr = ''
-                    for (const b of netupBases) {
-                        try {
-                            const raw = String(await sh(`curl -s -m 12 '${b}/latest.json?t='$(date +%s) | head -c 6000`, 16000) || '')
-                            let jj = null
-                            try { jj = netupParseJson(raw) } catch (e) {}
-                            if (jj && jj.version) {
-                                got = jj; gotRaw = raw
-                                // 把可达的源提到活动源首位（下次下载直接用这个源）
-                                const bi = netupBases.indexOf(b)
-                                if (bi > 0) { netupBases.splice(bi, 1); netupBases.unshift(b) }
-                                break
-                            }
-                            lastErr = '源无有效数据'
-                        } catch (e) {
-                            lastErr = e.message
-                        }
-                    }
-                    if (!got) throw new Error('更新源暂时不可用，请稍后重试')
-                    netupInfo = got
-                    netupAuthorized = false
-                    try { const chk = await sh(DEVICE_AUTH_CHK, 20000); netupAuthorized = /DEVICE-AUTH=OK/.test(String(chk || '')) } catch (e) {}
-                    netupAuth = ''
-                    toast('检测完成：远端 ' + got.version, 'green')
-                } catch (e) {
-                    netupInfo = null
-                    toast('检测更新失败：' + e.message, 'red')
-                }
-                netupBusy = false
-                await render()
-            }
-            async function netupInstall() {
-                if (!netupInfo || !netupInfo.file) { toast('请先检测更新', 'red'); return }
-                const curV = String(VERSION).replace(/^v/, '')
-                const remV = String(netupInfo.version || '').replace(/^v/, '')
-                if (remV && remV === curV) { toast('当前已是最新版本，将覆盖重装（同版本）', 'orange'); }
-                const passEl = document.getElementById('nf_netup_pass')
-                let auth = String((passEl ? passEl.value : netupAuth) || '').trim()
-                if (!auth && !netupAuthorized) {
-                    try { const chk = await sh(DEVICE_AUTH_CHK, 20000); netupAuthorized = /DEVICE-AUTH=OK/.test(String(chk || '')) } catch (e) {}
-                    if (!netupAuthorized) {
-                        toast('请输入安装授权码（本机未授权）', 'red')
-                        const p = document.getElementById('nf_netup_pass'); if (p) { try { p.focus() } catch (e) {} }
-                        return
-                    }
-                }
-                const authSafe = String(auth || '').replace(/['"\\`$;|&<>()*?!#~]/g, '')
-                const file = String(netupInfo.file).replace(/[^一-龥A-Za-z0-9._-]/g, '')
-                const sha = String(netupInfo.sha256 || '').replace(/[^0-9a-f]/g, '').toLowerCase()
-                if (!file) { toast('远端文件名无效', 'red'); return }
-                netupBusy = '正在下载安装包…'
-                await render()
-                try {
-                    // ── v0.3.8.3 CDN 多源回退下载：主源慢/失败自动切下一个镜像 ──
-                    let dlOK = false
-                    let dlMsg = ''
-                    /* 【v0.3.8.53】分发站已启用下载签名鉴权：裸链接一律 403。
-                       先凭授权码（用户输入的，或本机 device.auth 里存的上次所用码）
-                       向 18900 换取 ?exp=&sig=，再带签名下载。 */
-                    const fileForSig = String(netupInfo.file).replace(/[^\u4e00-\u9fa5A-Za-z0-9._-]/g, '')
-                    let dlExp = '', dlSig = ''
-                    try {
-                        const sigOut = String(await sh(
-                            `IM=$(cat /data/u60pro-nfauth/device.imei 2>/dev/null | head -1 | tr -d ' \r\n\t'); ` +
-                            `[ -n "$IM" ] || IM=$(/data/plugins/u60pro-devui/tools/qc-imei read 2>/dev/null | grep -E '^[0-9]{14,16}$' | head -1); ` +
-                            `CD='${authSafe}'; [ -n "$CD" ] || CD=$(sed -n 's/^code=//p' /data/u60pro-nfauth/device.auth 2>/dev/null | head -1); ` +
-                            `if [ -n "$CD" ] && [ -n "$IM" ]; then ` +
-                            `NB=$(date +%s)$$; ` +
-                            `printf '{"code":"%s","imei":"%s","nonce":"%s","file":"%s"}' "$CD" "$IM" "$NB" '${fileForSig}' > /tmp/nf-dlsig.json; ` +
-                            `RB=$(curl -sk -m 15 -H "Content-Type: application/json" --data-binary @/tmp/nf-dlsig.json "http://47.94.247.214:23116/nf/auth/dlsig" 2>/dev/null); ` +
-                            `rm -f /tmp/nf-dlsig.json; ` +
-                            `EX=$(printf %s "$RB" | tr -d ' ' | cut -d, -f2 | cut -d: -f2 | tr -cd '0-9'); ` +
-                            `SG=$(printf %s "$RB" | tr -d ' ' | cut -d, -f3 | cut -d: -f2 | tr -cd '0-9a-f'); ` +
-                            `[ -n "$EX" ] && [ -n "$SG" ] && echo "DLSIG-OK $EX $SG"; ` +
-                            `fi; echo DLSIG-END`, 30000) || '')
-                        const mm = /DLSIG-OK\s+(\d+)\s+([0-9a-f]+)/.exec(sigOut)
-                        if (mm) { dlExp = mm[1]; dlSig = mm[2] }
-                    } catch (eSig) {}
-                    if (!dlExp || !dlSig) {
-                        throw new Error('无法获取下载授权（请确认已输入有效授权码，或本机已完成绑定）')
-                    }
-                    for (const b of netupBases) {
-                        netupBusy = '正在下载安装包…'
-                        await render()
-                        try {
-                            // ── v0.3.8.5 下载改为「后台起 curl + 轮询进度」──
-                            // 旧实现把整段下载塞进一次 run_shell（超时 320s），期间界面只用
-                            // 静态文案「正在下载安装包…」，网速慢时用户会以为卡死。现在改为：
-                            // 起一个后台 curl 写 pkg.tar.gz，主循环每 1.5s 读一次文件大小，
-                            // 把「已下载 xx% · yy MB / zz MB」实时写回面板。
-                            const wantSize = Number(netupInfo.size || 0) || 0
-                            const sentinel = '/tmp/nf-net-up/dl.rc'
-                            /* 【v0.3.8.12】联通/电信 4G 下「下载慢/下不完」的修复：
-                               v1 是一次 curl -m 600 走到底，跨境明文 HTTP 长连接被中途掐断
-                               （rc=28/18/56）后只能整包从 0 重来，表现就是反复卡在某个百分比。
-                               现在改成「curl -C - 断点续传 + 最多 12 轮重试」：连接断了从已下载
-                               字节处继续，既不重头传，也不额外开小分块连接（小分块在 200~600ms
-                               RTT 的跨境链路上光握手就要多花十几秒）。 */
-                            await sh(`rm -rf /tmp/nf-net-up; mkdir -p /tmp/nf-net-up; rm -f ${sentinel}; ( `
-                                + `T=0; RC=0; SZ=0; `
-                                + `while [ $T -lt 20 ]; do T=$((T+1)); `
-                                + `curl -sSL --connect-timeout 10 -m 900 --speed-limit 1000 --speed-time 60 -C - -o /tmp/nf-net-up/pkg.tar.gz '${b}/${file}?exp=${dlExp}&sig=${dlSig}&t=$(date +%s)'; RC=$?; `
-                                + `SZ=$(stat -c %s /tmp/nf-net-up/pkg.tar.gz 2>/dev/null || echo 0); `
-                                + `if [ "$RC" = "0" ]; then break; fi; `
-                                + `if [ "${wantSize}" -gt 0 ] && [ "$SZ" -ge "${wantSize}" ]; then RC=0; break; fi; `
-                                + `case "$RC" in 33) break ;; esac; sleep 1; `
-                                + `done; echo "$RC" > ${sentinel} `
-                                + `) >/dev/null 2>&1 & echo STARTED`, 25000)
-                            const dlT0 = Date.now()
-                            let dlDone = false, dlRc = '', gotSize = 0
-                            for (;;) {
-                                await new Promise(r => setTimeout(r, 1500))
-                                let st = ''
-                                try { st = String(await sh(`S=$(stat -c %s /tmp/nf-net-up/pkg.tar.gz 2>/dev/null || echo 0); R=$(cat ${sentinel} 2>/dev/null || echo _); echo "$S $R"`, 12000) || '') } catch (e3) { st = '' }
-                                const mp = /^(\d+)\s+(\S+)/.exec(st.trim())
-                                if (mp) { gotSize = Number(mp[1]) || 0; dlRc = mp[2] }
-                                const mb = (n) => (n / 1048576).toFixed(1) + 'MB'
-                                const pct = wantSize > 0 ? Math.min(99, Math.floor(gotSize * 100 / wantSize)) : 0
-                                netupBusy = wantSize > 0
-                                    ? `正在下载安装包… ${pct}%（${mb(gotSize)} / ${mb(wantSize)}）`
-                                    : `正在下载安装包… 已接收 ${mb(gotSize)}`
-                                const jb = document.getElementById('nf_jbar'); if (jb) jb.style.width = (wantSize > 0 ? pct : 30) + '%'
-                                const mEl2 = document.getElementById('nf_jmsg'); if (mEl2) mEl2.textContent = netupBusy
-                                if (dlRc !== '_' && dlRc !== '') { dlDone = true; break }
-                                if (Date.now() - dlT0 > 1800000) { dlRc = 'timeout'; dlDone = true; break }
-                            }
-                            if (dlDone && String(dlRc).trim() === '0' && gotSize > 100000) {
-                                if (gotSize >= 120 * 1048576) { dlMsg = 'rc=big'; }
-                                else {
-                                    const bi = netupBases.indexOf(b)
-                                    if (bi > 0) { netupBases.splice(bi, 1); netupBases.unshift(b) }
-                                    dlOK = true
-                                    break
-                                }
-                            } else {
-                                dlMsg = 'rc=dl(' + String(dlRc).trim() + ')'
-                                await sh('rm -rf /tmp/nf-net-up').catch(() => {})
-                            }
-                        } catch (e) {
-                            dlMsg = e.message
-                        }
-                    }
-                    if (!dlOK) throw new Error('安装包下载失败，请检查网络后重试')
-                    netupBusy = '下载完成，正在校验…'
-                    await render()
-                    if (sha) {
-                        const hs = await sh(`sha256sum /tmp/nf-net-up/pkg.tar.gz 2>/dev/null | cut -d' ' -f1`, 30000)
-                        if (String(hs).trim().toLowerCase() !== sha) throw new Error('SHA256 校验失败（下载包与 latest.json 不符）')
-                    }
-                    await sh(`NFH=$(head -c 6 /tmp/nf-net-up/pkg.tar.gz 2>/dev/null); case "$NFH" in NFENC1) rm -f /tmp/.nf-pkgpass; PKAPI="http://47.94.247.214:23116/nf/auth/pkgkey"; IM=$(cat /data/u60pro-nfauth/device.imei 2>/dev/null | head -1 | tr -d ' \r\n\t'); [ -n "$IM" ] || IM=$(/data/plugins/u60pro-devui/tools/qc-imei read 2>/dev/null | grep -E "^[0-9]{14,16}$" | head -1); CD='${authSafe}'; [ -n "$CD" ] || CD=$(sed -n 's/^code=//p' /data/u60pro-nfauth/device.auth 2>/dev/null | head -1); if [ -n "$CD" ] && [ -n "$IM" ]; then NB=$(date +%s)$$; printf '{"code":"%s","imei":"%s","nonce":"%s"}' "$CD" "$IM" "$NB" > /tmp/nf-pkgkey.json; RB=$(curl -sk -m 12 -H "Content-Type: application/json" --data-binary @/tmp/nf-pkgkey.json "$PKAPI" 2>/dev/null); rm -f /tmp/nf-pkgkey.json; PP=$(printf %s "$RB" | sed -n 's/.*pkgpass[^A-Za-z0-9]*\([^"]*\)".*/\\1/p'); [ -n "$PP" ] && printf %s "$PP" > /tmp/.nf-pkgpass; fi; PWS=$(cat /tmp/.nf-pkgpass 2>/dev/null); [ -n "$PWS" ] || { echo rc=6; exit 6; }; DEC=0; for K in "$PWS"; do [ -n "$K" ] || continue; tail -c +8 /tmp/nf-net-up/pkg.tar.gz | openssl enc -d -aes-256-cbc -pbkdf2 -iter 10000 -md sha256 -pass "pass:$K" > /tmp/nf-net-up/plain.tgz 2>/dev/null; gzip -t /tmp/nf-net-up/plain.tgz 2>/dev/null && { DEC=1; break; }; done; [ "$DEC" = 1 ] || { rm -rf /tmp/nf-net-up; echo rc=6; exit 6; }; mv -f /tmp/nf-net-up/plain.tgz /tmp/nf-net-up/pkg.tar.gz ;; esac; gzip -t /tmp/nf-net-up/pkg.tar.gz || { rm -rf /tmp/nf-net-up; echo rc=gz; exit 1; }; rm -rf /tmp/nf-net-up/stage; mkdir -p /tmp/nf-net-up/stage; tar -xzf /tmp/nf-net-up/pkg.tar.gz -C /tmp/nf-net-up/stage || { rm -rf /tmp/nf-net-up; echo rc=tar; exit 1; }; TOP=$(ls /tmp/nf-net-up/stage | head -1); [ -d /tmp/nf-net-up/stage/$TOP ] && { mv /tmp/nf-net-up/stage/$TOP/* /tmp/nf-net-up/stage/; rmdir /tmp/nf-net-up/stage/$TOP 2>/dev/null; }; [ -f /tmp/nf-net-up/stage/install.sh ] && [ -f /tmp/nf-net-up/stage/plugin/u60pro-devui ] || { rm -rf /tmp/nf-net-up; echo rc=st; exit 1; }; if [ -f /tmp/nf-net-up/stage/SHA256SUMS ]; then cd /tmp/nf-net-up/stage; BAD=0; while read -r H F; do [ -n "$H" ] || continue; FF=$(echo "$F" | sed 's/^\*//; s|^\./||'); [ -f "$FF" ] || continue; A=$(sha256sum "$FF" 2>/dev/null | cut -d' ' -f1); [ "$A" = "$H" ] || { BAD=1; break; }; done < SHA256SUMS; cd /; [ "$BAD" = 0 ] || { rm -rf /tmp/nf-net-up; echo rc=sha; exit 1; }; fi; echo CHECK-OK`, 120000)
-                    netupBusy = '校验通过，正在安装…'
-                    await render()
-                    const RUNDIR = '/tmp/nf-run'
-                    /* 【2026-11-16 修复 · 现场故障就在这一行】
-                     * 用户截图中的失败：面板写「本机已授权」，提示可留空；
-                     * 一键在线安装却报「安装包没有收到授权码；本次未产生任何文件改动」。
-                     * 根因是这里拼命令时只给了 --auth=''，没给 --allow-bound，
-                     * 而 install.sh 的授权闸门只认 --allow-bound 才接受本机凭据。
-                     * 现在按实测结果补上（DEVICE_AUTH_CHK 校验 IMEI 签名 + 账本核销，
-                     * 与 install.sh 的 nf_device_authorized 等价）。 */
-                    let boundArg = ''
-                    try {
-                        const chk2 = await sh(DEVICE_AUTH_CHK, 20000)
-                        if (/DEVICE-AUTH=OK/.test(String(chk2 || ''))) { boundArg = ' --allow-bound'; netupAuthorized = true }
-                    } catch (e2) {}
-                    await sh(`rm -rf ${RUNDIR}; mkdir -p ${RUNDIR}; : > ${RUNDIR}/install.log; cd /tmp/nf-net-up/stage && nohup sh install.sh --update --auth='${authSafe}'${boundArg} > ${RUNDIR}/install.log 2>&1 </dev/null & echo STARTED`, 30000)
-                    let log = ''
-                    const t0 = Date.now()
-                    for (;;) {
-                        await new Promise(r => setTimeout(r, 2000))
-                        try { log = String(await sh(`cat ${RUNDIR}/install.log 2>/dev/null | tail -c 4000`, 15000) || '') } catch (e1) { if (Date.now() - t0 > 300000) break; netupBusy = '服务正在重启，等待恢复…'; continue }
-                        if (/INSTALL-OK|FATAL:|AUTH-BOUND|AUTH-CONSUMED/.test(log)) break
-                        if (/AUTHGATE=(?!OK\b|DEVICE-OK\b)/.test(log)) break
-                        if (/AUTH-(FAIL|NEED|USED|POOL-BROKEN)/.test(log)) break
-                        // 安装进程已结束（install.sh 退出）即视为安装完成，避免 INSTALL-OK 因
-                        // stdout/管道问题丢失时面板一直读秒。结果由下方 gateTxt 判定。
-                        let alive = '?'
-                        try { alive = String(await sh(`pgrep -f 'install.sh --update' >/dev/null 2>&1 && echo Y || echo N`, 10000) || '?').trim() } catch (e2) {}
-                        if (alive === 'N') break
-                        const sec = Math.round((Date.now() - t0) / 1000)
-                        netupBusy = `安装中…已等待 ${sec} 秒（服务会重启一次，属正常）`
-                        const mEl = $('#nf_jmsg'); if (mEl) mEl.textContent = netupBusy
-                        if (Date.now() - t0 > 300000) break
-                    }
-                    const gateTxt = String(log || '')
-                    const GATE_PASS = ['OK', 'DEVICE-OK']
-                    const mGate = /AUTHGATE=([A-Z-]+)/.exec(gateTxt)
-                    const mOld = /AUTH-(OK|FAIL|NEED|USED|POOL-BROKEN)/.exec(gateTxt)
-                    const gateVerdict = mGate ? mGate[1] : (mOld ? mOld[1] : '')
-                    if (gateVerdict && GATE_PASS.indexOf(gateVerdict) < 0) {
-                        const whyGate = { 'FAIL': '安装授权码无效（不在本批发行码池内，或输入不完整）', 'USED': '该授权码已被使用过（一码一次）', 'NEED': '安装包没有收到授权码', 'POOL-BROKEN': '安装包内的授权码池读不出来' }
-                        toast((whyGate[gateVerdict] || ('安装被授权码阻止（' + gateVerdict + '）')) + '，未产生任何文件改动', 'red')
-                        await sh(`rm -rf ${RUNDIR} /tmp/nf-net-up`).catch(() => {})
-                        netupBusy = false; await render(); return
-                    }
-                    await sh(`rm -rf ${RUNDIR} /tmp/nf-net-up`).catch(() => {})
-                    if (/INSTALL-OK/.test(gateTxt)) toast('在线更新完成，屏幕程序已重启', 'green')
-                    else if (/FATAL:/.test(gateTxt)) { const mf = /FATAL:\s*(.+)/.exec(gateTxt); toast('安装失败：' + (mf ? mf[1] : '未知原因') + '（详见设备日志）', 'red') }
-                    else if (/WARN:/.test(gateTxt)) toast('安装已完成，但屏幕程序未起来', 'orange')
-                    else toast('安装已提交，设备正在后台完成，请稍后刷新', 'orange')
-                } catch (e) {
-                    await sh('rm -rf /tmp/nf-net-up').catch(() => {})
-                    toast('在线更新失败：' + e.message, 'red')
-                }
-                netupBusy = false
-                await render(); return refresh()
+                return installPkgFile(f, '本地上传更新')
             }
             if (a === 'up:on' || a === 'up:off') {
                 rpBusy2 = true; await render()
