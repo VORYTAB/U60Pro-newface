@@ -1,0 +1,71 @@
+/* ===== NF-MMNODE v0.3.9.4 ===== 屏幕端 Mihomo 节点页样式（仅本页使用，不改动任何既有样式） */
+/* 前提约束：litehtml 不支持 position:fixed，这里全部用普通文档流 + 绝对定位，
+ * 不用 flex（litehtml 对 flex 支持不完整），不用 transform。
+ * 段尾有 NF-MMNODE-END 标记，便于将来整段剥离重铺。 */
+
+/* 当前节点名：可能很长（机场1香港家宽ˇ⁴-x1.2 这类），给足高度会自动换行 */
+.mmnow { font-size: 15px; line-height: 19px; word-break: break-all; padding: 2px 0 3px; }
+body.dark  .mmnow { color: #f1f3f6; }
+body.light .mmnow { color: #22282f; }
+
+/* 列表卡：内边距收紧，让 6 行塞得下 */
+.card.mmlist { display: block; padding: 9px 8px 6px; }
+.mmhd { padding: 0 2px 5px; }
+.mmpos { float: right; font-size: 11px; opacity: .55; }
+
+/* 单行节点：整行可点。高 38px —— 6 行 228px，加表头/当前节点卡仍在 480 内。
+ * 用块级 a（display:block），litehtml 下比 flex 可靠，靠元素宽度自己排。 */
+.mmrow { display: block; position: relative; height: 38px; margin: 0 0 2px;
+         padding: 0 6px; border-radius: 9px; text-decoration: none;
+         /* 行内三段用绝对定位摆，避免文字长度不同导致换行错位 */
+       }
+body.dark  .mmrow { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10); }
+body.light .mmrow { background: rgba(255,255,255,.66); border: 1px solid rgba(20,30,50,.10); }
+.mmrow.on { border-color: #2f6fe0; }
+body.dark  .mmrow.on { background: rgba(47,111,224,.22); }
+body.light .mmrow.on { background: rgba(47,111,224,.14); }
+
+/* 地区标签：固定 30px 宽的小胶囊 */
+.mmrg { position: absolute; left: 6px; top: 10px; width: 30px; height: 18px;
+        line-height: 18px; text-align: center; font-size: 10px;
+        border-radius: 6px; overflow: hidden; }
+body.dark  .mmrg { background: rgba(255,255,255,.10); color: #cfd6e0; }
+body.light .mmrg { background: rgba(20,30,50,.08); color: #4a5563; }
+
+/* 节点名：left 42px 起，右边界 72px 留给延迟，超出省略 */
+.mmnm { position: absolute; left: 42px; right: 72px; top: 0; height: 38px;
+        line-height: 38px; font-size: 12.5px; overflow: hidden;
+        white-space: nowrap; text-overflow: ellipsis; }
+body.dark  .mmnm { color: #e8ecf2; }
+body.light .mmnm { color: #2a3240; }
+
+/* 延迟数字：右对齐，色块用文字色 + 小底色，比纯文字更醒目 */
+.mmdl { position: absolute; right: 6px; top: 9px; min-width: 58px; height: 20px;
+        line-height: 20px; text-align: center; font-size: 12px;
+        border-radius: 6px; font-family: num; }
+.mmdl.a { background: rgba(76,196,106,.20); color: #35a854; }   /* <250ms 绿 */
+.mmdl.b { background: rgba(242,193,78,.22); color: #b8860b; }   /* <500ms 黄 */
+.mmdl.c { background: rgba(228,90,80,.20);  color: #d34a3f; }   /* ≥500ms 红 */
+.mmdl.g { background: rgba(140,150,165,.16); color: #8a93a1; }  /* 无数据 灰 */
+
+/* 深色主题下把绿/黄/红提亮一档，否则在暗底上发闷 */
+body.dark .mmdl.a { color: #5ee08a; }
+body.dark .mmdl.b { color: #f2c14e; }
+body.dark .mmdl.c { color: #ef7a70; }
+body.dark .mmdl.g { color: #9aa4b2; }
+
+/* 翻页栏：复用 .adbar/.blc.narrow，只补一个上下留白 */
+.card.mmnav { display: block; padding: 8px 10px; }
+
+/* 地区标签栏：横向排列，放不下自动换行。
+ * 高度 26px（比节点行 38px 矮，视觉上明显是「筛选器」而不是列表项）。 */
+.mmtabs { padding: 2px 0 6px; line-height: 0; }
+.mmrt { display: inline-block; height: 24px; line-height: 24px;
+        padding: 0 9px; margin: 0 5px 5px 0; border-radius: 12px;
+        font-size: 11.5px; text-decoration: none; vertical-align: top; }
+body.dark  .mmrt { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); color: #c7cfda; }
+body.light .mmrt { background: rgba(255,255,255,.7);  border: 1px solid rgba(20,30,50,.12); color: #46505e; }
+body.dark  .mmrt.on { background: #2f6fe0; border-color: #2f6fe0; color: #fff; }
+body.light .mmrt.on { background: #2f6fe0; border-color: #2f6fe0; color: #fff; }
+
+/* ===== NF-MMNODE-END ===== */

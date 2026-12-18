@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop"><a href="act:backfunc" id="bk" class="bk"></a><a href="act:backfunc" class="tl">云控解除</a></div>
+  <div class="card" style="display:block;padding:11px 14px 12px;">
+    <div class="adtop">
+      <span class="adtt">云端通信</span><span class="adbt on">已解除</span>
+      <span class="adsub">云控通道已阻断</span>
+    </div>
+    <div class="adtip">阻断后中兴云端无法远程下发参数、OTA 与统计上报；不影响拨号、WiFi 与本地功能。</div>
+  </div>
+  <div class="card" style="display:block;padding:11px 14px 12px;">
+    <div class="adsect">五重阻断</div>
+    <div style="display:block;margin-top:4px;">
+      <div class="adsr" style="height:34px;"><span class="adsn2">hosts 域名</span><span class="adsc">14 / 14</span><span class='adsw on2'>已注入</span></div>
+      <div class="adsr" style="height:34px;"><span class="adsn2">DNS 服务拦截</span><span class="adsc">14 条</span><span class='adsw on2'>已生效</span></div>
+      <div class="adsr" style="height:34px;"><span class="adsn2">内核 IP 阻断</span><span class="adsc">1 条</span><span class='adsw on2'>已生效</span></div>
+      <div class="adsr" style="height:34px;"><span class="adsn2">云控端口</span><span class="adsc">3 条</span><span class='adsw on2'>已生效</span></div>
+      <div class="adsr" style="height:34px;"><span class="adsn2">云控进程</span><span class="adsc">none</span><span style='font-size:11px;color:#4cc46a;'>· 已停止</span></div>
+      <div class="adsr" style="height:34px;"><span class="adsn2">开机自启</span><span class="adsc">重启后自动重建</span><a href="act:cc:boot" class="bootsw on">已开</a></div>
+    </div>
+    <div class="adtip" style="padding:0 8px;">hosts 只管本机；DNS 服务拦截（dnsmasq）管局域网全部设备；内核层拦真实 IP 防直连上报；端口层挡 MQTT/诊断端口。全部生效才算彻底。</div>
+  </div>
+  <div class="card adcen" style="display:block;padding:11px 14px 12px;text-align:center;">
+    <div class="adsect">云控状态</div>
+    <!-- NF-CC-BTNT: 按钮放状态文字上方（用户要求）。本页由 adblock-bridge.sh 每次刷新重生成，
+         所以顺序必须在这里改，改 cloudctl.html 会被下一次刷新覆盖。 -->
+    <div class="adbar" style="margin-top:7px;">
+      <a href="act:cc:toggle" class="blc wide"><b>关闭解除</b></a>
+      <a href="act:cc:repair" class="blc narrow"><b>重新应用</b></a>
+    </div>
+    <div class="adstate" style="margin-top:9px;">已解除 · 进程已停止</div>
+    <div class="adnote">点此恢复中兴云端正常通信。切换后需 2-5 秒生效，点完请返回再进入本页查看最新状态。</div>
+  </div>
+  <div class="card adcen" style="display:block;padding:9px 14px;text-align:center;">
+    <div class="adtip" style="margin-top:0;">恢复云控后中兴云端可正常通信；如需再次阻断，重新点「解除云控」即可。</div>
+  </div>
+  <div class="pgpad"></div>
+</body>
+</html>

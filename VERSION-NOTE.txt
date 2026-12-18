@@ -1,0 +1,43 @@
+U60Pro新面孔 v0.4.2
+基线：v0.4.1（在线安装修复）
+
+本版重点：设备标识从 IMEI 改为 MSN（换 SIM 卡不再要求重新输入授权码）
+- 设备端：新增 nf_msn_read（ubus zwrt_zte_mdm.api get_modem_msn），
+  nf_device_imei / nf_auth_imei 均改为 MSN 优先，IMEI → NV指纹 依次兜底。
+- 设备端：核销/预检请求新增 devid（MSN）与 imei（原始 IMEI）双上报，
+  并携带 old_tok（base64(token\nsig)）用于换卡后的口径迁移。
+- 设备端：nf_cloud_verify 增加「MSN / 当前IMEI / 缓存标识」三口径兼容，
+  保证升级后已存在的旧 token 不会立刻失效。
+- 服务端：账本新增 msn / ids 字段，核销时学习 IMEI↔MSN 映射；
+  probe/verify 均支持旧 token 迁移（RSA 验签通过才放行）。
+
+兼容性：已发出的 500 枚授权码全部继续有效 —— 老账本只有 IMEI 的码，
+换卡后凭旧 token 可自动迁移到 MSN，无需补发新码。
+
+【v0.4.2 补完 · 2026-12-07】
+本版在原先「设备端 MSN 优先」基础上，补修了 4 个会导致改造失效的关键缺口：
+
+1. 服务端 ident_valid 只收 14-16 位数字，而实测 MSN 是 12 位（324451770633），
+   导致 MSN 被判为伪标识直接丢弃 → 账本永远只存 IMEI → 换卡必然失效。
+   已放宽为 12-16 位纯数字（仍能拦 1/0123456789ABCDEF/MU5120ZTED... 等伪串）。
+
+2. 服务端 _pick_primary 原来「IMEI 优先」，与设备端「MSN 优先」相反。
+   token 里签的是旧 IMEI，换卡后设备第一口径对不上。已改为 devid(MSN) 优先。
+
+3. 设备端 nf-auth.sh 的本地 RSA 验签仍只比 IMEI —— 这是决定「是否显示已授权」
+   的那道关。已改为三口径兼容：MSN / 当前 IMEI / device.imei 缓存。
+   token 字段名仍叫 imei，但值可能是 MSN；安全性不变（有 RSA 签名）。
+
+4. nf-install.js（一键在线安装）仍只读 IMEI，与本地安装口径不一致。
+   已对齐 install.sh：MSN → USB 序列号 → qc-imei/NV 指纹 → 缓存 → goform。
+
+另：补齐 v0.4.1 高铁模式被漏掉的 4 个文件（hsr-mode.sh / hsr-qos.sh /
+    hsrdetail.html / v-hsrdetail.css）及 install.sh 中对应的 5 处部署逻辑。
+    上一版 v0.4.2 误从 v0.4.0 基线构建，把 v0.4.1 的这些改动整段丢了。
+
+实测（服务器 47.94.247.214）：
+  卡A 首次核销 → 账本记 [IMEI, MSN]，token 签发 MSN
+  换卡B（IMEI 变）→ rebind，不需要新码
+  连续换卡C        → rebind，一直认得
+  他机冒用（全不同）→ USED，正确拦截
+  老设备只报 IMEI   → rebind，兼容未误伤

@@ -1,0 +1,32 @@
+/* ===== v0.6.4 追加：锁屏排版加固 + 屏幕端广告拦截入口 ===== */
+/* ① 锁屏三环排版（本次「小组件文字被卡片切掉」的真因）
+ *   官方 .cv2 .cvw 是 height:128px + align-items:flex-end，三个环连同下方
+ *   标签被压到底部：环 72 + 间距 6 + 标签 19 = 97，内容底边落在
+ *   176 + 128 = 304px；而速率卡片 .cv2 .card.cvcard 的 top 是 294px。
+ *   于是标签最后 10px 正好被卡片盖住（卡片在 DOM 里更靠后，背景压在标签上），
+ *   看起来就是「小组件文字跑到卡片里 / 被切掉」。
+ *   把容器高度收到 106px 后：环上沿 176、标签底边 176+106 = 282px，
+ *   整体稳稳落在卡片上方，留 12px 间距，位置几乎不变。
+ *   注：只改高度与对齐，不动环本身尺寸（72×72）和标签字号，视觉差异极小。 */
+.cv2 .cvw { top: 176px; height: 106px; align-items: flex-end; }
+/* ② 速率卡片（↑上行 / ↓下行）加固
+ *   官方本来就是内容自适应高度（top:294px + bottom:auto），所以不写死高度、
+ *   不加 overflow 裁切 —— 免得把数字或波形剪掉（那是另一种「文字不见了」）。
+ *   只禁止数字与单位换行：单位一旦被换到下一行，会把卡片撑高、把内容顶出下沿。 */
+.cv2 .card.cvcard { top: 294px; bottom: auto; }
+.cv2 .cvtop, .cv2 .cvl, .cv2 .cvr { white-space: nowrap; }
+/* ③ 屏幕端「广告拦截」入口卡片（WiFi 页，中继入口下方） */
+.card.adent { display: block; padding: 0; }
+.card.adent .adt { font-size: 15px; font-weight: 700; color: #e8ecf3; }
+body.light .card.adent .adt { color: inherit; }
+.card.adent .adr { display: block; margin-top: 4px; font-size: 12px; color: inherit; opacity: .55; }
+/* ④ 屏幕端「广告拦截」子页 */
+.card.adcfg { padding: 12px 14px; }
+.card.adcfg .adt { font-size: 15px; font-weight: 700; }
+.card.adcfg .ads { margin-top: 6px; font-size: 13px; color: #c8ced7; }
+body.light .card.adcfg .ads { color: #3a4350; }
+.card.adcfg .adbar { margin-top: 10px; }
+.card.adcfg .blc { display: inline-block; box-sizing: border-box; width: 82px; min-width: 0; height: 30px; line-height: 30px; text-align: center; padding: 0; margin-right: 6px; border-radius: 10px; font-size: 13px; font-weight: 700; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.16); }
+body.light .card.adcfg .blc { background: rgba(0,0,0,.05); border: 1px solid rgba(0,0,0,.12); }
+.card.adcfg .adnote { margin-top: 10px; font-size: 12px; color: #8a929d; line-height: 16px; }
+

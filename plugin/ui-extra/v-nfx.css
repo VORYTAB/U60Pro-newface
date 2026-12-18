@@ -1,0 +1,252 @@
+/* ===== NF-NFX-FULL v0.3.8.43 =====
+   「网络页 + 查找设备 + 更新卡 + 开关」整套缺失样式回补。
+
+   背景（2026-11-20 真机对比）：
+   install.sh 对 ui/style.css 只做「缺即追加」，而真机默认走 PANEL-ONLY
+   增量安装，不整份替换 style.css。于是从旧版本升级上来的设备，style.css
+   停留在旧内容（实测 227880 字节），新版新增的 141 个选择器一个都没有：
+     · .card.nfxd / .nfxdring / .nfxdside / .nfx2 / .nfxc2 / .nfxq …（网络页）
+     · .fdhero / .fdc / .fdrl / .fdbindcard / .fdn …（查找设备页）
+     · .nfuprow / .nfupmsg（关于本机更新卡）
+     · .adsr .bootsw / .bootsw.on / .bootsw.off（云控开关）
+   后果：.nfxdring 没有 110x110 尺寸 → 占位盒高度为 0 →
+   屏幕程序 html_view_rect("#nfxd-ring") 拿不到 rw>40 && rh>40 →
+   圆环不绘制，环内上下行文字挤成一列 =「网络页没有圆环」。
+
+   本段按原文顺序整段回补，后面覆盖前面，与整份替换等效。
+   标记：NF-NFX-FULL v0.3.8.43（改版请递增，旧机不带签名必然重铺）
+   ================================================================= */
+
+
+/* NF-FDCSS */
+/* NF-FDCSS */
+/* ══════════ 查找设备（finddevice.html）v0.3.8.40 ══════════
+   独立命名空间 .fd*，只为本页服务，不改动任何既有选择器。 */
+.card.fdhero { padding: 10px 12px 11px; }
+.fdhero .fdk { font-size: 11px; line-height: 15px; color: #8a929d; }
+.fdhero .fdcity { font-size: 22px; line-height: 28px; font-weight: 700; margin-top: 2px;
+                  white-space: nowrap; overflow: hidden; }
+.fdhero .fdcoord { font-family: num; font-size: 13px; line-height: 18px; margin-top: 1px; color: #9aa4b0; }
+.fdhero .fdbadge { display: inline-block; margin-top: 7px; padding: 2px 8px; border-radius: 9px;
+                   font-size: 11px; line-height: 15px; }
+body.dark  .fdhero .fdbadge { background: #2c3340; color: #b9c1ce; }
+body.light .fdhero .fdbadge { background: #eef1f6; color: #55606e; }
+body.dark  .fdhero .fdcity { color: #e9ebee; }
+body.light .fdhero .fdcity { color: #1b1d22; }
+
+.card.fdc { padding: 8px 12px 9px; }
+.fdc .fdt { font-size: 12px; line-height: 17px; margin-bottom: 2px; color: #8a929d; }
+.fdc .fdr { display: block; height: 22px; line-height: 22px; }
+.fdc .fdr .k { float: left; font-size: 12px; color: #8a929d; }
+.fdc .fdr .v { float: right; font-family: num; font-size: 13px; max-width: 200px;
+               white-space: nowrap; overflow: hidden; }
+.fdc .fdr .v .fx { font-style: normal; margin-left: 5px; font-size: 10.5px; color: #7d8590; }
+body.dark  .fdc .fdr .v { color: #e9ebee; }
+body.light .fdc .fdr .v { color: #1b1d22; }
+
+.card.fdrl { display: block; text-decoration: none; }
+.card.fdrl .tl { float: left; }
+.card.fdrl .k { float: right; margin-right: 14px; color: #8a929d; }
+.card.fdrl .dv { float: right; margin-left: 6px; color: #7d8590; }
+
+.card.fdn { padding: 8px 12px 9px; }
+.fdn .fdnt { font-size: 12px; line-height: 17px; margin-bottom: 2px; color: #8a929d; }
+.fdn .k { display: block; font-size: 11px; line-height: 17px; color: #8a929d; }
+body.light .fdn .k { color: #6b7280; }
+.fdhero .fdstat { margin-top: 5px; font-size: 11px; line-height: 15px; }
+.fdhero .fdstat.ok { color: #5ec85e; }
+.fdhero .fdstat.wait { color: #e0a030; }
+
+
+
+/* yunkong boot switch v7: 沿用 .adsw 的 absolute 定位（实测与热区对齐），
+   仅换不透明底色，独立类名避免影响广告源页的 .adsw 按钮 */
+.adsr .bootsw { position: absolute; right: 8px; top: 5px; display: block;
+    box-sizing: border-box; width: 52px; height: 24px; line-height: 22px;
+    text-align: center; border-radius: 12px; font-size: 11px; text-decoration: none; }
+.adsr .bootsw.on  { background: #2f6fe0; border: 1px solid #2f6fe0; color: #ffffff; }
+.adsr .bootsw.off { background: #4a5160; border: 1px solid #4a5160; color: #e8ecf2; }
+
+/* 绑定码卡片：之前 .fdbindcard 完全没定义，卡片只用全局 .card 默认值，
+   绑定码那行会跟上面「手机查看位置」标题同字号，一眼看不出这是要抄的码。
+   这里把它做成大号等宽码，手机上照着手输不容易错。 */
+.card.fdbindcard { padding: 9px 12px 10px; }
+.fdbindcard .fdnt { font-size: 12px; line-height: 17px; margin-bottom: 3px; color: #8a929d; }
+.fdbindcard .k { display: block; font-size: 11px; line-height: 16px; color: #8a929d; }
+body.light .fdbindcard .k { color: #6b7280; }
+.fdbindcard .fdcity { font-family: num; font-size: 19px; line-height: 26px;
+                      font-weight: 700; letter-spacing: 1px; margin-top: 3px; }
+/* ── 绑定卡片：左二维码 + 右绑定码（finddevice）────────────────────────
+   二维码不是 <img>，是屏幕程序按 #qrbind 这个选择器原生画上去的：
+   渲染引擎 load_image() 是空实现，图片一律显示不出来。
+   所以这里的 .fdbq 只是一个"占位盒子"，给二进制一个可量的矩形。 */
+.card.fdbindcard { padding: 10px 12px 11px; overflow: hidden; }
+.fdbindcard .fdbq { float: left; width: 88px; height: 88px; margin: 1px 12px 0 0; }
+.fdbindcard .fdbt { overflow: hidden; }
+.fdbindcard .fdbt .fdnt { font-size: 12px; line-height: 17px; margin-bottom: 2px; color: #8a929d; }
+.fdbindcard .fdbt .k { display: block; font-size: 11px; line-height: 16px; color: #8a929d; }
+.fdbindcard .fdbt .fdbk { font-family: num; font-size: 19px; line-height: 26px;
+                          font-weight: 700; letter-spacing: 1px; margin: 1px 0 0; }
+body.light .fdbindcard .fdbt .fdbk { color: #1b1d22; }
+.fdbindcard .fdbt .fdk2 { font-size: 10.5px; line-height: 15px; margin-top: 2px; }
+body.dark  .fdbindcard .fdbt .fdk2 { color: #6f7783; }
+body.light .fdbindcard .fdbt .fdk2 { color: #7b8492; }
+
+/* 地名：超宽时由屏幕程序原生滚动（#fdcity）。
+   CSS 这里只负责"不许换行、溢出裁掉"，保证盒子的高度和行高稳定，
+   否则原生拿到的高度会随文字长度变化。 */
+.fdhero .fdcity { white-space: nowrap; overflow: hidden; }
+
+/* ===== NFX: 网络页整页版式（03-signal.html） ===== */
+/* ============================================================
+   NFX — 网络页（03-signal.html）整页版式
+   独立前缀 nfx*：不与既有 .nb/.nbl/.nbv/.nbr/.nbc 等类名重叠，
+   避免旧规则（如 .nbl{width:150px}、.nbv{width:44px}）把新布局压坏。
+   ============================================================ */
+
+/* ---- 顶部上下行 + 速率曲线 ---- */
+/* ---- NF-DIAL: 上下行大圆环卡（照参考图：环居中、环内下行数值、
+   环上左右峰值、环下上行 + 60 秒波动说明） ----
+   环由屏幕程序原生绘制（#nfxd-ring），CSS 只预留一个正方形占位盒，
+   让 litehtml 把盒子摆好、环画在盒子正中。 */
+.card.nfxd{padding:4px 10px 0;text-align:center}
+/* 峰值行：左右贴边 */
+.nfxdpeak{overflow:hidden;line-height:15px;font-size:10px;opacity:.62;white-space:nowrap}
+.nfxdpk{float:left}
+.nfxdpk.r{float:right}
+.nfxdpk b{font-weight:normal;font-size:12px;opacity:1}
+/* 环占位：直径 140，水平居中。* 不用 position:absolute（litehtml 不可靠），
+   改成普通文档流 + padding-top 的方式把文字压到环中心。 */
+.nfxdring{width:110px;height:110px;margin:0 auto 0;overflow:visible}
+/* 环内左右两侧：左=下行，右=上行（区分上下行） */
+.nfxdside{display:block;box-sizing:border-box;width:50%;float:left;text-align:center}
+.nfxdside.l{padding-top:36px;text-align:right;padding-right:7px}
+.nfxdside.r{padding-top:36px;text-align:left;padding-left:7px}
+.nfxdk{display:block;font-size:9px;line-height:11px;opacity:.60}
+/* 「下行」「上行」小标题跟随各自动态条的主色（下行青蓝 / 上行暖橙） */
+.nfxdside.l .nfxdk{color:#6ee0ff;opacity:.95}
+.nfxdside.r .nfxdk{color:#ffb07a;opacity:.95}
+.nfxdn{display:block;font-size:14px;line-height:16px;font-weight:bold;white-space:nowrap}
+.nfxdu{display:block;font-size:9px;line-height:11px;opacity:.60}
+/* 曲线：贴在环下方 */
+.nfxdchart{display:none}
+.nfxdhint{margin-top:3px;font-size:9px;line-height:12px;opacity:.4;white-space:nowrap;overflow:hidden}
+.nfx2hint{margin-top:2px;font-size:9px;line-height:12px;opacity:.42;white-space:nowrap;overflow:hidden;text-align:left}
+
+.card.nfx1{padding:10px 12px 9px}
+.nfxr{font-size:0;overflow:hidden}
+.nfxc{display:inline-block;box-sizing:border-box;width:50%;vertical-align:middle;padding-right:4px}
+.nfxc.r{padding-right:0;padding-left:4px}
+
+/* 圆环占位：34x34 固定盒；环本身由屏幕程序原生绘制，
+   位置取 #nfxc-d / #nfxc-u 父框（litehtml 不给空 inline-block 布局框）。 */
+.nfxring{display:inline-block;box-sizing:border-box;width:34px;height:34px;vertical-align:middle;margin-right:7px}
+
+.nfxt{display:inline-block;vertical-align:middle}
+.nfxk{display:block;font-size:11px;line-height:14px;opacity:.62;white-space:nowrap}
+.nfxv{display:block;font-size:19px;line-height:22px;white-space:nowrap}
+.nfxv em{font-style:normal;font-size:10px;margin-left:2px;opacity:.6}
+
+.nfxchart{height:52px;margin:3px 0 0}
+.nfxf{margin-top:3px;font-size:10px;line-height:13px;opacity:.55;white-space:nowrap;overflow:hidden}
+.nfxl{float:left}
+.nfxfr{float:right}
+
+/* ---- 5G 信号 ---- */
+.card.nfx2{padding:6px 12px 7px}
+.nfx2h{height:18px;line-height:18px;overflow:hidden;margin-bottom:2px}
+.nfx2t{float:left;font-size:13px}
+.nfx2s{float:right}
+.nfx2r{font-size:0;overflow:hidden;padding:2px 0}
+.nfx2k{display:inline-block;box-sizing:border-box;width:58px;vertical-align:middle;font-size:11px;line-height:14px;opacity:.65}
+.nfx2b{display:inline-block;box-sizing:border-box;width:142px;height:8px;vertical-align:middle;background:rgba(255,255,255,.14);border-radius:4px;overflow:hidden}
+body.light .nfx2b{background:rgba(20,30,50,.1)}
+.nfx2b i{display:block;height:8px;border-radius:4px;background:#5b97ff}
+.nfx2b i.good{background:#4fd07a}
+.nfx2b i.mid{background:#f0c250}
+.nfx2b i.bad{background:#ff6a52}
+.nfx2v{display:inline-block;box-sizing:border-box;width:70px;vertical-align:middle;text-align:right;font-size:13px;line-height:14px}
+.nfx2v em{font-style:normal;font-size:9px;margin-left:2px;opacity:.6}
+
+/* ---- 流量卡：本月已用 + 本周一周立柱，与频段卡分开的独立整卡 ---- */
+/* 流量卡现在整张可点（进流量套餐设置页）：锚点要当块级卡片用，去下划线 */
+a.card.nfxq{display:block;text-decoration:none;color:inherit}
+/* 卡尾一行轻提示，告诉用户这里能点进设置 */
+.nfx3tap{clear:both;margin-top:4px;font-size:10px;line-height:13px;opacity:.42;white-space:nowrap;overflow:hidden}
+.card.nfxq{padding:5px 10px 7px}
+body.light .card.nfxq{padding:5px 10px 7px}
+/* ---- 流量卡（图二式）：顶行说明 → 超大用量数字 → 粗进度条 → 星期柱 ---- */
+/* 顶行：左「本月已用」，右「上限 99990 GB · 0% · 每月1日清零」 */
+.dphead{clear:both;overflow:hidden;line-height:15px;white-space:nowrap}
+.dphk{float:left;font-size:11px;line-height:15px;opacity:.62}
+.dphv{float:right;font-size:11px;line-height:15px;opacity:.55;overflow:hidden}
+/* 超大数字 + 小号单位：数字 30px，单位贴着基线右下 */
+/* litehtml 下 inline span 会被断行，直接把单位并进数字同一段文本流，
+   用 font-size 差值做出「大数字 + 小单位」，不用两个盒子。 */
+/* litehtml 会把行内子元素强行断行，所以用 float 并排两块，
+   父级 overflow:hidden 清浮动，高度锁定在一行。 */
+.dpval{clear:both;overflow:hidden;padding:0;height:30px}
+.dpnum{float:left;font-size:28px;line-height:30px;font-weight:bold;white-space:nowrap}
+.dpunit{float:left;font-size:11px;line-height:30px;margin-left:3px;white-space:nowrap;opacity:.6}
+/* 进度条：比原来更粗（6px），整行铺满 */
+.pbar.mb2{height:6px;margin:2px 0 1px;background:rgba(255,255,255,.13);border-radius:3px;overflow:hidden}
+body.light .pbar.mb2{background:rgba(20,30,50,.1)}
+.pbar.mb2 span{display:block;height:6px;border-radius:3px;overflow:hidden}
+.pbar.mb2 i{display:block;height:6px;border-radius:3px;background:#5b97ff}
+/* 星期行标题 */
+.dpweek{clear:both;overflow:hidden;line-height:14px;margin-top:1px;white-space:nowrap}
+.dpwk{float:left;font-size:10px;line-height:14px;opacity:.55}
+.dpwd{float:right;font-size:10px;line-height:14px;opacity:.45}
+
+/* ---- 频段 / 带宽 卡：整块左右对齐行列表，与 5G 信号卡同宽 ----
+   （流量已拆出独立整卡，本卡只放频段/带宽行） */
+.card.nfxc2{padding:2px 10px 3px}
+.nfxll{display:block;clear:both;overflow:hidden;line-height:23px;white-space:nowrap}
+.nfxll + .nfxll{border-top:1px solid rgba(255,255,255,.07)}
+body.light .nfxll + .nfxll{border-top-color:rgba(20,30,50,.08)}
+.nfxllk{float:left;font-size:12px;line-height:23px;opacity:.62}
+.nfxllv{float:right;font-size:13px;line-height:23px;white-space:nowrap;overflow:hidden}
+
+/* 本月已用行（卡内）：左标题 + 右数值，紧凑小号 */
+.nfx3h{display:block;clear:both;overflow:hidden;line-height:23px;
+       border-top:1px solid rgba(255,255,255,.07);margin-top:0}
+body.light .nfx3h{border-top-color:rgba(20,30,50,.08)}
+.nfx3t{float:left;font-size:12px;line-height:23px;opacity:.62}
+.nfx3v{float:right;font-size:13px;line-height:23px;white-space:nowrap}
+
+/* 月流量进度条 + 清零说明 */
+.pbar.mb2{height:6px;margin:4px 0 2px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden}
+body.light .pbar.mb2{background:rgba(20,30,50,.1)}
+.pbar.mb2 span{display:block;height:6px;border-radius:3px;overflow:hidden}
+.pbar.mb2 i{display:block;height:6px;border-radius:3px;background:#5b97ff}
+.pbar.mb2 i.teal{background:#1fd1d6}
+.pbar.mb2 i.mid{background:#f0c250}
+.pbar.mb2 i.bad{background:#ff6a52}
+.nfx3n{font-size:10px;line-height:12px;opacity:.5;white-space:nowrap;overflow:hidden}
+
+/* ---- 本周流量 + 周立柱（并入频段卡，紧凑） ---- */
+.nfx3h2{clear:both;overflow:hidden;line-height:20px;border-top:1px solid rgba(255,255,255,.07)}
+.nfx3t2{float:left;font-size:12px;line-height:20px;opacity:.62}
+.nfx3v2{float:right;font-size:12px;line-height:20px;opacity:.85}
+
+/* 周立柱 */
+.wkw{font-size:0;margin-top:2px}
+.wkd{display:inline-block;box-sizing:border-box;width:34px;vertical-align:bottom;text-align:center;padding:0}
+.wkb{height:30px;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.12);font-size:0;line-height:0}
+.wkb u{display:block;width:100%;height:0;text-decoration:none;font-size:0;line-height:0}
+.wkb i{display:block;width:52%;margin:0 auto;height:0;border-radius:3px 3px 0 0;background:#5b97ff;opacity:.75}
+.wkd.on .wkb i.cur{background:#4fd07a;opacity:1}
+.wkv{display:block;font-size:7px;line-height:9px;opacity:.55;white-space:nowrap;overflow:hidden}
+.wkn{display:block;font-size:10px;line-height:12px;opacity:.6;white-space:nowrap}
+.wkd.on .wkn{font-size:10px;opacity:.95}
+
+/* ---- v0.3.8.5 「关于本机」底部屏幕更新卡（一键更新 / 本机更新）---- */
+/* 这段会被 install.sh 以「缺 .nfuprow 标记才追加」的方式并进设备 style.css，
+   所以标记选择要稳定（.nfuprow 是本版独有），以后改样式请保留该标记。 */
+.card.abup { padding: 10px 14px 12px; }
+.nfuprow { overflow: hidden; font-size: 0; line-height: 20px; }
+.nfuprow .k { float: left; font-size: 12px; }
+.nfuprow .v { float: right; font-size: 12px; text-align: right; }
+.nfupmsg { margin: 6px 0 2px; font-size: 11px; line-height: 16px; overflow: hidden; }
+body.dark  .nfupmsg { color: #9aa3b0; }
+body.light .nfupmsg { color: #5d6673; }

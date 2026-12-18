@@ -1,0 +1,38 @@
+/* =====================================================================
+ * 测速页样式 —— 【v0.5 重写，改为极简补色版】
+ *
+ * ★为什么这个文件几乎是空的★
+ * 原版 v1.4.28 只有 style.css 一个样式表，测速页的全部布局都在那里，
+ * 而且是「绝对定位 + 固定画布」的写法，按 320x480 的屏精确摆位：
+ *     .stgo              left:50px  top:122px  220x220
+ *     .one .card.strc    top:76px  119x124   (左 left:10 / 右 left:165)
+ *     .one .card.ststat  top:230px 298x42
+ *     .stpills           top:352px 300x28
+ *
+ * 我上一版在这里重写了 display/margin/height（例如把 .stgo 改成
+ * display:block; height:46px; margin:14px 18px），等于把这些绝对定位
+ * 元素从画布上拽下来，整页尺寸就全乱了。
+ *
+ * 本轮原则：★不再重写任何尺寸与定位★，只补配色，
+ * 且只针对原版没管过、由主程序新注入的少数类。
+ * ===================================================================== */
+
+/* 1) 主程序注入的折线容器：原版只给了高度，这里只补圆角，不动尺寸 */
+.st-line-chart { border-radius: 6px; }
+
+/* 2) 测速页分段选择条（节点/方向/时长）：原版没给 .stsegc 配色，只补颜色 */
+body.dark  .stsegc { color: #c8cfe0; }
+body.light .stsegc { color: #3a4256; }
+body.dark  .stsegc.on { color: #ffffff; }
+body.light .stsegc.on { color: #ffffff; }
+
+/* 3) 失败/提示文字：原版用到 .stmiss 但没上色，补一个可读色 */
+body.dark  .stmiss { color: #ffb0a2; }
+body.light .stmiss { color: #c03a22; }
+
+/* ---------------------------------------------------------------------
+ * 禁止清单（避免以后重复踩坑）：
+ *   不要写 .stgo / .stagain / .stbig / .strc / .ststat / .stpills /
+ *           .st-gauge-dial / .string 的 width、height、position、top、left、
+ *           margin、padding —— 它们全部由 style.css 的绝对定位控制。
+ * --------------------------------------------------------------------- */

@@ -1,0 +1,130 @@
+/* NF-NBAR-CSS v0.3.8.40 */
+/* ===== NF-NBAR v0.3.8.36: 顶部下拉通知栏 =====
+ * 结构（由 src/nbar_block.inc 的 nbar_html() 生成）：
+ *   .nbp 面板 → .nbhd 头部（大时间 + 运营商/日期）→ .nbst 概要行
+ *   → .nbq 四个快捷开关 → .nbtt 分组小标题 → .nbc 通知卡（x3）→ .nbf 底部按钮
+ *
+ * ⚠ litehtml 的实现限制（踩过的坑，改之前先看）：
+ *   · 没有 flex / grid，只有 inline-block、float、table
+ *   · **不支持 box-sizing: border-box**：写 width:71px + padding + border 时，实际宽度是
+ *     71 + 左右 padding + 左右 border，四个开关会挤成 3+1 两行。所以这里的宽度一律
+ *     按「外框宽度」算：width 已包含 padding 与 border（自己减掉），max-width 兜底。
+ *   · 不支持 position: absolute，也不能用负 margin 把元素拉出容器。
+ *   · white-space: nowrap 生效，文字不会折行；超出靠 overflow: hidden 裁掉。
+ * 面板总宽 320，左右各留 10~14，四开关可用宽度约 292。
+ */
+body.mo .nbp { width: 320px; padding: 6px 0 0; font-size: 13px; }
+/* 头部：左边大号时间，右边两行（运营商 / 日期），都靠右 */
+.nbp .nbhd { height: 46px; padding: 2px 14px 0; overflow: hidden; }
+.nbp .nbht { display: inline-block; width: 110px; vertical-align: top;
+             font-size: 34px; line-height: 42px; font-weight: 700; letter-spacing: -1px; }
+.nbp .nbhr { display: inline-block; width: 168px; vertical-align: top; text-align: right; padding-top: 3px; }
+.nbp .nbho { display: block; font-size: 13px; line-height: 18px; font-weight: 700; }
+.nbp .nbd  { display: block; font-size: 11px; line-height: 16px; }
+/* 概要行：电量 / 已连接台数 / WiFi */
+.nbp .nbst { padding: 0 14px; font-size: 11.5px; line-height: 16px; }
+/* 亮度行：左边「亮度」标签，右边百分比。滑条本身由原生 nbar_draw_bright() 画在
+ * 标签行下沿（NBAR_BR_Y=96），所以这里只留出空间，不画任何东西。
+ * ⚠ 总高必须严格保持 26px（padding-top 10 + height 16）：
+ *   y = 6(面板) + 48(头部) + 16(概要) + 26(本行) = 96，正好原生滑条的坐标。
+ *   改 padding 或 height 会让滑条错位压在别的元素上。
+ * 【v0.3.8.40 优化 · 「亮度」二字】原来左右 20px、字号 11px、深色主题用 #8d97a3：
+ *   · 比概要行（14px）多缩进 6px，和上面「电量…已连接…」左边缘对不齐；
+ *   · 11px 灰字配右边 11px 加粗白字，标签像被淡化，辨识度差。
+ *   现在左边缘对齐到 14px；字号提到 12px 并加粗（litehtml 支持 font-weight）；
+ *   标签色从 #8d97a3 提到 #bec9d6，与右侧数值亮度接近，整体读作「亮度 34%」。 */
+/* 【v0.3.8.40 · 「亮度」二字已去掉】
+ * 用户要求把亮度行左边的「亮度」两个字整段去掉，只保留右侧百分比。
+ * 左槽（.nbrl）保留成空占位，宽度不变，这样百分比仍然贴右边缘、
+ * 与概要行右端对齐；如果删掉 .nbrl，litehtml 会把百分比顶到左边。 */
+.nbp .nbr { padding: 10px 14px 0; height: 16px; overflow: hidden; }
+.nbp .nbrl { display: inline-block; width: 212px; vertical-align: top;
+             font-size: 12px; line-height: 16px; font-weight: 700; }
+.nbp .nbrv { display: inline-block; width: 80px; vertical-align: top; text-align: right;
+             font-size: 12px; line-height: 16px; font-weight: 700; }
+/* 原生滑条的占位：把后面的开关往下推，避开亮度条。
+ * 【v0.3.8.40 修复】原来是 24px → 卡片顶边算到 y=126，而 nbar_block.inc 里
+ * 图标是按「卡片顶边 = 120」用固定坐标画的（NBAR_TILE_Y0=120，圆心 141），
+ * 两者差 6~8px，图标会贴到卡片上边框、整体偏上。
+ * 这里改成 18px：6(面板上内边距)+48(头部)+16(概要)+26(亮度行)+18+6(.nbq 上内边距)
+ * = 120，正好与原生假设一致；亮度条最低点到 105，与卡片留出 15px 空隙，
+ * 不会再出现「调亮度的和四个按钮挨在一起」。 */
+.nbp .nbbflat { height: 18px; font-size: 0; line-height: 0; overflow: hidden; }
+/* 四个快捷开关：一排 4 个。外框总宽 68，间距 4 → 68*4 + 4*3 = 284，容器 300 装得下。
+ * padding 左右各 4、border 1，内容宽 58，够放「移动数据」四字（11.5px≈46px）。 */
+/* 容器内容宽 = 320 - 10 - 10 = 300。litehtml 不支持 box-sizing，
+ * 每个开关外框 = width + 左padding + 右padding + 左border + 右border。
+ * 取 width58 + 3+3 + 1+1 = 66，间距 2 → 66*4 + 2*3 = 270 ≤ 300，单行放得下。
+ * （之前 60+4+4+1+1=70、间距 3 → 289 > 300 的内容区 280，所以被挤成 3+1 两行。） */
+.nbp .nbq { padding: 6px 8px 0; overflow: hidden; white-space: nowrap; }
+/* 每个开关：外框 66 + 左右 padding 2+2 + 左右 border 1+1 = 72，
+ * 4 个 288 + 间距 2*3 = 294 ≤ 300，刚好一行。
+ * 底色透明（直接露出面板雾面），只留一圈很淡的描边，跟下拉面板同一底色。 */
+.nbp .nbqt { display: inline-block; vertical-align: top;
+             width: 66px; height: 74px; margin: 0 2px 0 0; padding: 6px 2px 0;
+             border: 1px solid #2b303b; border-radius: 13px;
+             text-decoration: none; text-align: center; overflow: hidden; }
+.nbp .nbqt.last { margin-right: 0; }
+/* 圆形图标的位置占位：圆圈和图标本身由原生 nbar_draw_tileicons() 画， */
+.nbp .nbqi { display: block; width: 32px; height: 32px; margin: 0 auto; }
+.nbp .nbql { display: block; margin-top: 4px; font-size: 10.5px; line-height: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.nbp .nbqs { display: block; margin-top: 2px; font-size: 9.5px; line-height: 13px; white-space: nowrap; overflow: hidden; }
+/* 分组小标题 */
+.nbp .nbtt { padding: 10px 14px 4px; font-size: 11px; line-height: 14px; }
+/* 通知卡：标题一行 + 摘要一行，整块可点。左右各 10 → 宽 300 */
+.nbp .nbc { display: block; width: 276px; margin: 0 10px 5px; padding: 7px 11px 8px;
+            border-radius: 13px; text-decoration: none; overflow: hidden; }
+.nbp .nbc b { display: block; font-size: 12.5px; line-height: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.nbp .nbcs { display: block; margin-top: 1px; font-size: 11px; line-height: 15px; white-space: nowrap; overflow: hidden; }
+/* 底部两个大按钮：外框 145*2 + 4 = 294，容器 300 */
+.nbp .nbf { padding: 6px 10px 0; overflow: hidden; }
+.nbp .nbfb { display: inline-block; width: 145px; height: 34px;
+             margin-right: 4px; border-radius: 17px; text-align: center;
+             font-size: 12.5px; line-height: 34px; font-weight: 700; text-decoration: none; }
+.nbp .nbfb.last { margin-right: 0; }
+/* 面板内「关闭移动数据」确认卡 */
+.nbp .nbcf { margin: 22px 14px 0; padding: 16px 14px 14px; border-radius: 15px; }
+.nbp .nbcf b { display: block; font-size: 14px; line-height: 19px; font-weight: 700; }
+.nbp .nbcfn { display: block; margin-top: 4px; font-size: 11.5px; line-height: 16px; }
+.nbp .nbcfb { margin-top: 16px; overflow: hidden; }
+.nbp .nbcfb .nbfb { width: 132px; }
+/* 深色主题（默认） */
+.nbp.dark, body.dark .nbp { color: #eef1f6; }
+body.dark .nbp .nbho { color: #eef1f6; }
+body.dark .nbp .nbd  { color: #9aa3ae; }
+body.dark .nbp .nbst { color: #8d97a3; }
+body.dark .nbp .nbrl { color: #bec9d6; }
+body.dark .nbp .nbrv { color: #ffffff; }
+body.dark .nbp .nbtt { color: #98a2ae; }
+body.dark .nbp .nbqt { background: transparent; border-color: #2b303b; }
+body.dark .nbp .nbqt.on { background: transparent; border-color: #2b303b; }
+body.dark .nbp .nbql { color: #eef1f6; }
+body.dark .nbp .nbqs { color: #9aa3ae; }
+body.dark .nbp .nbqt.on .nbqs { color: #dce9ff; }
+body.dark .nbp .nbc { background: transparent; border: 1px solid #2b303b; }
+body.dark .nbp .nbc b { color: #eef1f6; }
+body.dark .nbp .nbcs { color: #98a2ae; }
+body.dark .nbp .nbfb { background: #2a2d36; color: #dfe4ec; }
+body.dark .nbp .nbfb.p { background: #1f6fe0; color: #ffffff; }
+body.dark .nbp .nbcf { background: #23262e; }
+body.dark .nbp .nbcfn { color: #98a2ae; }
+/* 浅色主题 */
+body.light .nbp .nbho { color: #1b1d22; }
+body.light .nbp .nbd  { color: #6b7280; }
+body.light .nbp .nbst { color: #7a8290; }
+body.light .nbp .nbrl { color: #5d6673; }
+body.light .nbp .nbrv { color: #1b1d22; }
+body.light .nbp .nbtt { color: #7a8290; }
+body.light .nbp .nbqt { background: transparent; border-color: #d9dee7; }
+body.light .nbp .nbqt.on { background: transparent; border-color: #d9dee7; }
+body.light .nbp .nbql { color: #1b1d22; }
+body.light .nbp .nbqs { color: #6b7280; }
+body.light .nbp .nbqt.on .nbql { color: #ffffff; }
+body.light .nbp .nbqt.on .nbqs { color: #dce9ff; }
+body.light .nbp .nbc { background: transparent; border: 1px solid #d9dee7; }
+body.light .nbp .nbc b { color: #1b1d22; }
+body.light .nbp .nbcs { color: #6b7280; }
+body.light .nbp .nbfb { background: #eef1f6; color: #2b2f38; }
+body.light .nbp .nbfb.p { background: #1f6fe0; border-color: #2f7ff0; color: #ffffff; }
+body.light .nbp .nbcf { background: #ffffff; border: 1px solid #dde1e8; }
+body.light .nbp .nbcfn { color: #6b7280; }

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}} one">
+  {{STATUSBAR}}
+  <div class="subtop"><a href="act:backfunc" id="bk" class="bk"></a><a href="act:backfunc" class="tl">AT 指令</a></div>
+
+  <div class="card mon atcmd-card">
+    <div class="ml"><span class="k">AT 命令</span><div class="atval">{{ATCMD}}</div></div>
+  </div>
+
+  <div class="card mon atcmd-quick">
+    <div class="atqtitle">快捷指令</div>
+    <div class="atqgrid">
+      <a href="act:at:AT+CGMR" class="atq">AT+CGMR</a>
+      <a href="act:at:AT+CSQ" class="atq">AT+CSQ</a>
+      <a href="act:at:AT+CIMI" class="atq">AT+CIMI</a>
+      <a href="act:at:AT+CGSN" class="atq">AT+CGSN</a>
+      <a href="act:at:AT+COPS?" class="atq">AT+COPS?</a>
+      <a href="act:at:AT+CPIN?" class="atq">AT+CPIN?</a>
+      <a href="act:at:AT+CFUN?" class="atq">AT+CFUN?</a>
+      <a href="act:at:AT+CSQ?" class="atq">AT+CSQ?</a>
+    </div>
+  </div>
+
+  <div class="card mon atcmd-kbd">
+    <div class="atkrow">
+      <a href="act:atin:clr" class="atk fn">清空</a>
+      <a href="act:atin:del" class="atk fn">删除</a>
+      <a href="act:atsend" class="atk go">发送</a>
+    </div>
+    <div class="atkpgrid">
+      <a href="act:atin:+" class="atk">+</a><a href="act:atin:A" class="atk">A</a><a href="act:atin:T" class="atk">T</a><a href="act:atin:C" class="atk">C</a><a href="act:atin:G" class="atk">G</a>
+      <a href="act:atin:M" class="atk">M</a><a href="act:atin:R" class="atk">R</a><a href="act:atin:S" class="atk">S</a><a href="act:atin:Q" class="atk">Q</a><a href="act:atin:P" class="atk">P</a>
+      <a href="act:atin:I" class="atk">I</a><a href="act:atin:N" class="atk">N</a><a href="act:atin:O" class="atk">O</a><a href="act:atin:?" class="atk">?</a><a href="act:atin:=}" class="atk">=</a>
+      <a href="act:atin:0" class="atk">0</a><a href="act:atin:1" class="atk">1</a><a href="act:atin:2" class="atk">2</a><a href="act:atin:3" class="atk">3</a><a href="act:atin:4" class="atk">4</a>
+      <a href="act:atin:5" class="atk">5</a><a href="act:atin:6" class="atk">6</a><a href="act:atin:7" class="atk">7</a><a href="act:atin:8" class="atk">8</a><a href="act:atin:9" class="atk">9</a>
+      <a href="act:atin:sp" class="atk">␣</a><a href="act:atin:." class="atk">.</a><a href="act:atin:," class="atk">,</a><a href="act:atin:#" class="atk">#</a><a href="act:atin:*" class="atk">*</a>
+    </div>
+  </div>
+
+  <div class="immsg atresp">{{ATRESP}}</div>
+  <div class="pgpad"></div>
+</body>
+</html>

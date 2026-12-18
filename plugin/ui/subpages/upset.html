@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}} one wifi">
+  {{STATUSBAR}}
+  <div class="subtop"><a href="act:backfunc" id="bk" class="bk"></a><a href="act:backfunc" class="tl">中继设置</a></div>
+  <div class="card rlcfg">
+    <div class="rlet">连接上游 Wi-Fi</div>
+    <div class="rles">把这台设备的移动数据，通过中继分享给你身边的设备。</div>
+    <div class="rlstt">{{RLSTATE}}</div>
+    <div class="rlbar">
+      <a href="act:rltoggle" class="blc{{RLTOG}}">中继 {{RLTOGTXT}}</a>
+      <a href="act:rlband:2" class="blc{{RLB2}}">2.4G</a>
+      <a href="act:rlband:5" class="blc{{RLB5}}">5G</a>
+      <a href="act:rldisc" class="blc">断开</a>
+    </div>
+    <div class="rlnote">当前频段 {{RLBANDTXT}}。频段切换会断开上游再重连；开关和频段与后台「Wi-Fi 中继」共用同一份状态。</div>
+  </div>
+  {{TOAST}}
+<div class="pgpad"></div>
+</body>
+</html>

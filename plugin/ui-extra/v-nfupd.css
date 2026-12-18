@@ -1,0 +1,10 @@
+/* ---- v0.3.8.5 「关于本机」底部屏幕更新卡（一键更新 / 本机更新）---- */
+/* 这段会被 install.sh 以「缺 .nfuprow 标记才追加」的方式并进设备 style.css，
+   所以标记选择要稳定（.nfuprow 是本版独有），以后改样式请保留该标记。 */
+.card.abup { padding: 10px 14px 12px; }
+.nfuprow { overflow: hidden; font-size: 0; line-height: 20px; }
+.nfuprow .k { float: left; font-size: 12px; }
+.nfuprow .v { float: right; font-size: 12px; text-align: right; }
+.nfupmsg { margin: 6px 0 2px; font-size: 11px; line-height: 16px; overflow: hidden; }
+body.dark  .nfupmsg { color: #9aa3b0; }
+body.light .nfupmsg { color: #5d6673; }

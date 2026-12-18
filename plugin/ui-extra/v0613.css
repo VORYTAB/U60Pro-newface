@@ -1,0 +1,11 @@
+/* ===== v0.6.13 追加：入口卡箭头与子页按钮 ===== */
+/* 根治（指向文件中部原始规则）：
+ *   .adent .adar 去掉 float:right + margin-top:-20px
+ *     —— 左下角「0」就是› 箭头被甩出卡片（同屏两张卡 ⇒ 两个）；
+ *   .card.adcfg .blc 钉死 82px×30px（3×82+2×6=258 < 272，不再换行出屏）。
+ * litehtml 支持 !important（style::add_parsed_property），故这里只保留一层兜底。 */
+.card.adent { height: 40px !important; overflow: hidden !important; }
+.card.adent .adet { overflow: hidden !important; }
+.adent .adar { float: none !important; position: static !important; display: inline-block !important;
+               margin: 0 0 0 6px !important; line-height: 22px !important; font-size: 14px !important; }
+

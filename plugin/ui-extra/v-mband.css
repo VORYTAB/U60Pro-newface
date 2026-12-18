@@ -1,0 +1,11 @@
+/* NF-MBAND-CSS v0.3.8.5 —— WiFi 设置页「多频合一」卡片 + 子页顶部留白
+ * PANEL-ONLY 路径不整棵替换 style.css，只能增量追加。
+ * 判重标记：.card.wfband（旧 style.css 里没有，缺即追加）。 */
+.subsp { display: block; height: 6px; }
+.card.wfband { height: 40px; padding: 9px 14px; }
+.wfband-top { overflow: hidden; }
+.wfband-nm { float: left; }
+.wfband-nm b { display: block; font-size: 15px; line-height: 20px; font-weight: 600; }
+.wfband-nm span { display: block; font-size: 11px; line-height: 15px; opacity: .6; }
+.wfband-top .sw { float: right; margin-top: 2px; }
+.wfband-st { clear: both; font-size: 12px; line-height: 16px; margin-top: 2px; opacity: .65; }

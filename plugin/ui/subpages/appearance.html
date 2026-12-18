@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop"><a href="act:backfunc" id="bk" class="bk"></a><a href="act:backfunc" class="tl">外观</a></div>
+  <span class="aphd2">壁纸 · 选择要更改的屏幕</span>
+  <div class="apbig">
+    <a href="act:aptab:0" class="apbc"><span id="apv-H" class="apvb{{APHON}}"></span><span class="apl{{APHON}}">主屏 · {{APHNAME}}</span></a><a href="act:aptab:1" class="apbc"><span id="apv-L" class="apvb{{APLON}}"></span><i style="display:none">{{TIME}}</i><span class="apl{{APLON}}">锁屏 · {{APLNAME}}</span></a>
+  </div>
+  <div class="card wpc">
+    <div class="aphd"><span class="k r">点上面切换主屏 / 锁屏</span><span class="ct">{{APTABTITLE}}</span></div>
+    {{APSWATCHES}}
+  </div>
+  <span class="aphd2">颜色 · 卡片透明度</span>
+  <div class="card wpc">
+    <div class="ct">文字颜色</div>
+    {{APTHEMEBLK}}
+  </div>
+  <div class="card wpc">
+    <div class="ct">卡片不透明度</div>
+    {{CARDSEG}}
+  </div>
+  <a href="act:sub:lockwidgets.html" class="card devbar"><span class="dl">锁屏小组件</span><span class="dr">{{LWSUM}} ›</span></a>
+  <div class="subend"></div>
+  {{TOAST}}
+</body>
+</html>

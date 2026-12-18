@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop"><a href="act:backfunc" id="bk" class="bk"></a><a href="act:backfunc" class="tl">Mihomo</a></div>
+  <div class="card adcfg">
+    <div class="adt">Mihomo</div>
+    <div class="ads">当前状态：已停止</div>
+    <div class="adbar">
+      <a href="act:mhm:start" class="blc narrow">启动</a>
+      <a href="act:mhm:stop" class="blc narrow warn">停止</a>
+      <a href="act:mhm:restart" class="blc narrow">重启</a>
+    </div>
+    <div class="adnote">点「启动」开始代理（首次需建立 TUN 与 iptables 规则）。</div>
+  </div>
+  <div class="pgpad"></div>
+</body>
+</html>

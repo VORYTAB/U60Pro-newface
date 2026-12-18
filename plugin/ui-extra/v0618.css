@@ -1,0 +1,33 @@
+/* ===== v0.6.18 追加：广告拦截页「开启拦截」按钮尺寸与文字站位修正 ===== */
+/* ----------------------------------------------------------------------------
+ * v0.6.18 追加：防护规则卡主按钮（开启拦截 / 关闭拦截）文字贴顶 + 宽度不匹配
+ *
+ * 用户反馈（2026-11-02）：这个按钮「大小与文字站位」不对。
+ *
+ * 根因（逐条算过）：
+ *   1) 按钮内容是 <b>开启拦截</b>，而全局 .blc b（第 1165 行）写死了
+ *      font-size:15px / line-height:17px / font-family:num。
+ *      <b> 是 display:block，**不会继承**父级 .blc.wide 的 line-height:38px，
+ *      于是 38px 高的按钮里，文字只按 17px 行高排在顶部 —— 视觉上整体偏上、
+ *      下方空一大块，这就是「文字站位不对」。
+ *   2) v0.6.17 把 min-width 定成 108px（按 4 字 × 14px 估的），但实际字号被
+ *      .blc b 顶到 15px，4 字约 60px，而内宽只有 108-2×26=56px —— 文字撑破
+ *      内容盒，看起来又窄又挤，像「按钮框太大」。
+ *
+ * 修法：把 <b> 的字号/行高/字体全部显式钉死，不再依赖继承；宽度按
+ *       「4 字 × 15px + 左右各 30px」= 120px 重算。
+ *       选择器带上 .card.adcen 前缀，确保压过 v0.6.17 的同名规则
+ *       （v0.6.17 用的是 .card.adcen .adbar .blc.wide，权重更高）。
+ * -------------------------------------------------------------------------- */
+.card.adcen .adbar .blc.wide {
+    display: inline-block; box-sizing: border-box;
+    width: auto; min-width: 120px; margin: 0; padding: 0 30px;
+    height: 38px; line-height: 38px; text-align: center;
+    border-radius: 10px; font-size: 15px; text-decoration: none; }
+.card.adcen .adbar .blc.wide b {
+    display: block; font-family: inherit; font-weight: 700;
+    font-size: 15px; line-height: 38px; letter-spacing: 0; }
+/* 「重新应用」次级按钮：同样钉死 <b>，否则它也会贴顶 */
+.card.adcen .adbar .blc.narrow b {
+    display: block; font-family: inherit; font-weight: 700;
+    font-size: 12px; line-height: 30px; }

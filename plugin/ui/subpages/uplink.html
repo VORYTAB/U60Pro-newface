@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}} one wifi">
+  {{STATUSBAR}}
+  <div class="subtop"><a href="act:backfunc" id="bk" class="bk"></a><a href="act:backfunc" class="tl">WiFi 中继</a></div>
+  <div class="card mon atcmd-card rlcfg">
+    <span class="k">连接上游 Wi-Fi</span>
+    <div class="atval">{{RLSTATE}}</div>
+    <div class="rlnote">把这台设备连上的 Wi-Fi，分享给你身边的设备。本功能只用 Wi-Fi 无线电，<b>不依赖 SIM 卡</b>，没插卡也能用。</div>
+  </div>
+  <div class="card mon atcmd-quick rlcfg">
+    <div class="atqtitle">中继开关与频段</div>
+    <div class="rlbar">
+      <a href="act:rltoggle" class="blc{{RLTOG}}">中继 {{RLTOGTXT}}</a>
+      <a href="act:rldisc" class="blc">断开</a>
+      <a href="act:rlband:2" class="blc{{RLB2}}">2.4G</a>
+      <a href="act:rlband:5" class="blc{{RLB5}}">5G</a>
+    </div>
+    <div class="rlnote">当前频段 {{RLBANDTXT}}。频段切换会断开上游再重连；开关和频段与后台「Wi-Fi 中继」共用同一份状态。</div>
+  </div>
+  <div class="card mon atcmd-quick rlcfg">
+    <div class="atqtitle">已保存的网络 · {{RLSAVEDN}}</div>
+    <div class="rlnlist">{{RLSAVED}}</div>
+  </div>
+  <div class="card mon atcmd-quick rlcfg">
+    <div class="atqtitle">附近的 Wi-Fi</div>
+    {{RLSCANBTN}}
+    <div class="rlnlist">{{RLNETS}}</div>
+  </div>
+  <div class="card mon atcmd-quick rlcfg">
+    <div class="atqtitle">手动设置</div>
+    <div class="rlfl {{RLFS0}}"><a href="act:rlfield:0" class="rlfw"><span class="k">Wi-Fi 名称</span><span class="rlfv">{{RLSSID}}</span></a></div>
+    <div class="rlfl {{RLFS1}}"><a href="act:rlfield:1" class="rlfw"><span class="k">密码</span><span class="rlfv dim">{{RLPASS}}</span></a></div>
+    <div class="rlsecrow">
+      <a href="act:rlsec:0" class="blc {{RLSC0}}">开放</a>
+      <a href="act:rlsec:1" class="blc {{RLSC1}}">WPA2</a>
+      <a href="act:rlsec:2" class="blc {{RLSC2}}">WPA3</a>
+      <a href="act:rlsec:3" class="blc {{RLSC3}}">混合</a>
+    </div>
+  </div>
+  <div class="card mon atcmd-kbd rlkbd">
+    {{RLKEYS}}
+  </div>
+  <a href="act:rlsave" class="card resetbtn2 rlgo2">保存并连接</a>
+  {{TOAST}}
+  <div class="pgpad"></div>
+</body>
+</html>

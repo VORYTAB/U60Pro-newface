@@ -1,0 +1,1637 @@
+# 屏幕界面 en 翻译：中文原文<TAB>译文；%s 通配，译文可用 %1$s 调顺序。查缺：python3 scripts/i18n-check.py
+未命名设备	Unnamed Device
+其他设备	Other Devices
+%s 个规则列表	%s filter lists
+操作失败，AdGuard 没响应	Failed: AdGuard not responding
+规则更新失败	Rule update failed
+已更新 %s 个规则列表	Updated %s filter lists
+规则已是最新	Rules are up to date
+%s 小时 %s 分	%s h %s min
+%s 分 %s 秒	%s min %s s
+字节	ByteDance
+腾讯	Tencent
+阿里	Alibaba
+友盟	Umeng
+小米	Xiaomi
+百度	Baidu
+快手	Kuaishou
+美团	Meituan
+京东	JD
+小红书	Xiaohongshu
+苹果	Apple
+谷歌	Google
+高级版授权过期超过 7 天，联网后会自动续签，几秒后再试	Pro license expired over 7 days ago; it renews automatically when online. Retry in a few seconds.
+高级版还没激活，先在 2333 插件里激活	Pro not activated. Activate it in the 2333 plugin first.
+正在更新授权，请保持联网，稍后再试	Renewing license. Stay online and try again later.
+高级版授权校验没通过，请联系卖家	Pro license check failed. Contact the seller.
+读取中…	Loading…
+需要高级版授权	Pro license required
+运行中	Running
+安装中…	Installing…
+没在运行	Not running
+未安装	Not installed
+已暂停	Paused
+已关闭	Off
+已拦截	Blocked
+次	times
+正在读取…	Loading…
+广告拦截是高级版功能	Ad Blocking is a Pro feature
+授权不可用	License unavailable
+AdGuard Home 运行中	AdGuard Home running
+广告照常在拦。它的网页后台设了登录密码，屏幕要用同一个账号才能读统计、开关拦截。	Ads are still blocked. Its web admin has a password; the screen needs the same account to read stats and toggle blocking.
+保存的密码不对	Saved password is wrong
+后台有登录密码	Admin has a password
+重新填账号密码	Re-enter login
+填一次账号密码	Enter login once
+电脑打开 2333 后台 → 插件「Beacon UI」→「广告拦截」页签，填 AdGuard 后台的账号密码，屏幕就能用了	On a PC, open the 2333 panel → plugin "Beacon UI" → "Ad Blocking" tab, enter the AdGuard admin login, and the screen will work
+网页后台	Web Admin
+电脑打开	On a PC, open
+AdGuard Home 还没设置好	AdGuard Home not set up
+初始化向导没走完	Setup wizard not finished
+程序在运行，但它的初始化向导还没走完，现在不会拦广告。	It's running, but its setup wizard isn't finished, so ads aren't blocked yet.
+走完初始化向导	Finish setup wizard
+电脑浏览器打开下面的网页后台，按向导设好端口和账号，回来屏幕就能用了	Open the web admin below in a PC browser, set the port and account per the wizard, and the screen will work
+AdGuard Home 在运行	AdGuard Home running
+屏幕连不上它	Screen can't reach it
+程序在运行，但屏幕连不上它的网页后台（配置里是 %s:%s），读不到统计。	It's running, but the screen can't reach its web admin (configured as %s:%s), so no stats.
+本机	Device
+检查网页后台	Check web admin
+电脑打开 2333 →「广告拦截」页签看看状态，或在 AdGuard 网页后台「设置」里把监听地址改成 0.0.0.0	On a PC, open 2333 → "Ad Blocking" tab to check status, or set the listen address to 0.0.0.0 in AdGuard web admin "Settings"
+AdGuard Home 没在运行	AdGuard Home not running
+已安装	Installed
+程序已经装在 U60 上，但现在没有运行，广告不会被拦。	It's installed on the U60 but not running, so ads aren't blocked.
+启动	Start
+进行中	In progress
+等待	Waiting
+完成	Done
+准备中	Preparing
+安装中	Installing
+装好自动开启	Starts when installed
+下载	Download
+校验	Verify
+安装启动	Install & start
+可以先去做别的，装好后这里会显示拦截统计。	You can do other things; block stats will show here once installed.
+正在安装	Installing
+功能说明	Features
+未安装 · 高级版免费用	Not installed · Free with Pro
+拦广告和跟踪	Block ads & trackers
+开屏广告、弹窗、统计上报	Splash ads, pop-ups, analytics
+全屋生效	Whole-home coverage
+连着 U60 的设备都不用设置	No setup on devices using the U60
+看得到拦了什么	See what's blocked
+拦截次数、最多的域名和设备	Block counts, top domains & devices
+随时暂停	Pause anytime
+网站打不开时先停一会儿	Pause it if a site won't load
+上次没装好：%s	Last install failed: %s
+%s · 约 11 MB	%s · ~11 MB
+从我们服务器下载开源的 AdGuard Home，卸载会还原	Downloads open-source AdGuard Home from our server; uninstall restores everything
+重新安装	Reinstall
+一键安装	Install
+%s后自动恢复	Resumes in %s
+广告照常显示	Ads shown as usual
+%s 台设备在保护中	%s devices protected
+连着的设备都在保护中	Connected devices protected
+24 小时拦截	24h Blocking
+24 小时	24 h
+查询	Queries
+拦截	Blocked
+拦截率	Block Rate
+平均响应	Avg Response
+拦截中	Blocking
+暂停中，到时间自动恢复	Paused, resumes automatically
+连着 U60 的手机、电脑都生效，不用单独设置	Works for phones & PCs on the U60, no setup needed
+打开后连着 U60 的设备都会拦广告	When on, devices on the U60 get ads blocked
+暂停拦截	Pause Blocking
+到点自动恢复	Resumes automatically
+立即恢复	Resume Now
++10 分钟	+10 min
++1 小时	+1 h
+某个网站打不开时先停一下	Pause if a site won't load
+10 分钟	10 min
+1 小时	1 h
+到明早	Until morning
+查询最多的设备	Top Devices by Queries
+拦截最多	Most Blocked
+24 小时查询	24h Queries
+· %s 分钟前更新	· updated %s min ago
+· %s 小时前更新	· updated %s h ago
+· %s 天前更新	· updated %s days ago
+过滤规则	Filter Rules
+立即更新	Update Now
+规则没下载下来：点立即更新，或在网页后台换规则库	Rules not downloaded: tap Update Now, or change lists in web admin
+%s · %s 条%s	%s · %s rules%s
+，看日志、加白名单	, view logs & allowlist
+广告拦截已开启	Ad Blocking on
+广告拦截已关闭	Ad Blocking off
+已暂停 %s	Paused %s
+0 秒	0 s
+正在更新过滤规则	Updating filter rules
+正在启动 AdGuard Home	Starting AdGuard Home
+已经装好了	Already installed
+正在安装，请稍等	Installing, please wait
+安装脚本不在，请先更新屏幕程序	Install script missing, update the screen app first
+开始安装广告拦截	Installing Ad Blocking
+中国移动	China Mobile
+中国联通	China Unicom
+中国电信	China Telecom
+中国广电	China Broadnet
+移动	CMCC
+联通	Unicom
+电信	Telecom
+写不进去：%s	Write failed: %s
+AT 口 %s 没回 OK（%s）	AT port %s didn't return OK (%s)
+无回复	no reply
+运营商不对	Wrong carrier
+飞猫分身卡没打开	Feimao Multi-SIM is off
+正在切换，等这次切完	Switching, wait for it to finish
+刚切换过，%s 秒后再试	Just switched, retry in %s s
+SIM 卡还没就绪（%s）	SIM not ready (%s)
+读不到	unreadable
+PIN 剩余次数是 %s，不是 3 次，为了不锁卡不切换	PIN retries left is %s, not 3; not switching to avoid locking the SIM
+现在已经是%s	Already on %s
+==== 切换到%s（码 %s）	==== Switch to %s (code %s)
+切换前：卡槽 %s，卡号尾号 %s，%s（%s%s），PIN 剩余 %s 次，PUK 剩余 %s 次，PIN 锁 %s，卡状态 %s	Before: slot %1$s, SIM ending %2$s, %3$s (%4$s%5$s), PIN retries left %6$s, PUK retries left %7$s, PIN lock %8$s, SIM state %9$s
+未知	Unknown
+不切换：%s	Not switching: %s
+没有切换：%s	Not switched: %s
+找不到能用的 AT 口，没有发切换指令	No usable AT port, switch command not sent
+找不到能用的 AT 口，没有切换	No usable AT port, not switched
+卡里现在的网络（IMSI 前 5 位）：%s	Current SIM network (IMSI first 5 digits): %s
+用 %s 发 %s	Sending %2$s via %1$s
+卡的回复：%s	SIM reply: %s
+（10 秒没回复）	(no reply in 10 s)
+卡里的网络变成 %s	SIM network changed to %s
+已是%s（卡 %s，原厂 %s%s），从发指令算用了 %s 秒	Now on %s (SIM %s, modem %s%s), %s s after command
+能上网了，从发指令算用了 %s 秒	Online, %s s after command
+切换后：卡槽 %s，卡号尾号 %s，%s（%s%s），PIN 剩余 %s 次，PUK 剩余 %s 次，PIN 锁 %s，卡状态 %s	After: slot %1$s, SIM ending %2$s, %3$s (%4$s%5$s), PIN retries left %6$s, PUK retries left %7$s, PIN lock %8$s, SIM state %9$s
+PIN 剩余次数少了 %s 次，这不是飞猫分身卡，已自动关闭飞猫切换	PIN retries dropped by %s. Not a Feimao Multi-SIM; Feimao switching turned off
+判定：不是飞猫分身卡（%s），已关闭开关	Verdict: not a Feimao Multi-SIM (%s), switch turned off
+卡回复密码错	SIM replied: wrong PIN
+PIN 次数变少	PIN retries dropped
+已切换到%s，%s 秒后联网	Switched to %s, online after %s s
+已切换到%s，%s 秒内还没联上网	Switched to %s, still offline after %s s
+判定：切换成功%s	Verdict: switched%s
+，但还没联网	, but not online yet
+没切过去：%s	Switch failed: %s
+卡没回复	No SIM reply
+判定：没切过去	Verdict: switch failed
+找不到程序路径	Program path not found
+启动失败	Failed to start
+自检：找不到能用的 AT 口	Self-test: no usable AT port
+自检：AT 口 %s，卡里的网络 %s，PIN 锁查询 %s	Self-test: AT port %s, SIM network %s, PIN lock query %s
+err=写设置失败	err=Failed to save settings
+开关：%s	Switch: %s
+打开	On
+关闭	Off
+还没有日志	No logs yet
+飞猫分身卡切换工具 v%s	Feimao Multi-SIM switch tool v%s
+开	On
+关（上次判定不是飞猫分身卡，已自动关闭）	Off (last check: not a Feimao Multi-SIM, auto-disabled)
+关	Off
+当前卡：卡槽 %s · %s%s	Current SIM: slot %s · %s%s
+中国	China
+运营商未知	Carrier unknown
+ICCID 尾号：%s	ICCID ending: %s
+PIN 剩余次数：读不到	PIN retries left: unreadable
+PIN 剩余次数：%s 次%s	PIN retries left: %s%s
+（不是 3 次，不能切换）	(not 3, can't switch)
+状态：正在切换到%s，%s 秒	Status: switching to %s, %s s
+状态：刚切换过，%s 秒后才能再切	Status: just switched, retry in %s s
+状态：空闲	Status: idle
+上次：%s	Last: %s
+没打开	not turned on
+确定这是飞猫分身卡的话，先执行 feimao on	If this is a Feimao Multi-SIM, run feimao on first
+开始切换到%s，移动网络会断开约 30 秒，WiFi 不断…	Switching to %s. Mobile data drops ~30 s, Wi-Fi stays up…
+已结束	Finished
+\r正在切换到%s… %s 秒	\rSwitching to %s… %s s
+还没结束，稍后执行 feimao 查看结果	Not done yet, run feimao later to see the result
+写设置失败	Failed to save settings
+已%s飞猫切换	Feimao switching: %s
+正在切换，等切完再卸载	Switching in progress, uninstall after it finishes
+已卸载（%s 和日志都删了）	Uninstalled (%s and logs removed)
+卸载没删干净：%s	Uninstall incomplete: %s
+失败	failed
+没成功	unsuccessful
+没有成功	not successful
+没能	couldn't
+出错	error
+错误	Error
+不对	incorrect
+无法	unable
+不可用	unavailable
+不能	can't
+先	first
+请	Please
+没有	No
+未	not
+超出	exceed
+冲突	conflict
+至少	at least
+再点一次	tap again
+正给	now powering
+深海	Deep Sea
+暮色	Dusk
+森林	Forest
+晨雾	Mist
+自定义	Custom
+纯色	Solid
+同主屏	Same as Home
+下行测速	Download Test
+上行测速	Upload Test
+准备测速	Preparing
+定位中	Locating
+选择节点	Selecting Server
+探测中	Probing
+测速完成	Test Complete
+测速失败	Test Failed
+测速中	Testing
+测速结束但没有结果	Test ended with no result
+上传	Upload
+正在下载测速组件（约 3MB），请稍候…	Downloading test module (~3 MB), please wait…
+下载失败，请检查网络后重试	Download failed, check network and retry
+下载的文件校验没通过，请重试	File check failed, please retry
+安装失败，可能是存储空间不足	Install failed, storage may be full
+测速组件还没安装，可以在线安装（约 3MB）	Test module not installed. Install online (~3 MB)
+在线安装	Install Online
+重试	Retry
+约用流量	Data Used
+再测一次	Test Again
+上次测速失败，点开始重试	Last test failed, tap Start to retry
+国内	China
+自动	Auto
+双向	Both
+%s 秒	%s s
+一直测	Continuous
+节点	Server
+方向	Dir
+时长	Time
+国内节点	China Server
+测速节点	Test Server
+%s · %s 秒	%s · %s s
+自动选点	Auto Select
+未安装测速器	Tester Not Installed
+正在启动	Starting
+已停止	Stopped
+收起测速	Hide Speed Test
+网络测速	Speed Test
+完整测速仪表盘	Full Speed Dashboard
+自定义页面	Custom Page
+全球网测	Global Test
+上下行	DL+UL
+循环	Loop
+循环测速不会自动停止，注意流量消耗。	Loop test never stops on its own, watch your data usage.
+未安装：	Not installed:
+安装后可用	Available after install
+停止测速	Stop Test
+开始循环测速	Start Loop Test
+开始测速	Start Test
+待机	Idle
+当前上行	Current UL
+当前下行	Current DL
+%s / 峰值 %s Mbps	%s / Peak %s Mbps
+本次速度	This Test
+下行 %s / 上行 %s Mbps	DL %s / UL %s Mbps
+安装测速器后可用	Available after installing tester
+准备就绪	Ready
+点击开始测速	Tap to start test
+网速仪表盘	Speed Dashboard
+测速图表	Speed Chart
+峰值	Peak
+当前	Current
+循环模式 / 手动停止	Loop Mode / Stop Manually
+准备就绪 / %s秒	Ready / %ss
+下行折线	DL Line
+上行折线	UL Line
+测速源	Test Server
+循环测速中 / 手动停止	Looping / Stop Manually
+%s %s Mbps / 峰值 %s	%s %s Mbps / Peak %s
+完成 / 下行 %s Mbps	Done / DL %s Mbps
+来源	Source
+位置	Location
+%s ms / 抖动 %s ms	%s ms / Jitter %s ms
+循环测速中，手动停止前不会自动结束。	Loop test runs until you stop it manually.
+测速进行中，结果稍后显示。	Test in progress, results shortly.
+安装测速器后显示结果。	Install the speed tester to see results.
+暂无测速结果。	No speed test results yet.
+测速日志	Speed Test Log
+高铁专网	HSR Network
+未激活	Inactive
+极速	Max Speed
+AI 智能	AI Smart
+游戏	Gaming
+视频	Video
+会议	Meeting
+主播	Streaming
+不排优先级，全速	No priority, full speed
+自动识别在用的应用，自动调	Detects apps in use, auto-tunes
+游戏流量优先，延迟更低	Games first, lower latency
+视频流量优先，少卡顿	Video first, less buffering
+通话、视频会议优先	Calls & meetings first
+直播上传优先	Live upload first
+默认	Default
+低延迟	Low Latency
+少卡顿	Less Buffering
+通话优先	Calls First
+上传优先	Upload First
+日	Sun
+一	Mon
+二	Tue
+三	Wed
+四	Thu
+五	Fri
+六	Sat
+%s月%s日　星期%s	%3$s, %1$s/%2$s
+已充满	Fully Charged
+未接电源	Not Plugged In
+快充	Fast Charging
+充电中	Charging
+已接入电源	Power Connected
+电压 %s V	Voltage %s V
+%s电流 %s A	%sCurrent %s A
+%s电池 %s℃	%sBattery %s℃
+WiFi 设置冲突，自动修复没成功，请在 WiFi 设置里重新开关一次 2.4G	Wi-Fi settings conflict, auto-fix failed. Toggle 2.4G off and on in Wi-Fi settings.
+WiFi 设置冲突，正在自动修复，约一两分钟恢复	Wi-Fi settings conflict, auto-fixing. Back in 1-2 min.
+已切回卡槽 %s	Switched back to SIM slot %s
+已切换到卡槽 %s	Switched to SIM slot %s
+卡槽 %s 读不到卡，可能没开通，正在切回卡槽 %s	No SIM read in slot %1$s (maybe not activated), switching back to slot %2$s
+卡槽 %s 没能联网，正在切回卡槽 %s	Slot %1$s couldn't connect, switching back to slot %2$s
+切换没有完成，请检查 SIM 卡	Switch incomplete, check the SIM card
+切换没有成功，请重试	Switch failed, please retry
+暂无可选频段	No bands available
+未选择频段	No band selected
+全部频段（未锁定）	All Bands (Unlocked)
+已锁	Locked
+有 5G 用 5G，没有就用 4G	5G when available, else 4G
+只连 5G 独立组网，延迟最低；没覆盖的地方没网	5G standalone only, lowest latency; no service outside coverage
+4G 带着 5G，兼容性好，大部分地方都能用	4G with 5G, good compatibility, works almost everywhere
+最稳、最省电，速度慢一些	Most stable & power-saving, a bit slower
+30秒	30 s
+1分	1 min
+2分	2 min
+5分	5 min
+10分	10 min
+停止	Stop
+读取 %s · 解析 %s	Read %s · Parse %s
+已开启	On
+RRC重配完成	RRC Reconfig Complete
+RRC重配	RRC Reconfig
+RRC建立完成	RRC Setup Complete
+RRC建立	RRC Setup
+UE能力查询	UE Capability Enquiry
+UE能力上报	UE Capability Info
+系统信息	System Info
+安全模式命令	Security Mode Command
+安全模式完成	Security Mode Complete
+注册接受	Registration Accept
+注册请求	Registration Request
+业务请求	Service Request
+USB 有线上网%s	USB Tethering%s
+本机供电给对方 · 本机给对方网络	Device powers peer · Device shares network
+对方供电给本机 · 本机给对方网络	Peer powers device · Device shares network
+选择供电方式	Choose Power Mode
+给本机充电	Charge This Device
+不充电池，适合长期插电	Battery not charged, good for always plugged in
+已连接 USB	USB Connected
+已连接充电器	Charger Connected
+给对方供电	Power Other Device
+控制 ML1 / 原始信令读取，影响 TA / Ports / Beam	Controls ML1 / raw signaling read; affects TA / Ports / Beam
+控制 LTE / NR RRC / NAS 解析，并决定第二页是否显示	Controls LTE / NR RRC / NAS parsing and whether page 2 shows
+开启解析后才显示第二页。读取关闭时，TA / Ports / SSB Index 会显示为空。	Page 2 shows only with parsing on. With read off, TA / Ports / SSB Index show empty.
+5G SA 锁频	5G SA Band Lock
+5G NSA 锁频	5G NSA Band Lock
+4G 锁频	4G Band Lock
+全选/全不选	All/None
+反选	Invert
+应用	Apply
+约 %s km	~%s km
+约 %s m	~%s m
+频段	Band
+等待 LTE / NR ML1 邻区测量。	Waiting for LTE / NR ML1 neighbor measurements.
+信令解析	Parse Signaling
+邻小区	Nearby Cells
+%s · %s 个 · 点击展开	%s · %s cells · Tap to expand
+%s 个 · 点击展开	%s cells · Tap to expand
+收起	Collapse
+当前没有载波信息（没注册到网络，或模组没上报）	No carrier info (not registered, or modem didn't report)
+%s LTE + %s NR 载波	%s LTE + %s NR carriers
+%s 个载波聚合	%s-carrier aggregation
+单载波	Single Carrier
+MHz 总带宽	MHz total bandwidth
+主	PCC
+辅%s	SCC%s
+信号颜色和首页一致；灰色「未激活」是已配置但没在传数据的载波	Signal colors match Home; gray "Inactive" = configured but idle carrier
+断开 WiFi 重连	Reconnect Clients
+再点一次执行	Tap again to run
+已断开 %s 台	Dropped %s devices
+网络自救	Net Rescue
+选网至少留一种	Keep at least one network mode
+4G 至少留一个频段	Keep at least one 4G band
+5G 至少留一个频段	Keep at least one 5G band
+个 · 全部可用	 bands · All on
+/ %s · 已锁	/ %s · Locked
+%s 频段%s	%s Bands%s
+· 未生效	· Not Applied
+· 在用的已关	· Active Band Off
+已下发，正在重新搜网	Applied, rescanning network
+只用 SA：信号差会没网	SA only: no service if signal is weak
+会断网约 10 秒	Drops connection ~10 s
+5G 只用 n%s，4G 不变	5G only n%s, 4G unchanged
+4G 只用 B%s，5G 不变	4G only B%s, 5G unchanged
+4G 只留 %s 个，5G 不变	4G keeps %s, 5G unchanged
+5G 只留 %s 个，4G 不变	5G keeps %s, 4G unchanged
+改 5G	Change 5G
+改 4G	Change 4G
+改选网	Change Mode
+撤销	Undo
+再点恢复	Tap again to reset
+全部恢复	Reset All
+再点一次确认	Tap again to confirm
+正在用%s%s	In use%s%s
+已锁基站	Cell Locked
+信号极好	Excellent
+信号良好	Good
+信号一般	Fair
+信号较弱	Weak
+信号很差	Very Poor
+无信号	No Signal
+解除锁定	Unlock
+已锁基站 PCI %s	Cell locked, PCI %s
+锁频不受影响，但只会连这个基站	Band lock unaffected, but only this cell is used
+选网方式	Mode
+SA + 4G 没有对应的原厂选项，会按自动（NSA 也开着）	SA + 4G has no stock option; uses Auto (NSA on too)
+应用后会断网约 10 秒重新搜网	Network drops ~10 s to rescan after applying
+已开	On
+4G 频段	4G Bands
+低频	Low Band
+中频	Mid Band
+高频	High Band
+600–900 MHz · 穿墙好	600–900 MHz · Best coverage
+1.5–2.6 GHz · 常用	1.5–2.6 GHz · Common
+3.5–4.9 GHz · 速度快	3.5–4.9 GHz · Fastest
+3.4–3.8 GHz · 速度快	3.4–3.8 GHz · Fastest
+全不选	None
+全选	All
+选网没开 5G，这页改了要开 5G 才用得上	5G is off in Network Mode; enable it to use these
+选网没开 4G，这页改了要开 4G 才用得上	4G is off in Network Mode; enable it to use these
+正在用　·　左滑看 4G 频段	In use　·　Swipe left for 4G
+正在用　·　右滑看 5G 频段	In use　·　Swipe right for 5G
+标为已读	Mark as Read
+删除	Delete
+近距离	Short Range
+中距离	Mid Range
+穿墙	Max
+正在扫描所有频段 · %s	Scanning all bands · %s
+查看 ›	View ›
+扫描期间会断网约 1 分钟	Network drops ~1 min while scanning
+依次试 8 个频段，扫完自动恢复原来的设置。	Tries 8 bands, then restores your settings.
+开始扫描	Start Scan
+查看附近还有哪些 5G 频段可用 · 约 1 分钟%s	Find other usable 5G bands nearby · ~1 min%s
+上次结果 ›	Last result ›
+正在扫描 %s	Scanning %s
+约剩 %s 秒	~%s s left
+扫描中网络会断断续续，完成后自动恢复	Network is spotty while scanning; auto-restores after
+√ 未发现	√ Not found
+扫描中…	Scanning…
+停止扫描	Stop Scan
+扫描没能开始：读不到当前网络信息	Scan didn't start: can't read current network info
+还没有扫描结果	No scan results yet
+%s:%s 扫描%s · 已恢复原设置	%s:%s scan%s · settings restored
+重新扫描 ›	Rescan ›
+（中途停止）	(stopped early)
+最佳	Best
+锁定	Lock
+未发现	Not found
+未开启	Off
+已连 %s	Connected to %s
+需要网页登录	Portal login required
+正在连接 %s	Connecting to %s
+%s · 用 5G	%s · Using 5G
+附近没有已存的 WiFi · 用 5G	No saved Wi-Fi nearby · Using 5G
+已开启 · 还没有保存 WiFi	On · No saved Wi-Fi yet
+· 需要激活授权	· Activate license
+已修好，重启 WiFi 后可用	Fixed; restart Wi-Fi to use
+无线芯片地址冲突 · 用 5G	Wireless MAC conflict · Using 5G
+%s 网段和本机冲突 · 用 5G	%s subnet conflicts · Using 5G
+%s 密码不对 · 用 5G	%s wrong password · Using 5G
+先关掉访客 WiFi / Mesh	Turn off Guest Wi-Fi / Mesh first
+%s 连不上 · 暂时用 5G	Can't reach %s · Using 5G
+已开启 · 正在找已存的 WiFi	On · Looking for saved Wi-Fi
+WiFi 中继	Wi-Fi Relay
+已存的 WiFi	Saved Wi-Fi
+附近的 WiFi	Nearby Wi-Fi
+连接 %s	Connect to %s
+更多设置	More Settings
+网页登录	Web Login
+中继设置	Relay Settings
+用 2.4G 连	Use 2.4G
+用 5G 连	Use 5G
+已存的 WiFi 都不在 2.4G	No saved Wi-Fi on 2.4G
+已存的 WiFi 都不在 5G	No saved Wi-Fi on 5G
+，约 %s MB	, ~%s MB
+这台设备已购买高级版%s。升级后屏幕重启一次，原来的设置都保留	Pro purchased for this device%s. Display restarts once after upgrade; settings kept
+当前 %s%s。更新会修复已知问题，装好后屏幕重启一次，原来的设置都保留	Current %s%s. Fixes known issues; display restarts once after install; settings kept
+可以升级到高级版	Pro Upgrade Available
+有新版本	New Version
+立即升级	Upgrade Now
+请不要断电，屏幕会自动重启	Don't power off; display restarts automatically
+正在下载	Downloading
+已更新到 %s	Updated to %s
+屏幕重启后就是新版本	New version after display restart
+当前 %s。有新版本时这里和中继主页都会提示	Current %s. Updates show here and on Relay home
+已是最新版本	Up to Date
+重新检查	Check Again
+检查设备网络后重试	Check device network and retry
+没有更新成功	Update Failed
+正在后台更新	Updating in Background
+暂时连不上服务器	Can't reach server
+原来的版本没有动，可以照常使用。	Current version untouched; works as usual.
+正在检查…	Checking…
+当前 %s	Current %s
+更新中	Updating
+中继	Relay
+蜂窝	Cellular
+· 已连 %s 小时	· %s h connected
+· 已连 %s 分钟	· %s min connected
+· 刚连上	· Just connected
+%s 信道%s	Ch %s%s
+本次经中继	Via Relay This Session
+协商速率	Link Rate
+正在连接…	Connecting…
+附近没有已存的 WiFi	No saved Wi-Fi nearby
+还没有保存 WiFi	No saved Wi-Fi yet
+连不上，信号太弱或认证方式不支持	Can't connect: weak signal or unsupported auth
+密码不对	Wrong password
+先关掉访客 WiFi / Mesh / MLO，两个热点都要开着	Turn off Guest Wi-Fi / Mesh / MLO; keep both hotspots on
+没拿到 IP 地址	No IP address
+无线芯片地址冲突	Wireless MAC conflict
+对方网段和 U60 Pro 冲突	Upstream subnet conflicts with U60 Pro
+连接失败	Connection Failed
+授权已过期，联网后自动续签	License expired; renews when online
+授权校验失败，请联系卖家	License check failed. Contact the seller
+正在更新授权，请保持联网	Renewing license; stay online
+未激活，请先激活授权	Not activated. Activate license first
+等本机 WiFi 重启完成	Waiting for Wi-Fi restart
+连上了但不能上网	Connected, no internet
+正在找已存的 WiFi	Looking for saved Wi-Fi
+暂时用 5G 上网	Using 5G for now
+要先在网页上登录	Portal login required first
+登录前还走 5G	Using 5G until login
+在手机上登录 ›	Log in on phone ›
+扫描附近 WiFi	Scan Nearby Wi-Fi
+扫码	Scan QR
+不在附近	Not nearby
+正在找…	Searching…
+第 %s / %s 页 · 共 %s 个 · 左右滑翻页	Page %s / %s · %s total · Swipe to flip
+共 %s 个	%s total
+点「在附近」的一个就切过去	Tap a nearby one to switch to it
+正在扫描…	Scanning…
+没扫到 WiFi	No Wi-Fi found
+已存	Saved
+开放	Open
+%s 分钟前的结果	Result from %s min ago
+这次没扫到，显示的是 %s 分钟前的结果	None found; showing result from %s min ago
+重新扫描	Rescan
+开放网络，不用密码	Open network, no password
+没有加密，同一网络里的人可能看到你的流量	Unencrypted; others on this network may see your traffic
+连接这个 WiFi	Join This Wi-Fi
+输入密码	Enter password
+已连上，正在走 WiFi 上网	Connected, using Wi-Fi for internet
+连接失败：密码不对或信号太弱	Failed: wrong password or weak signal
+已连上，要先网页登录	Connected, portal login required
+点上面的按钮开始连接，这里显示进度	Tap the button above to connect; progress shows here
+输完会自动开始连接，这里显示进度	Connects automatically after entry; progress shows here
+热点模式	Hotspot Mode
+稳定（推荐）	Stable (Rec.)
+双频热点	Dual-Band
+实验	Experimental
+：两个热点都保留，但和热点抢一套射频，可能连不上 5G、热点会换信道	: keeps both hotspots but shares one radio; 5G may fail and the hotspot may change channel
+中继时借一个频段去连，问题最少	Borrows one band for relay; fewest issues
+用哪个频段去连	Band Used to Connect
+只连 2.4G：不影响 5G 热点，但速度慢	2.4G only: 5G hotspot unaffected, but slow
+5G 优先，附近没有 5G 就连 2.4G；连 5G 时热点会切到对方的信道	5G first, else 2.4G; on 5G the hotspot moves to the upstream channel
+连上后本机只留 5G 热点（只支持 2.4G 的老设备会连不上）	Only the 5G hotspot stays after connecting (2.4G-only devices can't join)
+速度快；连上后本机只留 2.4G 热点	Fast; only the 2.4G hotspot stays after connecting
+允许切换到其它已存 WiFi	Allow Other Saved Wi-Fi
+信号差时自动换网	Auto Switch on Weak Signal
+断了就连别的在附近的已存 WiFi	On drop, join another saved Wi-Fi
+断了只重连当前这个	On drop, reconnect to this one only
+低于 -75 dBm 时换更好的	Switch to a better one below -75 dBm
+要先打开上面的开关	Turn on the switch above first
+打开中继设置	Open Relay Settings
+排序、删除已存的 WiFi，每个 WiFi 单独设 MAC / 主机名 / 固定 IP / TTL，选频段、自动换网，都在手机网页里。	Reorder/delete saved Wi-Fi, set MAC / hostname / static IP / TTL per Wi-Fi, pick band, auto switch: all on the phone web page.
+打开登录页	Open Login Page
+已登录，正在走 WiFi 上网	Logged in, using Wi-Fi for internet
+接下来 %s 分钟，流量临时直接走这个 WiFi，方便打开登录页。登录成功后自动切过去。	For the next %s min, traffic goes directly via this Wi-Fi so the login page can open. Switches over automatically after login.
+二维码已失效	QR Code Expired
+点左上角返回，再重新打开「发短信」	Tap back (top left) and reopen "Send SMS"
+正在切到卡 %s…	Switching to SIM %s…
+约 20 秒到 1 分钟，期间断一下网	About 20 s to 1 min; network drops briefly
+切卡没成功	SIM Switch Failed
+短信没发出去，可在手机上换一张卡再发	SMS not sent; pick another SIM on the phone page and resend
+短信已发完，正在切回卡 %s…	SMS sent, switching back to SIM %s…
+期间断一下网	Network drops briefly
+已切回卡 %s · 可以接着在手机上发	Back on SIM %s · keep sending from phone
+正在发送给 %s…	Sending to %s…
+一般几秒钟	Usually a few seconds
+已发送给 %s	Sent to %s
+%s:%s · 可以接着在手机上发	%s:%s · keep sending from phone
+发送失败：%s	Send failed: %s
+可能没信号或欠费，可在手机上点「重发」	No signal or no balance? Tap "Resend" on your phone
+正在准备…	Preparing…
+等手机发送，结果会显示在这里	Waiting for phone to send; result shows here
+不限量	Unlimited
+已超出 · %s%	Over · %s%
+上限 %s GB · %s%	Cap %s GB · %s%
+5G %s 台 · 2.4G %s 台	5G: %s · 2.4G: %s
+都在 5G	All on 5G
+都在 2.4G	All on 2.4G
+WiFi 暂无设备	No Wi-Fi devices
+等待ML1	Waiting for ML1
+等待RRC CSI-RS	Waiting for RRC CSI-RS
+等待RRC配置	Waiting for RRC config
+等待PDSCH	Waiting for PDSCH
+等待UL调度	Waiting for UL scheduling
+等待UL功控	Waiting for UL power ctrl
+等待PUSCH	Waiting for PUSCH
+等待PUCCH	Waiting for PUCCH
+基站品牌识别	Cell Vendor ID
+刷新时间	Updated
+识别结果	Result
+估算距离	Est. Distance
+NR 信令	NR Signaling
+最近 RRC	Last RRC
+最近 NAS	Last NAS
+调制	Modulation
+LTE 信令	LTE Signaling
+信令信息	Signaling Info
+当前网络没有可展示的 LTE / NR 信令卡片。	No LTE / NR signaling cards for the current network.
+%s NR 载波	%s NR carriers
+%s LTE 载波	%s LTE carriers
+无载波	No carriers
+高铁模式	High-Speed Rail Mode
+%s · %s LTE + %s NR 载波 · %s MHz	%s · %s LTE + %s NR carriers · %s MHz
+%s LTE 载波 · %s MHz	%s LTE carriers · %s MHz
+充电	Charge
+放电	Discharge
+暂无已连接设备	No connected devices
+还有 %s 台 · 查看全部 ›	%s more · View all ›
+发短信	Send SMS
+手机扫码	Scan to send
+已发送 ·	Sent ·
+发送失败 ·	Send failed ·
+暂无短信	No SMS
+已选 %s 条	%s selected
+短信	SMS
+选择	Select
+%s · 共 %s	%s · %s total
+%s 小时	%s h
+%s 分钟	%s min
+切换中	Switching
+共享中	Sharing
+仅充电	Charge Only
+已连接	Connected
+未连接	Disconnected
+隐藏	Hide
+显示	Show
+隐藏密码	Hide Password
+显示密码	Show Password
+已显示	Shown
+已隐藏	Hidden
+浅色模式	Light Mode
+深色模式	Dark Mode
+比特率 Mbps	Bitrate Mbps
+字节率 MB/s	Byte rate MB/s
+漫游中	Roaming
+高铁	HSR
+漫游	Roaming
+%s 天 %s 小时	%s days %s h
+%s 小时 %s 分钟	%s h %s min
+高级版	Pro
+基础版	Basic
+开发版	Dev
+有新版本 %s · %s	New version %s · %s
+升级到高级版	Upgrade to Pro
+正在更新…	Updating…
+信令读取+解析	Signaling Read+Parse
+信令已关	Signaling Off
+再按一次	Press Again
+关机	Power Off
+重启	Restart
+WiFi 已关闭	Wi-Fi Off
+同一房间，最省电、最凉快	Same room; lowest power, coolest
+隔一两堵墙	Through 1-2 walls
+满功率，覆盖最大	Full power, max coverage
+直供电 · 放到60%	Bypass · drain to 60%
+直供电中	On Bypass Power
+用电池	On Battery
+测速中…	Testing…
+上次 %s / %s Mbps	Last %s / %s Mbps
+点开测速	Tap to test
+电池停在 %s%，用充电器的电	Battery held at %s%, using charger power
+先放电到 60%，再由电源直供	Draining to 60% first, then bypass power
+用电池中	On Battery
+放电 %s W	Discharging %s W
+电池不充不放	Battery idle (no charge/drain)
+可以拔掉充电器	You can unplug the charger
+充到 %s% 后直供 · %s W	Bypass after %s% · %s W
+充入 %s W%s	Charging %s W%s
+· 限流中	· Current limited
+已接 · 输入暂停	Plugged in · Input paused
+%s% · %s 次	%s% · %s cycles
+不限	No Limit
+开直供电后生效	Takes effect with Bypass Power on
+不充 · 电池停在当前电量	No charging · Battery held at current level
+充满 · 之后用充电器的电	Charge to full · Then use charger power
+%s · 到 %s% 停住	%s · Stops at %s%
+日常	Daily
+养护	Care
+存放	Storage
+中继中	Relaying
+充满后电池不充不放，用充电器的电	After full, battery idles; uses charger power
+充到 %s% 后电池不充不放，用充电器的电	After %s%, battery idles; uses charger power
+电池不充不放，直接用充电器的电	Battery idles; runs on charger power
+开了以后充到上限就停，用充电器的电	When on, stops at the limit; uses charger power
+已开启（省电）	On (Power Saving)
+已关闭（高性能）	Off (Performance)
+回复 %s	Reply to %s
+回复这条短信	Reply to this message
+输入短信	Type a message
+回复	Reply
+这条短信已不在列表里	This message is no longer in the list
+再点一次删除	Tap again to delete
+密码错误，请重新输入	Wrong PIN, please try again
+设置锁屏密码	Set Screen PIN
+请输入锁屏密码	Enter Screen PIN
+无网络信号	No Signal
+未连接互联网	No Internet
+请检查 SIM 卡或换个位置	Check the SIM card or move elsewhere
+已注册网络，但数据连接未建立	Registered, but no data connection
+双频合一	Band Steering
+手机、电脑现在连不上这台设备的 WiFi	Phones and PCs can't join this Wi-Fi now
+打开后显示 2.4G / 5G 二维码和密码	Turn on to show 2.4G / 5G QR codes & passwords
+打开 WiFi	Turn On Wi-Fi
+扫码连接	Scan to Connect
+无密码	No password
+信道	Channel
+频宽	Bandwidth
+设备	Devices
+%s 载波	%s carriers
+快速开机	Fast Boot
+开着：关机后按电源键约 3 秒开机	On: after power off, hold power ~3 s to boot
+关着：关机就是真关机	Off: power off means fully off
+关闭移动数据？	Turn off Mobile Data?
+连接的设备都会断网。	All connected devices will lose internet.
+关闭 %s 需要先关双频合一	Turn off Band Steering before disabling %s
+WiFi 会重启两次，约两分钟，连着的设备会断开一下。	Wi-Fi restarts twice (~2 min); devices disconnect briefly.
+%s模式	%s Mode
+仅	Only
+推荐	Recommended
+正在切换到%s%s… %s 秒，移动网络会断开一下。	Switching to %s%s… %s s, mobile data drops briefly.
+点一下就切换，移动网络断开约 10 秒，WiFi 不断。锁了频段的话以锁频页为准。	Tap to switch; mobile data drops ~10 s, Wi-Fi stays on. Band Lock settings take priority.
+SIM 卡 · 卡槽 %s ›	SIM · Slot %s ›
+ICCID 尾号 %s	ICCID ends in %s
+正在使用	In Use
+内置卡	eSIM
+实体卡	Physical SIM
+没读到卡信息，也可以直接切换	No SIM info read; you can still switch
+已开通	Active
+%s%s切换后自动联网	%s%sAuto-connects after switching
+卡槽 %s · %s%s	Slot %s · %s%s
+%s卡槽 %s… %s 秒	%s slot %s… %s s
+正在切回	Switching back to
+正在切换到	Switching to
+切换到卡槽 %s	Switch to Slot %s
+正在切换到%s… %s 秒，切好后自动联网	Switching to %s… %s s, auto-connects when done
+刚切换过，%s 秒后才能再切	Just switched; wait %s s to switch again
+读不到 PIN 剩余次数，暂时不能切换	Can't read PIN retries; switching unavailable
+PIN 剩余 %s 次，不是 3 次，为了不锁卡不能切换	PIN retries: %s, not 3. Switching blocked to avoid SIM lock
+PIN 剩余 3 次 · 每次切换约 30 秒，网络会断开	PIN retries: 3 · Each switch takes ~30 s, network drops
+飞猫分身卡 · 卡槽 %s	Feimao Multi-SIM · Slot %s
+分身卡	Multi-SIM
+这不是飞猫分身卡	This isn't a Feimao Multi-SIM
+PIN 剩余次数少了，说明是普通卡。已自动关闭飞猫切换，不会再试。	PIN retries dropped, so it's a normal SIM. Feimao switching was turned off and won't retry.
+知道了	Got It
+切换到%s？	Switch to %s?
+只对飞猫分身卡有效。网络断开约 30 秒，切好后自动联网。	Feimao Multi-SIM only. Network drops ~30 s, auto-connects when done.
+普通卡会被当成输错一次 PIN。	A normal SIM will count it as one wrong PIN.
+切换	Switch
+切换到卡槽 %s（%s）？	Switch to Slot %s (%s)?
+移动网络会断开约 20 秒，切好后自动联网；90 秒没联上会自动切回。WiFi 热点不断，已连接的设备不用重连。	Mobile data drops ~20 s, then auto-connects; reverts if not online in 90 s. Wi-Fi stays on, devices needn't reconnect.
+黑名单	Blocklist
+白名单	Allowlist
+读不到名单，稍后再试	Can't read the list. Try again later.
+只有名单里的设备能连，新设备要先在这里允许。	Only listed devices can join; allow new ones here first.
+拉黑的设备连不上，其它都能连。	Blocked devices can't join; all others can.
+在线 %s 台	%s online
+未知设备	Unknown device
+再点拉黑	Tap again to block
+拉黑	Block
+现在没有设备连着	No devices connected
+已拉黑 %s 台	%s blocked
+解除	Unblock
+名单 %s 台	%s listed
+最多 %s 台	Max %s
+不在线	Offline
+再点移除	Tap again to remove
+移除	Remove
+在线但不在名单 %s 台	%s online, not listed
+允许	Allow
+切换到白名单？	Switch to Allowlist?
+现在在线的 %s 台设备会自动加入名单。之后新设备要先在这里允许才能连上。	The %s devices online now will be added. New devices must be allowed here first.
+开着锁屏密码，唤醒时总会先显示	Always shown while Screen PIN is on
+按电源键唤醒时先显示时钟和信号	Show clock & signal when waking with power key
+唤醒直接进入界面	Wake straight to the UI
+先显示时钟	Show Clock
+直接进入	Go Straight In
+滑动输入密码	Swipe to Enter PIN
+滑动进入	Swipe to Enter
+已关	Off
+正在估算…	Estimating…
+即将充满	Almost Full
+直供电 · 电池不充不放	Bypass Power · Battery idle
+直供电 · 先放电到 60%	Bypass Power · Draining to 60%
+已充满 · 可以拔掉充电器	Fully Charged · Can unplug charger
+电脑充电	PC Charging
+%s%s · 到 %s% 后直供	%s%s · Bypass at %s%
+%s%s · 约 %s 充满	%s%s · Full in ~%s
+%s%s · 估算中	%s%s · Estimating
+%s%s · 即将充满	%s%s · Almost full
+%s中 ·%s	%s ·%s
+%s 台 · 电量 %s%	%s devices · Battery %s%
+对外供电	Power Out
+到 %s%	To %s%
+%s 充满	Full in %s
+今日流量	Today's Data
+本月流量	This Month
+电量	Battery
+网络+信号	Net+Signal
+接电脑	PC
+直供电 · 电池停在 %s%	Bypass Power · Battery at %s%
+用充电器的电	Using charger power
+充电器 %s W	Charger %s W
+到 60% 后电源直供	Bypass power after 60%
+输入暂停	Input paused
+直供电 · %s V 输入	Bypass Power · %s V in
+输入 %s W	Input %s W
+已充满 · %s V 输入	Fully Charged · %s V in
+电池已满	Battery Full
+充电中 · 快充	Charging · Fast
+充到 %s% 后直供	Bypass after %s%
+约	~
+充满	to full
+预计 %s 充满	Full at %s
+电源已接入	Power Connected
+约可用 %s 小时	~%s h left
+本月 %s %s	Month %s %s
+本月 %s %s · 不限量	Mo. %s %s · No cap
+本月 %s %s · 已超出	Month %s %s · Over
+本月 %s / %s GB	Month %s / %s GB
+本月 %s %s / %s GB	Month %s %s / %s GB
+台	devices
+跟随壁纸	Auto
+深色	Dark
+浅色	Light
+现在用 2333 面板设的自定义文字颜色 #%s，点上面任一项换回	Using custom text color #%s from the 2333 panel. Tap an option above to revert.
+已锁定 PCI %s	PCI %s Locked
+已锁定 4G 小区	4G Cell Locked
+未锁定 · PCI %s	Unlocked · PCI %s
+未锁定	Unlocked
+当前没有连接 5G 基站。锁基站只支持 5G（和 2333 面板一致）。	Not connected to a 5G cell. Cell Lock supports 5G only (same as the 2333 panel).
+已锁定	Locked
+当前基站 · %s	Serving Cell · %s
+解除所有锁定	Unlock All
+锁错基站可能会没信号。附近基站需要在「设置 · 高级设置」里打开信令解析后才有数据；这里列出当前基站和聚合载波。	Locking the wrong cell may cause no signal. Nearby cell data requires Parse Signaling in "Settings · Advanced". Listed here: the serving cell and aggregated carriers.
+· WiFi 中继%s	· Wi-Fi Relay%s
+已连接 %s 台设备	%s devices connected
+主屏 %s · 锁屏 %s	Home %s · Lock %s
+锁屏壁纸	Lock Screen Wallpaper
+主屏壁纸	Home Wallpaper
+文字颜色选「跟随壁纸」时，锁屏按锁屏壁纸自动选：晨雾用深色字，其余用浅色字；选了深色 / 浅色，锁屏也照选的来。自定义锁屏图在 2333 面板「壁纸」上传。	With Text Color "Auto", the lock screen picks by its wallpaper: dark text on Mist, light text on others. If Dark / Light is chosen, the lock screen follows it. Upload custom lock screen images under "Wallpaper" in the 2333 panel.
+每月 %s 日清零	Resets monthly on day %s
+本月已用	Used This Month
+今日已用	Used Today
+本月可用 %s GB（%s + 结转 %s）·	This month %s GB (%s + %s carryover) ·
+%s每月 %s 日清零（跟随原厂设置）	%sResets monthly on day %s (stock setting)
+每月 %s 日清零（跟随原厂设置）	Resets monthly on day %s (stock setting)
+正在读取用量…	Reading usage…
+有上限	Capped
+暂不设置	Not Set
+每月上限	Monthly Cap
+每次 10 GB	10 GB per step
+本月结转	Carryover
+上月剩下的只加到本月，清零日自动归零	Last month's leftover adds to this month only; resets on reset day.
+暂不设置：只统计用量，首页只显示用了多少。套餐有结转、加油包，上限说不清时选这个；以后知道了再改成「有上限」。	Not Set: only tracks usage; Home shows amount used. Pick this if your plan has carryover or add-ons and the cap is unclear; switch to "Capped" later.
+不限量：只统计用量，首页显示「不限量」。	Unlimited: only tracks usage; Home shows "Unlimited".
+从不	Never
+30 秒	30 s
+1 分钟	1 min
+2 分钟	2 min
+5 分钟	5 min
+从不息屏	Screen Never Off
+%s后息屏	Screen off after %s
+不息屏	Always On
+20 分钟	20 min
+30 分钟	30 min
+2 小时	2 h
+WiFi 从不休眠	Wi-Fi Never Sleeps
+无设备 %s后关闭 WiFi	Wi-Fi off after %s idle
+WiFi 不休眠	Wi-Fi Always On
+%s关 WiFi	Wi-Fi off: %s
+开始	Start
+上传 · Mbps	Upload · Mbps
+下载 · Mbps	Download · Mbps
+准备中…	Preparing…
+%s · 峰值 %s	%s · Peak %s
+点圆环停止	Tap ring to stop
+删除 %s 条短信？	Delete %s messages?
+删除后不能恢复。	This cannot be undone.
+充电器不能取电	Charger can't accept power
+正在给对方供电	Powering the other device
+直供电 · 电池不充	Bypass Power · Not Charging
+正在充电	Charging
+USB 切换完就%s	After USB switches: %s
+改为直供电	Switch to Bypass Power
+开始充电	Start Charging
+正在充电 · %s%	Charging · %s%
+信令读取已%s	Read Signaling %s
+开启	On
+信令解析已%s	Parse Signaling %s
+锁频成功	Band Lock Successful
+已开机	Powered On
+快速关机没有成功，请重试	Fast shutdown failed. Please retry.
+页面不可用	Page unavailable
+开着锁屏密码，封面不能关	Screen PIN is on; Wake Cover can't be turned off
+先在 2333 面板上传自定义壁纸	Upload a custom wallpaper in 2333 panel first
+先在 2333 面板上传锁屏壁纸	Upload a lock screen wallpaper in 2333 panel first
+%s正给 WiFi 中继用，关掉中继后恢复热点	%s is in use by Wi-Fi Relay. Turn off Relay to restore hotspot.
+双频合一开着，先关掉双频合一再单独开关 2.4G / 5G	Band Steering is on. Turn it off first to toggle 2.4G / 5G separately.
+至少留一个频段，全关请用 WiFi 总开关	Keep at least one band. Use the Wi-Fi master switch to turn all off.
+%s正在%s，WiFi 约一分钟后恢复	%s%s… Wi-Fi back in ~1 min
+充电器供电中，无法对外供电	Charger connected; can't supply power
+正在切换到%s%s，移动网络会断开一下	Switching to %s%s, mobile network will drop briefly
+已切回黑名单	Switched back to Blocklist
+现在没有设备连着，切到白名单谁都连不上	No devices connected; Allowlist would block everyone
+已切到白名单	Switched to Allowlist
+已拉黑	Blocked
+名单至少留一台	Keep at least one device in list
+已从名单移除	Removed from list
+已解除	Unblocked
+已加入名单	Added to list
+操作没有成功，请重试	Operation failed. Please retry.
+正在打开移动数据	Turning on Mobile Data
+正在关闭双频合一，再关闭 %s，约两分钟	Turning off Band Steering, then %s, ~2 min
+移动数据已关闭	Mobile Data Off
+快速开机已开：关机后按电源键约 3 秒开机	Fast Boot on: hold power ~3 s to boot after shutdown
+快速开机已关：关机就是真关机	Fast Boot off: power off means fully off
+已切换到 %s模式	Switched to %s mode
+已标为已读	Marked as read
+先勾选要删除的短信	Select messages to delete first
+删除了 %s 条，其余删除失败	Deleted %s; others failed
+删除失败，请重试	Delete failed. Please retry.
+已删除 %s 条短信	Deleted %s messages
+短信已删除	Message deleted
+已锁定 n%s · 出门前到锁频页恢复默认	n%s locked · Restore default on Band Lock page before going out
+中继已关闭，回到 5G	Relay off, back to 5G
+中继已开启，正在找已存的 WiFi	Relay on, looking for saved Wi-Fi
+已切到双频热点模式（实验）	Switched to dual-band hotspot mode (beta)
+已切到稳定模式	Switched to stable mode
+要先允许切换到其它已存 WiFi	Allow switching to other saved Wi-Fi first
+正在连接	Connecting
+正在恢复 5G 热点，约 1 分钟	Restoring 5G hotspot, ~1 min
+再点一次确认，5G 热点会断开约 1 分钟	Tap again to confirm; 5G hotspot drops ~1 min
+高级版授权过期超过 7 天，联网后自动续签	Pro license expired more than 7 days ago; renews automatically when online
+正在更新授权，请保持联网稍后再试	Updating license. Stay online and try again later.
+这个号码不能回复	Can't reply to this number
+打不开发短信，稍后再试	Can't open Send SMS. Try again later.
+已解除锁定，正在重新搜网	Unlocked, searching for network
+锁频已恢复默认	Band Lock restored to default
+读取安全随机数失败	Failed to read secure random number
+保存授权诊断记录失败	Failed to save license diagnostics
+激活码不对	Wrong activation code
+请输入这台设备原来绑定的激活码	Enter the activation code originally bound to this device
+设备密钥需要更换，请重新激活	Device key needs replacing. Please reactivate.
+这个激活码已经绑定了另一台设备	This activation code is bound to another device
+这个激活码已被停用	This activation code has been disabled
+尝试次数太多，请稍后再试	Too many attempts. Please try again later.
+这台设备还没有激活	This device is not activated yet
+设备校验不通过，请联系卖家	Device verification failed. Contact the seller.
+请先把屏幕程序更新到最新版本	Please update the screen app to the latest version first
+请重新输入激活码完成设备验证	Re-enter the activation code to verify the device
+程序完整性校验失败，请安装官方版本	Integrity check failed. Please install the official version.
+当前构建尚未登记，请联系卖家	This build is not registered. Contact the seller.
+当前构建已停用，请更新官方版本	This build is disabled. Please update to the official version.
+当前构建不支持新版授权，请更新官方版本	This build doesn't support the new license. Please update to the official version.
+授权请求已过期，请重新尝试	License request expired. Please try again.
+授权请求签名校验失败，请重试或联系卖家	License request signature check failed. Retry or contact the seller.
+授权服务器返回错误	License server returned an error
+连不上授权服务器	Can't reach license server
+收到的授权校验不通过，请联系卖家	License check failed. Contact the seller.
+保存预取授权失败，请检查设备存储	Failed to save prefetched license. Check device storage.
+已预取新版授权，有效 %s 天	New license prefetched, valid %s days
+保存授权失败，请检查设备存储	Failed to save license. Check device storage.
+保存授权代次失败，请重试	Failed to save license generation. Please retry.
+续签成功，令牌有效 %s 天	Renewed, token valid %s days
+已激活，令牌有效 %s 天	Activated, token valid %s days
+设备校验失败，请联系卖家	Device check failed. Contact the seller.
+读不到设备信息	Can't read device info
+生成设备密钥失败	Failed to generate device key
+激活码格式不对	Invalid activation code format
+读取程序校验信息失败	Failed to read program checksum
+生成设备新密钥失败	Failed to generate new device key
+保存设备新密钥失败，请重新激活	Failed to save new device key. Please reactivate.
+尚无授权请求记录	No license request record yet
+用法: license activate	Usage: license activate
+%s · 频点未知	%s · ARFCN unknown
+还没有测到邻区信号强度	No neighbor signal measured yet
+另有 %s 个小区未测到信号：%s	%s more cells not measured: %s
+正在启动采集…	Starting capture…
+正在监听基带信令…	Listening to modem signaling…
+收到信令但当前固件格式无法识别	Signaling received but firmware format unknown
+暂时没有听到邻区	No neighbors heard yet
+数据已过期，正在更新	Data expired, updating
+诊断通道被其他程序占用	Diag channel in use by another program
+固件缺少 diag_mdlog，无法采集	Firmware lacks diag_mdlog, can't capture
+采集出错，稍后自动重试	Capture error, retrying soon
+正在停止…	Stopping…
+当前基站 · %s%s	Serving Cell · %s%s
+当前没有注册到基站	Not registered to any cell
+已锁定 5G 基站	5G Cell Locked
+实时邻区	Live Neighbors
+不断网	No disconnect
+部分信令丢失，列表可能不完整	Some signaling lost, list may be incomplete
+上次扫描	Last scan
+失败·无 SA 信号	Failed · No SA signal
+失败·超时	Failed · Timeout
+扫描失败	Scan failed
+原厂扫描	Stock Scan
+会断网	Disconnects
+原厂邻区列表	Stock Neighbor List
+还没有扫描结果（4G 邻区在连 4G 时会自动出现）	No scan results yet (4G neighbors appear when on 4G)
+只显示同频邻区 · 点两次「锁定」锁到该基站	Same-freq neighbors only · tap "Lock" twice to lock
+正在扫描附近 5G 基站… %s 秒	Scanning nearby 5G cells… %s s
+再点一次开始扫描（断网约 15 秒）	Tap again to scan (offline ~15 s)
+扫描附近 5G 基站	Scan Nearby 5G Cells
+实时邻区靠旁听基带信令，不影响上网，只在打开本页时运行。原厂扫描更全，但扫描期间会断网十几秒，结束后自动重连。点「锁定」两次可锁到该 5G 基站，锁错可在「锁基站」页解除。	Live neighbors come from passively listening to modem signaling; no effect on internet, runs only while this page is open. Stock scan is more complete but drops the connection for 10+ s, then reconnects automatically. Tap "Lock" twice to lock to that 5G cell; undo on the "Cell Lock" page.
+开始扫描，网络会断开十几秒	Scanning, network drops for 10+ s
+扫描 %s 超过 %s 秒没结束，已中止	Scan %s exceeded %s s, aborted
+无线地址表 %s 和别的条目重复，已改成 %s（重启 WiFi 后生效）	Wireless address %s duplicates another entry, changed to %s (applies after Wi-Fi restart)
+借用 %s 去连外部 WiFi（这个频段的本机热点暂停）	Borrowing %s to join external Wi-Fi (local hotspot on this band paused)
+借用 %s 失败，还回去	Failed to borrow %s, returning it
+%s 原来的 MAC 改不回去	Can't restore original MAC of %s
+%s 已还给本机热点	%s returned to local hotspot
+%s 还给本机热点失败，稍后再试（重启 U60 也会恢复）	Failed to return %s to local hotspot, retry later (restarting U60 also restores)
+新建	New
+去连外部 WiFi（双频热点模式，两个热点都保留）	Joining external Wi-Fi (dual-band hotspot mode, both hotspots kept)
+%s 改不了 MAC，用原来的	Can't change MAC of %s, using original
+驱动连到了别的频段（%s MHz），断开	Driver joined another band (%s MHz), disconnecting
+驱动连到了 %s（%s MHz），双频热点模式照常使用	Driver joined %s (%s MHz), dual-band hotspot mode still works
+写入 WiFi 的 DNS 失败	Failed to write Wi-Fi DNS
+用 WiFi 校准时间（差 %s 秒）	Syncing time via Wi-Fi (off by %s s)
+%s，重启一次 WiFi 恢复（约 1 分钟，期间本机热点断开）	%s, restart Wi-Fi once to recover (~1 min, local hotspot down meanwhile)
+5G 热点限定在中继的频率上重开：%s 信道 %s MHz	5G hotspot reopened on relay frequency: ch %s, %s MHz
+%s 热点重开到中继的信道：%s 信道 %s MHz（原 %s 信道 %s MHz）	%s hotspot reopened on relay channel: ch %s, %s MHz (was ch %s, %s MHz)
+%s 热点重开后在 %s 信道 %s MHz（中继 %s 信道），两边轮流用射频	%s hotspot reopened on ch %s, %s MHz (relay on ch %s), radio shared in turns
+%s 热点重开后起不来	%s hotspot failed to come up after reopen
+%s 热点重开失败，重启 WiFi 可恢复	%s hotspot reopen failed, restart Wi-Fi to recover
+连 5G 前先暂停 5G 热点（在 %s 信道），连完开回来	Pausing 5G hotspot (on ch %s) before joining 5G, will reopen after
+恢复 5G 热点：%s 信道 %s MHz	Restoring 5G hotspot: ch %s, %s MHz
+5G 热点开不回来	5G hotspot won't come back
+恢复 5G 热点失败，重启 WiFi 或设备可恢复	Failed to restore 5G hotspot, restart Wi-Fi or device to recover
+中继守护启动	Relay daemon started
+中继已关闭，回到蜂窝	Relay off, back to cellular
+未授权（%s），中继停用	Not licensed (%s), relay disabled
+%s 不见了（原厂重启过 WiFi），重新建	%s missing (stock restarted Wi-Fi), recreating
+%s 被原厂改回热点，重新来	%s reset to hotspot by stock, redoing
+%s 换了地址，和本机网段冲突（%s），断开	%s changed address, conflicts with local subnet (%s), disconnecting
+网页认证已通过：%s	Portal login passed: %s
+网页认证一直没有回应，换别的：%s	Portal login not responding, switching: %s
+出口切到 WiFi：%s	Uplink switched to Wi-Fi: %s
+转发规则被清掉了（原厂防火墙重载），重新加上	Forwarding rules cleared (stock firewall reload), re-adding
+信号弱（%s dBm），换到 %s	Weak signal (%s dBm), switching to %s
+WiFi 不通，出口回到蜂窝	Wi-Fi not working, uplink back to cellular
+需要网页认证：%s	Portal login required: %s
+%s 连上了但不能上网，%s内先不连它	%s connected but no internet, skipping it for %s
+WiFi 断开，出口回到蜂窝	Wi-Fi disconnected, uplink back to cellular
+无线芯片还在用旧的地址表	Wireless chip still using old address table
+无线芯片不让再建一个网卡（%s），双频热点模式暂时用不了，可改回稳定模式	Wireless chip won't allow another interface (%s), dual-band hotspot mode unavailable; switch back to Stable mode
+现在不能借用热点口（另一个热点没开，或访客 WiFi / Mesh / MLO 开着），中继暂停	Can't borrow hotspot interface now (other hotspot off, or Guest Wi-Fi / Mesh / MLO on), relay paused
+%s 给的地址和本机网段冲突（%s），连不了	%s gave an address conflicting with local subnet (%s), can't connect
+连接 %s 失败（%s），%s内先连别的	Failed to connect to %s (%s), trying others for %s
+已连上 %s（%s MHz，%s dBm），检查能否上网	Connected to %s (%s MHz, %s dBm), checking internet
+中继正在用 5G 连接，先关闭中继或改用 2.4G 连接	Relay is using 5G, turn off relay or use 2.4G first
+5G 热点带宽正常，不需要恢复	5G hotspot bandwidth normal, no restore needed
+恢复 5G 热点带宽：重开后是 %s MHz，重启一次 WiFi（约 1 分钟，期间本机热点断开）	Restore 5G hotspot bandwidth: %s MHz after reopen, restarting Wi-Fi once (~1 min, local hotspot down meanwhile)
+正在重启 WiFi 恢复 5G 热点带宽，约 1 分钟后可用	Restarting Wi-Fi to restore 5G hotspot bandwidth, ready in ~1 min
+恢复 5G 热点：%s 信道 %s MHz（原 %s MHz）	Restoring 5G hotspot: ch %s, %s MHz (was %s MHz)
+5G 热点已重开：%s 信道 %s MHz	5G hotspot reopened: ch %s, %s MHz
+%s 只在 %s 上，频段改成 %s	%s only on %s, band changed to %s
+版本	Version
+状态	Status
+网卡	Interfaces
+热点	Hotspot
+中继日志（最近 80 行）	Relay log (last 80 lines)
+WiFi 连接日志（最近 40 行）	Wi-Fi connection log (last 40 lines)
+驱动（最近 20 条）	Driver (last 20 entries)
+出口	Uplink
+未知命令	Unknown command
+广电	CBN
+{"ok":false,"err":"bad","msg":"内容太长了"}	{"ok":false,"err":"bad","msg":"Message too long"}
+{"ok":false,"err":"bad","msg":"号码不对：%s"}	{"ok":false,"err":"bad","msg":"Invalid number: %s"}
+{"ok":false,"err":"bad","msg":"一次最多发给 5 个号码"}	{"ok":false,"err":"bad","msg":"Up to 5 recipients at a time"}
+{"ok":false,"err":"bad","msg":"请填收件人"}	{"ok":false,"err":"bad","msg":"Enter a recipient"}
+{"ok":false,"err":"bad","msg":"这次发得太多了，在屏幕上重新打开再发"}	{"ok":false,"err":"bad","msg":"Too many sent this time, reopen on screen to send"}
+内容太长了	Message too long
+请填短信内容	Enter message text
+{"ok":false,"err":"bad","msg":"内容太长了，最多拆成 5 条"}	{"ok":false,"err":"bad","msg":"Message too long, max 5 parts"}
+{"ok":false,"err":"bad","msg":"发送参数无效或过长"}	{"ok":false,"err":"bad","msg":"Send parameters invalid or too long"}
+读不到设备 IMEI	Can't read device IMEI
+连不上服务器，检查设备网络	Can't reach server. Check device network.
+服务器返回错误	Server returned an error
+服务器返回的版本信息无效	Server returned invalid version info
+版本签名不对，已拒绝	Bad version signature, rejected
+下载失败，检查网络后重试	Download failed. Check network and retry.
+下载的文件不完整，请重试	Downloaded file incomplete. Please retry.
+正在安装，屏幕会重启	Installing, screen will restart
+解包失败	Unpack failed
+检查更新失败：%s	Update check failed: %s
+后台更新 %s 失败：%s	Background update %s failed: %s
+正在查询…	Checking…
+已购买高级版	Pro purchased
+暂时无法购买，请稍后再试	Purchase unavailable. Please try again later.
+正在生成付款码…	Generating payment code…
+操作太频繁，请稍后再试	Too many requests. Please try again later.
+下单失败，请稍后再试	Order failed. Please try again later.
+服务器返回的订单无效	Server returned invalid order
+下单 %s %s	Order %s %s
+二维码已过期，没有扣款，可以重新购买	QR code expired, not charged, you can buy again
+已付款 %s	Paid %s
+支付成功	Payment successful
+还没有确认购买，请稍后重试	Purchase not confirmed yet. Please try again later.
+正在获取高级版…	Getting Pro…
+服务器还没准备好高级版，请稍后重试	Server not ready for Pro yet. Please try again later.
+已升级到高级版	Upgraded to Pro
+正在获取新版本…	Getting new version…
+高级版授权还没确认，请稍后重试	Pro license not confirmed yet. Please try again later.
+用户手动更新 %s %s -> %s %s	Manual update by user %s %s -> %s %s
+手动更新 %s 失败：%s	Manual update %s failed: %s
+已更新	Updated
+后台正在检查或安装更新，请稍等一两分钟再看	Checking or installing an update in background. Check back in a minute or two.
+另一个更新任务正在运行	Another update task is running
+没有可装的新版本	No new version to install
+上行	Upload
+下行	Download
+功率	Power
+已连接 %s 台	%s connected
+设备管理 ›	Devices ›
+网络	Network
+信号强度	Signal Strength
+信噪比	SNR
+附近基站	Nearby Cells
+邻区排行 · 可锁定	Ranked · Lockable
+频段 / 带宽 ›%s	Band / BW ›%s
+选网 ›	Network Mode ›
+锁频	Band Lock
+测速	Speed Test
+信令	Signaling
+监控	Monitor
+控制中心	Control Center
+电池与充电	Battery
+WiFi 功率	Wi-Fi Power
+%s短信	%sSMS
+移动数据	Mobile Data
+直供电	Bypass Power
+USB 网络	USB Network
+设置	Settings
+外观	Appearance
+文字颜色 %s	Text Color %s
+屏幕	Display
+省电	Power Saving
+唤醒封面	Wake Cover
+锁屏密码	Screen PIN
+电量百分比	Battery %
+反向供电	Power Out
+速率单位	Speed Unit
+高级设置	Advanced
+数据刷新	Refresh
+本机　CPU %s% · %s℃ · 内存 %s% · %s	Device　CPU %s% · %s℃ · RAM %s% · %s
+↑ 上行	↑ Upload
+↓ 下行	↓ Download
+电源	Power
+关机和重启需要连点两次	Tap twice to power off or restart
+取消	Cancel
+广告拦截	Ad Blocking
+主屏 · %s	Home · %s
+锁屏 · %s	Lock · %s
+点上面切换主屏 / 锁屏	Tap above to switch Home / Lock
+文字颜色	Text Color
+卡片不透明度	Card Opacity
+锁屏小组件	Widgets
+语言 Language	Language
+扫描所有频段	Scan All Bands
+输入	Input
+温度	Temp
+健康	Health
+充电上限	Charge Limit
+电量 %s%	Battery %s%
+充电限流	Current Limit
+电流越小越凉快，充得越慢	Lower current runs cooler but charges slower
+聚合载波	Carrier Aggregation
+信令读取	Read Signaling
+锁基站	Cell Lock
+内存	Memory
+网速 ↓	Speed ↓
+电池温度	Battery Temp
+已连接设备	Connected Devices
+共 %s 台	%s total
+网关	Gateway
+地址池	DHCP Pool
+租期	Lease
+流量套餐	Data Plan
+套餐类型	Plan Type
+设备管理	Devices
+接入控制	Access Control
+中文	中文
+简体中文	Chinese
+英语	English
+日本語	日本語
+日语	Japanese
+屏幕上所有页面都会换成选的语言；2333 面板跟着面板右上角的语言走。	All screen pages switch to the selected language; the 2333 panel follows the language at its top right.
+左边圆环	Left Ring
+中间圆环	Middle Ring
+右边圆环	Right Ring
+锁屏三个圆环各显示什么。2333 面板「外观」里也能改，两边同步。	What each of the 3 lock screen rings shows. Also editable in "Appearance" in the 2333 panel; both stay in sync.
+网络模式	Network Mode
+WiFi 休眠	Wi-Fi Sleep
+没有设备连上 WiFi 超过设定时间，WiFi 自动停用省电；按电源键唤醒。和中兴网页「设备休眠」是同一个设置。	If no device connects to Wi-Fi for the set time, Wi-Fi turns off to save power; press the power key to wake. Same as "Device Sleep" in the ZTE web admin.
+待机节能	Idle Power Saving
+没有设备连接、且熄屏 3 分钟后，自动暂停后台服务；有设备连上或亮屏时立即恢复。熄屏时不自动测速，数据刷新放慢。	With no devices connected and screen off for 3 min, background services pause; they resume instantly when a device connects or the screen turns on. No auto speed test while screen off; refresh slows down.
+屏幕亮度	Brightness
+左右拖动调节，或直接点位置	Drag left/right, or tap a position
+自动息屏	Auto Screen Off
+读取信令	Read Signaling
+ML1 / 原始信令读取，影响 TA / Ports / Beam	ML1 / raw signaling read; affects TA / Ports / Beam
+解析信令	Parse Signaling
+LTE / NR RRC / NAS 解析，信令页才有内容	LTE / NR RRC / NAS parsing; needed for Signaling page
+开着会多占一些 CPU 和电量，不看信令时建议关闭。	Uses more CPU and battery; turn off when not viewing signaling.
+SIM 卡	SIM Card
+切换时移动网络断开约 20 秒，WiFi 热点和已连接的设备不受影响。	Switching drops mobile data for about 20 s; the Wi-Fi hotspot and connected devices are unaffected.
+短信%s	SMS%s
+‹ 上一条	‹ Prev
+下一条 ›	Next ›
+用手机扫码	Scan with your phone
+需连 U60 Pro 的 WiFi	Requires U60 Pro Wi-Fi
+收件人、内容都在手机上填，一次最多 5 个号码。按运营商标准短信计费。	Enter recipients and text on your phone, up to 5 numbers at once. Standard carrier SMS rates apply.
+关于本机	About
+中兴 U60 Pro	ZTE U60 Pro
+软件版本	Firmware
+屏幕程序	Screen App
+已运行	Uptime
+号码	Number
+运营商	Carrier
+电池	Battery
+检查更新	Check for Updates
+WiFi 分享	Wi-Fi Share
+名称	Name
+密码	Password
+加密	Security
+WiFi 总开关	Wi-Fi Master Switch
+2.4G 频段	2.4G Band
+5G 频段	5G Band
+WiFi 节能模式	Wi-Fi Power Saving
+NFC 碰一碰	NFC Tap to Connect
+%s 台	%s devices
+实际功率	Actual Power
+发射功率	Tx Power
+WiFi 节能	Wi-Fi Power Saving
+设备空闲时降功耗，延迟会略高	Lowers power when idle; latency slightly higher
+功率越低越省电、越凉快，覆盖越小。切换马上生效，不会断网。	Lower power saves battery and runs cooler, but covers less. Takes effect instantly, no disconnect.
+工作模式	Work Mode
+使用中	In Use
+延迟	Latency
+抖动	Jitter
+点一下立即生效 · 不断网	Tap to apply instantly · no disconnect
+切换模式	Switch Mode
+English	English
+正在获取下载地址	Getting download link…
+正在下载过滤规则	Downloading filter rules…
+程序没能启动，已清理，可以重试	Failed to start. Cleaned up, you can retry.
+接管 DNS 失败，已还原	Failed to take over DNS. Restored.
+连不上服务器，检查设备网络后重试	Can't reach the server. Check the network and retry.
+服务器返回的信息不对，稍后再试	Unexpected server response. Try again later.
+存储空间不够（要 80 MB）	Not enough storage (needs 80 MB)
+下载失败，检查设备网络后重试	Download failed. Check the network and retry.
+正在校验	Verifying…
+解包失败，请重试	Unpacking failed. Please retry.
+找不到空闲端口	No free port found
+电池 %s	Battery %s
+本月 %s	Month %s
+联通 %s	Unicom %s
+移动 %s	CMCC %s
+电信 %s	Telecom %s
+广电 %s	CBN %s
+查看	View
+上次结果	Last result
+在手机上登录	Log in on phone
+还有 %s 台 · 查看全部	%s more · View all
+SIM 卡 · 卡槽 %s	SIM · Slot %s
+选网	Mode
+下一条	Next
+全屋广告拦截	Whole-home Ad Blocking
+在 U60 Pro 上过滤广告和跟踪，连着它的手机、电脑、电视都少看广告，不用每台单独设置；能看拦了多少、随时暂停。	Filters ads and trackers on the U60 Pro, so every phone, PC and TV connected to it sees fewer ads with no setup. See what's blocked and pause anytime.
+扫码在手机上发短信	Send SMS from Your Phone
+在 U60 Pro 屏幕上扫个码，用手机打字、点发送，就能用 U60 Pro 里的 SIM 卡发短信，收到的短信也能直接回复。	Scan a code on the U60 Pro screen, type on your phone and tap send to text using the U60 Pro's SIM. You can reply to received messages too.
+没有流量时借用身边 WiFi	Use Nearby Wi-Fi When Out of Data
+把酒店、公司、咖啡店的 WiFi 当作上行，U60 Pro 继续给你的手机、电脑共享网络，蜂窝流量一点不花。	Use hotel, office or café Wi-Fi as the uplink. The U60 Pro keeps sharing internet with your phone and PC without using cellular data.
+微信扫一扫付款	Scan with WeChat to pay
+付款后自动确认 · 剩余 %s:%s	Confirmed automatically after payment · %s:%s left
+（约 %s MB）	(about %s MB)
+点“立即升级”下载高级版%s，装好后屏幕会重启一次，回来就能用 WiFi 中继、扫码发短信和广告拦截。	Tap "Upgrade Now" to download Pro%s. The screen restarts once after install, then Wi-Fi Relay, SMS from phone and Ad Blocking are ready.
+请不要断电	Don't power off
+正在下载高级版	Downloading Pro…
+正在安装，屏幕即将重启	Installing, the screen will restart…
+首发价 · 还剩 %s 份	Launch price · %s left
+升级高级版	Upgrade to Pro
+%s%s一次付费，后续更新免费。在屏幕上扫码付款，付完直接升级，不用连电脑。	%s%sPay once, free updates. Scan to pay on screen and upgrade right away, no PC needed.
+购买升级	Buy Upgrade
+没有完成	Not completed
+暂时连不上	Can't connect right now
+当前 %s。有新版本时这里和关于本机都会提示	Current %s. New versions are shown here and in About
+高级版功能	Pro feature
+高级版功能 · 扫码在手机上发	Pro feature · Send from your phone
+高级版功能 · 点击升级	Pro feature · Tap to upgrade
+收到的令牌无效（%s）	Received token is invalid (%s)
+空	empty
+仅 %s	%s only
+卡槽 %s	Slot %s
+切换后自动联网	Auto-connects after switching
+已关闭/已关闭	Off/Off
+%s/%s	%s/%s
+正在用	In use
+频段 / 带宽	Band / BW
+带宽	BW
+本机　CPU %s% · %s℃ · 内存 %s% ·	Device　CPU %s% · %s℃ · RAM %s% ·
+主屏 ·	Home ·
+锁屏 ·	Lock ·
+首发价 · 还剩 %s 份。一次付费，后续更新免费。在屏幕上扫码付款，付完直接升级，不用连电脑。	Launch price · %s left. Pay once, free updates. Scan to pay on screen and upgrade right away, no PC needed.
+一次付费，后续更新免费。在屏幕上扫码付款，付完直接升级，不用连电脑。	Pay once, free updates. Scan to pay on screen and upgrade right away, no PC needed.
+# 以下是自用版（main）独有的：代理、Tailscale
+国Ag	国Ag
+接下来 %s 分钟，流量临时直接走这个 WiFi、不走代理，方便打开登录页。登录成功后自动切过去，恢复代理。	For the next %s min, traffic bypasses the proxy and goes straight through this Wi-Fi so the login page can open. After login, it switches over and the proxy resumes.
+%s · 完整版（自用）	%s · Full (Personal)
+超时	Timeout
+未测	Untested
+代理 · 自动选择最快	Proxy · Auto Fastest
+代理	Proxy
+未运行	Not Running
+· 现在	· Now
+还没有自动测过	No auto test yet
+上次 %s 分钟前	Last: %s min ago
+刚刚测过	Just tested
+自动测速	Auto Speed Test
+每隔一段时间自动测一遍所有节点	Test all nodes automatically at intervals.
+测速完成 ·	Test done ·
+拦截已开启	Blocking on
+拦截已关闭	Blocking off
+操作失败	Operation failed
+AdGuard 未运行	AdGuard not running
+暂停	Paused
+暂停中，剩 %s	Paused, %s left
+正在读取 AdGuard Home…	Loading AdGuard Home…
+连不上 AdGuard Home（127.0.0.1:3000）	Can't reach AdGuard Home (127.0.0.1:3000)
+拦截已暂停	Blocking paused
+平均	Avg
+暂停 10 分钟	Pause 10 min
+暂停 1 小时	Pause 1 h
+左右滑动翻页	Swipe to turn pages
+连不上 mihomo（127.0.0.1:9090）	Can't reach mihomo (127.0.0.1:9090)
+mihomo 返回 HTTP %s	mihomo returned HTTP %s
+解析 mihomo 数据失败	Failed to parse mihomo data
+测速完成 · 成功 %s 个 · 失败 %s 个	Test done · %s OK · %s failed
+已切换	Switched
+切换失败	Switch failed
+上一个操作还没完成，请稍候	Previous action still running, please wait.
+切换中…	Switching…
+自动选择	Auto Select
+正在读取 mihomo…	Loading mihomo…
+自动选择 · 最快节点	Auto Select · Fastest Node
+每 %s 分钟自动测速	Auto test every %s min
+自动测速已关闭 · 点右上角闪电测速	Auto test off · Tap bolt at top right
+最快 ·	Fastest ·
+等待测速	Awaiting test
+全部分组	All Groups
+测速本组	Test Group
+安卓	Android
+离线	Offline
+%s 分钟前在线	Seen %s min ago
+%s 小时前在线	Seen %s h ago
+%s 天前在线	Seen %s days ago
+直连	Direct
+中继 %s	Relay %s
+在线 · 空闲	Online · Idle
+点开安装	Tap to install
+点开打开	Tap to turn on
+%s 台在线%s	%s online%s
+· 走出口	· via exit
+需要登录	Login Required
+点开扫码	Tap to scan
+请稍候	Please wait
+登录 Tailscale	Log in to Tailscale
+出口节点	Exit Node
+%s/%s 在线	%s/%s online
+用手机扫码，在浏览器里登录	Scan with your phone to log in via browser.
+等待登录…	Waiting for login…
+正在生成登录码	Generating login code
+稍等几秒	Just a few seconds
+正在启动 Tailscale	Starting Tailscale
+换一个码	New Code
+再点一次切换	Tap again to switch
+不使用	None
+流量走 U60 自己的网络	Traffic uses U60's own network
+没有可用的出口节点	No exit nodes available
+在其他设备上开启出口节点并在后台批准	Enable exit node on another device and approve it in the admin console.
+允许访问本地局域网	Allow Local LAN Access
+走出口时仍能打开 192.168.0.1	Keep 192.168.0.1 reachable via exit
+选中后，连在 U60 上的设备也一起从该节点出去。	When selected, devices on the U60 also go out through this node.
+还没有其他设备	No other devices yet
+还有 %s 台	%s more
+回到第一页	Back to page 1
+设备名	Device Name
+在 Tailscale 后台显示的名字	Name shown in Tailscale admin
+开机自动连接	Connect on Boot
+U60 开机后自动打开 Tailscale	Turn on Tailscale when U60 boots
+待机时保持在线	Stay Online in Standby
+关闭则熄屏无设备 3 分钟后暂停	If off, pauses 3 min after screen off with no devices
+从你的账号里移除这台 U60	Remove this U60 from your account
+再点一次退出	Tap again to log out
+退出登录	Log Out
+正在下载 %s / %s MB	Downloading %s / %s MB
+打开右上角开关，下载官方程序（约 38 MB）	Turn on the top-right switch to download the official app (~38 MB).
+打开后几秒连上，账号保持登录	Connects in seconds; stays logged in
+%s/%s 台在线 · 中继区域 %s%s	%s/%s online · DERP %s%s
+· 正在走出口	· Using exit
+未登录	Not Logged In
+点这里，用手机扫码登录	Tap here, scan with phone to log in
+第一次连接可能要十几秒	First connection may take 10+ s
+连接中	Connecting
+启动中	Starting
+U60 的流量从选中设备出去	Route U60 traffic via selected device
+作为出口节点	Act as Exit Node
+让其他设备走本机网络上网	Let other devices use this network
+共享局域网	Share LAN
+其他设备都不在线	No other devices online
+全部 %s 台设备	All %s devices
+扫码登录	Scan to Log In
+用手机登录你的 Tailscale 账号	Log in to your Tailscale account by phone
+远程访问 U60	Remote Access to U60
+在外面也能连回 U60 和它的局域网	Reach U60 and its LAN from anywhere
+开始下载 Tailscale	Downloading Tailscale
+正在打开 Tailscale	Turning on Tailscale
+正在关闭 Tailscale	Turning off Tailscale
+正在生成新的登录码	Generating new login code
+正在切换出口	Switching exit node
+正在退出登录	Logging out
+代理节点	Proxy Nodes
+没有设备连接、且熄屏 3 分钟后，自动暂停代理和广告拦截；有设备连上或亮屏时立即恢复。熄屏时不自动测速，数据刷新放慢。	With no devices connected and the screen off for 3 min, proxy and ad blocking pause; they resume instantly when a device connects or the screen turns on. No auto speed tests while the screen is off, and refresh slows down.
+# 以下是去掉前后 %s 的半句（后缀为空或是一段 HTML 时单独成段）
+小时 %s 分	h %s min
+分 %s 秒	min %s s
+上次没装好：	Last install failed:
+· 约 11 MB	· about 11 MB
+台设备在保护中	devices protected
+写不进去：	Write failed:
+切换前：卡槽 %s，卡号尾号 %s，%s（%s%s），PIN 剩余 %s 次，PUK 剩余 %s 次，PIN 锁 %s，卡状态	Before: slot %1$s, SIM ending %2$s, %3$s (%4$s%5$s), PIN tries left %6$s, PUK tries left %7$s, PIN lock %8$s, SIM state
+不切换：	Not switching:
+没有切换：	Not switched:
+卡里现在的网络（IMSI 前 5 位）：	Current SIM network (IMSI first 5 digits):
+用 %s 发	Sending via %s
+卡的回复：	SIM reply:
+切换后：卡槽 %s，卡号尾号 %s，%s（%s%s），PIN 剩余 %s 次，PUK 剩余 %s 次，PIN 锁 %s，卡状态	After: slot %1$s, SIM ending %2$s, %3$s (%4$s%5$s), PIN tries left %6$s, PUK tries left %7$s, PIN lock %8$s, SIM state
+判定：切换成功	Verdict: switched
+没切过去：	Switch failed:
+自检：AT 口 %s，卡里的网络 %s，PIN 锁查询	Self-test: AT port %s, SIM network %s, PIN lock query
+开关：	Switch:
+飞猫分身卡切换工具 v	Feimao Multi-SIM switch tool v
+ICCID 尾号：	ICCID ending:
+PIN 剩余次数：%s 次	PIN tries left: %s
+上次：	Last:
+卸载没删干净：	Uninstall incomplete:
+↓ 下载 · 峰值	↓ Download · Peak
+↑ 上传 · 峰值	↑ Upload · Peak
+秒	s
+/ 峰值 %s Mbps	/ Peak %s Mbps
+ms / 抖动 %s ms	ms / Jitter %s ms
+电流 %s A	Current %s A
+卡槽 %s 读不到卡，可能没开通，正在切回卡槽	No SIM read in slot %s (maybe not activated), switching back to slot
+卡槽 %s 没能联网，正在切回卡槽	Slot %1$s couldn't connect, switching back to slot
+读取 %s · 解析	Read %s · Parse
+USB 有线上网	USB Tethering
+个 · 点击展开	· Tap to expand
+个载波聚合	-carrier aggregation
+辅	SCC
+已锁基站 PCI	Cell locked, PCI
+正在扫描所有频段 ·	Scanning all bands ·
+查看附近还有哪些 5G 频段可用 · 约 1 分钟	Find other usable 5G bands nearby · ~1 min
+正在扫描	Scanning
+:%s 扫描%s · 已恢复原设置	:%s scan%s · settings restored
+· 用 5G	· Using 5G
+网段和本机冲突 · 用 5G	subnet conflicts · Using 5G
+:%s · 可以接着在手机上发	:%s · keep sending from phone
+发送失败：	Send failed:
+小时	h
+分钟	min
+天 %s 小时	days %s h
+小时 %s 分钟	h %s min
+有新版本 %s ·	New version %s ·
+充入 %s W	Charging %s W
+% · %s 次	% · %s cycles
+· 到 %s% 停住	· Stops at %s%
+载波	carriers
+模式	Mode
+SIM 卡 · 卡槽	SIM · Slot
+ICCID 尾号	ICCID ends in
+飞猫分身卡 · 卡槽	Feimao Multi-SIM · Slot
+中 ·	·
+当前基站 ·	Current Cell ·
+· WiFi 中继	· Wi-Fi Relay
+主屏 %s · 锁屏	Home %s · Lock
+USB 切换完就	After USB switches:
+信令读取已	Read Signaling
+信令解析已	Parse Signaling
+正给 WiFi 中继用，关掉中继后恢复热点	in use by Wi-Fi Relay. Turn off Relay to restore hotspot.
+正在%s，WiFi 约一分钟后恢复	%s… Wi-Fi back in ~1 min
+· 频点未知	· ARFCN unknown
+另有 %s 个小区未测到信号：	%s more cells not measured:
+已还给本机热点	returned to local hotspot
+，重启一次 WiFi 恢复（约 1 分钟，期间本机热点断开）	, restart Wi-Fi once to recover (~1 min, local hotspot down meanwhile)
+热点重开到中继的信道：%s 信道 %s MHz（原 %s 信道 %s MHz）	hotspot reopened on relay channel: ch %s, %s MHz (was ch %s, %s MHz)
+热点重开后在 %s 信道 %s MHz（中继 %s 信道），两边轮流用射频	hotspot reopened on ch %s, %s MHz (relay on ch %s), radio shared in turns
+热点重开后起不来	hotspot failed to come up after reopen
+热点重开失败，重启 WiFi 可恢复	hotspot reopen failed, restart Wi-Fi to recover
+不见了（原厂重启过 WiFi），重新建	missing (stock restarted Wi-Fi), recreating
+被原厂改回热点，重新来	reset to hotspot by stock, redoing
+换了地址，和本机网段冲突（%s），断开	changed address, conflicts with local subnet (%s), disconnecting
+网页认证已通过：	Portal login passed:
+网页认证一直没有回应，换别的：	Portal login not responding, switching:
+出口切到 WiFi：	Uplink switched to Wi-Fi:
+需要网页认证：	Portal login required:
+连上了但不能上网，%s内先不连它	connected but no internet, skipping it for %s
+给的地址和本机网段冲突（%s），连不了	gave an address conflicting with local subnet (%s), can't connect
+检查更新失败：	Update check failed:
+后台更新 %s 失败：	Background update %s failed:
+下单 %s	Order %s
+已付款	Paid
+用户手动更新 %s %s -> %s	Manual update by user %s %s -> %s
+手动更新 %s 失败：	Manual update %s failed:
+后自动恢复	then resumes
+· %s 条	· %s rules
+当前卡：卡槽 %s ·	Current: Slot %s ·
+连不上 · 暂时用 5G	Can't connect · using 5G for now
+分钟前的结果	min ago
+· 共	· Total
+· 到 %s% 后直供	· Bypass at %s%
+· 约 %s 充满	· full in ~%s
+· 估算中	· Estimating
+· 即将充满	· Almost full
+已锁定 PCI	Locked PCI
+后息屏	until screen off
+关 WiFi	Wi-Fi off
+原来的 MAC 改不回去	Can't restore the original MAC
+还给本机热点失败，稍后再试（重启 U60 也会恢复）	Failed to return it to the hotspot. Try later (restarting the U60 also restores it)
+改不了 MAC，用原来的	Can't change MAC, using the original
+只在 %s 上，频段改成	only on %s, band changed to
+个规则列表	filter lists
+现在已经是	Already on
+卡里的网络变成	SIM network changed to
+月%s日　星期	/%s
+已切回卡槽	Switched back to slot
+已切换到卡槽	Switched to slot
+已连	Connected to
+连接	Connect
+已更新到	Updated to
+已发送给	Sent to
+切换到卡槽	Switch to slot
+信号弱（%s dBm），换到	Weak signal (%s dBm), switching to
+· 峰值	· Peak
+# 单数和窄格子里的说法
+已连接 1 台设备	1 device connected
+1 台	1 device
+↓ 下载 · 峰值 %s	↓ DL · Peak %s
+↑ 上传 · 峰值 %s	↑ UL · Peak %s
+付款后自动确认 · 剩余 %s:	Confirmed automatically after payment · %s: left
+· 完整版（自用）	· Full (Personal)
+暂停中，剩	Paused,
+mihomo 返回 HTTP	mihomo returned HTTP
+分钟前在线	min ago
+小时前在线	h ago
+天前在线	days ago
+台在线	online
+/%s 在线	/%s online
+本机 ·	This device ·
+/%s 台在线 · 中继区域	/%s online · DERP
+act:closemodal|关闭	Close
+act:smsclose|关闭	Close
+act:mobgo|关闭	Turn Off
+act:wbgo|关闭	Turn Off
+主屏 %s · 锁屏 同主屏	Home & Lock %s
+act:backfunc|锁屏小组件	Lock Screen Widgets
+act:backfunc|电池与充电	Battery & Charging

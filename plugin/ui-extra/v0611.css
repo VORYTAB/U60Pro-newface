@@ -1,0 +1,26 @@
+/* ===== v0.6.11 追加：入口卡孤立字符 + 子页按钮错位（增量安装也必须生效） ===== */
+/* 背景：v0.6.9 / v0.6.10 用「同权重、文件末尾覆盖」的写法修 .adent .adar，
+ * 但真机走的是增量安装（PANEL-ONLY）：style.css 不会被整棵替换，只把新块
+ * 追加到文件末尾，而文件中部那条原始规则
+ *     .adent .adar { float: right; ... margin-top: -20px; }
+ * 仍然原封不动留着。于是「谁生效」取决于样式表顺序，随机出现旧规则复辟
+ * ——用户看到的左下角孤立字符（同屏两张卡 ⇒ 两个「0」）就是这么回来的。
+ * 本轮改用「更高特异性」压制：.card.adent .adar 是 3 个类，必然压过文件中部
+ * 的 .adent .adar（2 个类），不再依赖书写顺序。
+ * 另：.card.adent 固定 40px 高 + overflow:hidden，兜住任何溢出行盒。 */
+.card.adent { height: 40px; overflow: hidden; position: relative; }
+.card.adent .adar { position: absolute; right: 14px; top: 10px;
+                    float: none; margin: 0; line-height: 20px; opacity: .55; }
+/* 子页按钮（开启/关闭/启动/停止/重启）文字坠落、超出按钮框：
+ *   .blc 基础规则带 box-sizing:border-box + height:34px，文件中部
+ *   .card.adcfg .blc{padding:9px 14px} 又把上下内边距加到 9px，border-box 下
+ *   内容盒只剩 34-18=16px，而文字行高 28px ⇒ 文字只能向下溢出按钮框。
+ *   统一改回 content-box 并把高度/行高钉在一起，两种主题（.warn/.narrow）
+ *   必须各写一条，否则 light 下会被文件中部更高权重的规则压回去。 */
+.card.adcfg .blc { box-sizing: content-box; min-width: 60px; height: 34px;
+                   line-height: 34px; padding: 0 14px; font-size: 14px; }
+.card.adcfg .blc.narrow { width: 82px; min-width: 0; height: 30px; line-height: 30px; padding: 0; margin-right: 6px; }
+.card.adcfg .blc b { line-height: 34px; }
+body.light .card.adcfg .blc { box-sizing: content-box; height: 34px; line-height: 34px;
+                              padding: 0 14px; min-width: 60px; }
+body.light .card.adcfg .blc.narrow { width: 82px; min-width: 0; height: 30px; line-height: 30px; padding: 0; margin-right: 6px; }

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}} one wifi">
+  {{STATUSBAR}}
+  <div class="subtop"><a href="act:backfunc" id="bk" class="bk"></a><a href="act:backfunc" class="tl">WiFi 设置</a></div>
+  <div class="subsp"></div>
+  <!-- 多频合一 -->
+  <div class="card wfband">
+    <div class="wfband-top">
+      <span class="wfband-nm"><b>多频合一</b><span>2.4G 与 5G 同名，自动选频</span></span>
+      <a href="act:mband" class="sw {{MBANDCLASS}}"><span class="kn"></span></a>
+    </div>
+    <div class="wfband-st">{{MBANDSTATE}}</div>
+  </div>
+  <!-- 频段开关 -->
+  <div class="card wfband">
+    <div class="wfband-top">
+      <span class="wfband-nm"><b>2.4G</b><span>穿墙更佳</span></span>
+      <a href="act:wifi24" class="sw {{WIFI24CLASS}}"><span class="kn"></span></a>
+    </div>
+    <div class="wfband-st">{{WIFI24STATE}}</div>
+  </div>
+  <div class="card wfband">
+    <div class="wfband-top">
+      <span class="wfband-nm"><b>5G</b><span>速度更快</span></span>
+      <a href="act:wifi5" class="sw {{WIFI5CLASS}}"><span class="kn"></span></a>
+    </div>
+    <div class="wfband-st">{{WIFI5STATE}}</div>
+  </div>
+
+  <!-- NFC 碰一碰 -->
+  <div class="card wfentry wfrow">
+    <span class="wfent-tx"><span class="et">NFC 碰一碰</span><span class="k">{{NFCSTATE}}</span></span>
+    <a href="act:nfc" class="sw {{NFCCLASS}}"><span class="kn"></span></a>
+  </div>
+  <!-- 高铁模式：点整行进详情页看生效情况，右侧开关直接切换 -->
+  <div class="card wfentry wfrow">
+    <a href="act:sub:hsrdetail.html" class="wfent-tx" style="text-decoration:none;color:inherit;"><span class="et">高铁模式</span><span class="k">{{HSRSTATE}}</span></a>
+    <a href="act:hsr" class="sw {{HSRCLASS}}"><span class="kn"></span></a>
+  </div>
+  <!-- 已连接设备 -->
+  <a href="act:sub:wdevices.html" class="card wfentry">
+    <span class="wfent-tx"><span class="et">已连接设备</span><span class="k">{{CLIENTS}} 台设备</span></span>
+    <span class="wfgo">›</span>
+  </a>
+  <!-- WiFi 功率 -->
+  <a href="act:sub:wpower.html" class="card wfentry">
+    <span class="wfent-tx"><span class="et">WiFi 功率</span><span class="k">发射功率 {{TXLBL}}</span></span>
+    <span class="wfgo">›</span>
+  </a>
+
+  {{TOAST}}
+  <div class="pgpad"></div>
+</body>
+</html>

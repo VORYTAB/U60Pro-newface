@@ -1,0 +1,1502 @@
+/* ===== v0.6.14 追加：广告拦截页重做（暂停拦截四档 + 统计 + 排行榜 + 入口命中区） ===== */
+
+/* ============================================================================
+ * 广告拦截页（v0.3.3 重做）
+ *
+ * 【入口命中区修复】原样式 .card.adent 高 40px、内边距上下各 9px，但可点击的
+ *   <a.adet> 只有 22px 高 —— 卡片上下各 9px 是死区，点上去没反应。
+ *   运行日志里 adblock 页面 0 次打开，就是这个原因。
+ *   这里把内边距移到链接上，让 <a> 铺满整张卡片。
+ * ==========================================================================*/
+.card.adent { padding: 0 !important; }
+.card.adent .adet { display: block !important; box-sizing: border-box !important;
+    height: 40px !important; line-height: 40px !important; padding: 0 14px !important; }
+.card.adent .adet .adt { line-height: 40px; }
+
+/* ---------- 顶部「暂停拦截」卡片 ---------- */
+.adtop { display: block; position: relative; }
+.adtop .adtt { display: inline-block; font-size: 15px; font-weight: 700; }
+.adtop .adbt { display: inline-block; margin-left: 8px; font-size: 11px; padding: 1px 7px;
+    border-radius: 8px; vertical-align: 1px; }
+body.dark  .adtop .adbt.on  { background: rgba(76,196,106,.18); color: #4cc46a; }
+body.light .adtop .adbt.on  { background: rgba(18,161,80,.14);  color: #12a150; }
+body.dark  .adtop .adbt.off { background: rgba(242,193,78,.18); color: #f2c14e; }
+body.light .adtop .adbt.off { background: rgba(200,140,0,.14);  color: #a07000; }
+.adtop .adsub { display: block; margin-top: 3px; font-size: 11px; line-height: 15px; }
+body.dark  .adtop .adsub { color: inherit; opacity: .55; } body.light .adtop .adsub { color: #5d6673; }
+.adpbs { display: block; margin-top: 9px; font-size: 0; white-space: nowrap; }
+.adpbs .adpb { display: inline-block; box-sizing: border-box; width: 64px; height: 30px;
+    line-height: 30px; margin-right: 6px; border-radius: 10px; text-align: center;
+    font-size: 12px; text-decoration: none; color: inherit; }
+.adpbs .adpb:last-child { margin-right: 0; }
+body.dark  .adpbs .adpb { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #f1f3f6; }
+body.light .adpbs .adpb { background: rgba(255,255,255,.6);  border: 1px solid rgba(20,30,50,.12);  color: inherit; }
+body.dark  .adpbs .adpb.cur { background: #2f6fe0; border-color: #2f6fe0; color: #fff; }
+body.light .adpbs .adpb.cur { background: #2f6fe0; border-color: #2f6fe0; color: #fff; }
+
+/* ---------- 统计四项 ---------- */
+.adgrd { display: block; font-size: 0; white-space: nowrap; text-align: center; }
+/* [v0.3.8.21] 四格原固定 72px*4=288px，超过卡片内容宽 270px，
+   第四格「今日累计」被 overflow:hidden 裁到屏外。改 66px*4=264px，
+   四格随容器整体居中，数字与标签字号行高统一。 */
+.adgrd .adst { display: inline-block; box-sizing: border-box; width: 66px; text-align: center; vertical-align: top; }
+.adgrd .adst .adsn { display: block; overflow: hidden; white-space: nowrap; font-family: num; font-size: 18px; line-height: 23px; }
+.adgrd .adst .adsl { display: block; font-size: 10px; line-height: 13px; }
+body.dark  .adgrd .adst .adsl { color: inherit; opacity: .55; } body.light .adgrd .adst .adsl { color: #5d6673; }
+
+/* ---------- 排行榜单行：名字 + 归属标签 + 次数 ---------- */
+.adlr { display: block; position: relative; height: 26px;
+    border-bottom: 1px solid rgba(127,127,127,.13); }
+.adlr:last-child { border-bottom: none; }
+.adlr .adnm { display: inline-block; max-width: 176px; overflow: hidden;
+    font-size: 12px; line-height: 26px; vertical-align: top; }
+.adlr .adtg { display: inline-block; margin-left: 6px; padding: 0 5px; border-radius: 7px;
+    font-size: 10px; line-height: 15px; vertical-align: 4px; }
+body.dark  .adlr .adtg { background: rgba(255,255,255,.09); color: inherit; opacity: .55; }
+body.light .adlr .adtg { background: rgba(20,30,50,.07);  color: #5d6673; }
+.adlr .adht { position: absolute; right: 0; top: 0; font-family: num; font-size: 13px;
+    line-height: 26px; }
+body.dark  .adlr .adht { color: #7f8a99; } body.light .adlr .adht { color: #6b7482; }
+
+/* ---------- 章节标题 ---------- */
+.adsect { display: block; font-size: 12px; font-weight: 700; line-height: 20px; }
+.adtip { display: block; margin-top: 6px; font-size: 11px; line-height: 15px; }
+body.dark  .adtip { color: inherit; opacity: .55; } body.light .adtip { color: #5d6673; }
+/* ===== v0.6.15 追加：广告拦截页「规则源开关 + 关闭拦截大按钮」 ===== */
+/* ----------------------------------------------------------------------------
+ * 规则源管理（四源各自独立开关，与后台「广告拦截」共用同一份名单）
+ *   .adsr   一行          .adsn2 源名          .adsc 规则数
+ *   .adsw   右侧小按钮（on=当前已启用→点它停用；off=当前已停用→点它启用）
+ *   .adsub2 章节标题旁的次要说明
+ * -------------------------------------------------------------------------- */
+.adsr { display: block; position: relative; height: 34px;
+    border-bottom: 1px solid rgba(127,127,127,.13); padding: 0 8px; }
+.adsr:last-of-type { border-bottom: none; }
+.adsr.dim .adsn2 { opacity: .48; }
+.adsr .adsn2 { display: inline-block; font-size: 12.5px; line-height: 34px; vertical-align: top; }
+.adsr .adsc { display: inline-block; margin-left: 7px; font-size: 10px; line-height: 15px;
+    vertical-align: 9px; }
+body.dark  .adsr .adsc { color: #7f8a99; } body.light .adsr .adsc { color: #6b7482; }
+.adsr .adsw { position: absolute; right: 8px; top: 5px; display: block; box-sizing: border-box;
+    width: 52px; height: 24px; line-height: 24px; text-align: center; border-radius: 8px;
+    font-size: 11.5px; text-decoration: none; }
+body.dark  .adsr .adsw.on  { background: rgba(242,193,78,.16); border: 1px solid rgba(242,193,78,.42); color: #f2c14e; }
+body.light .adsr .adsw.on  { background: rgba(200,140,0,.10);  border: 1px solid rgba(200,140,0,.38);  color: #9a6a00; }
+body.dark  .adsr .adsw.off { background: rgba(76,196,106,.16); border: 1px solid rgba(76,196,106,.42); color: #4cc46a; }
+body.light .adsr .adsw.off { background: rgba(18,161,80,.10);  border: 1px solid rgba(18,161,80,.38);  color: #12a150; }
+.adsect .adsub2 { font-weight: 400; font-size: 11px; }
+body.dark  .adsect .adsub2 { color: inherit; opacity: .55; } body.light .adsect .adsub2 { color: #5d6673; }
+
+/* ----------------------------------------------------------------------------
+ * 「关闭拦截 / 开启拦截」大按钮（防护规则卡里，主操作）
+ *   复用后台的 .blc 风格，但用 .wide 铺满一行、字号加大、颜色随开关状态变。
+ * -------------------------------------------------------------------------- */
+.adbar { display: block; font-size: 0; }
+.adbar .blc.wide { display: block; box-sizing: border-box; width: 100%; height: 38px;
+    line-height: 38px; text-align: center; border-radius: 10px; font-size: 14px;
+    text-decoration: none; }
+.adbar .blc.wide b { font-weight: 700; }
+body.dark  .adbar .blc.wide { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); color: #f1f3f6; }
+body.light .adbar .blc.wide { background: rgba(255,255,255,.65); border: 1px solid rgba(20,30,50,.13); color: inherit; }
+/* ===== v0.6.16 追加：广告拦截页「最近 24 小时曲线 + 底部区块居中」 ===== */
+/* ----------------------------------------------------------------------------
+ * v0.6.16 追加：底部区块居中
+ *   用户反馈页面最底部「防护规则」说明与「连接 U60 的手机、电脑都生效」偏左，
+ *   这里给这两张卡加 .adcen，把标题/状态行/说明文字统一居中，
+ *   按钮本身自带 text-align:center，不受影响。
+ * -------------------------------------------------------------------------- */
+.card.adcen .adsect { text-align: center; }
+.card.adcen .adtip, .card.adcen .adnote { text-align: center; }
+.card.adcen .adstate { display: block; margin-top: 4px; font-size: 12px;
+    text-align: center; }
+.card.adcen .adbar .blc.narrow { margin-right: 0; }
+/* ----------------------------------------------------------------------------
+ * v0.6.16 追加：最近 24 小时拦截柱状图
+ *   24 根柱子用百分比宽度并排（320px 屏每根约 11px），高度按峰值等比缩放。
+ *   0 值留一条 2% 高的浅色底纹，让「这一小时没拦截」也能看出来。
+ * -------------------------------------------------------------------------- */
+.adc { position: relative; display: block; height: 62px; margin-top: 8px;
+    font-size: 0; text-align: center; }
+.adc .cb { position: absolute; bottom: 0; display: block;
+    box-sizing: border-box; width: 9px; border-radius: 2px 2px 0 0; }
+body.dark  .adc .cb   { background: linear-gradient(180deg, #6fa8ff, #3d78e0); }
+body.light .adc .cb   { background: linear-gradient(180deg, #7fb2ff, #3d78e0); }
+body.dark  .adc .cb.z { background: rgba(255,255,255,.10); }
+body.light .adc .cb.z { background: rgba(20,30,50,.09); }
+.adcax { display: block; margin-top: 4px; font-size: 9px; line-height: 12px;
+    text-align: justify; }
+.adcax span { display: inline-block; }
+body.dark  .adcax { color: #7f8a99; } body.light .adcax { color: #6b7482; }
+.adc0 { display: block; height: 62px; line-height: 62px; text-align: center;
+    font-size: 11px; }
+body.dark  .adc0 { color: #7f8a99; } body.light .adc0 { color: #6b7482; }
+
+/* ===== v0.6.17 追加：广告拦截页按钮修复（防护规则大按钮贴合文字 + 暂停档位不溢出） ===== */
+/* ----------------------------------------------------------------------------
+ * v0.6.17 追加：防护规则卡「开启拦截 / 关闭拦截」主按钮改为贴合文字长度、居中
+ *
+ * 用户反馈（2026-11-01）：按钮铺满整行（width:100%）左右太长，希望宽度贴合文字。
+ *
+ * 根因回顾（一起修掉）：
+ *   .blc 基础规则带 margin-right:8px，v0.6.15 的 .adbar .blc.wide 只覆盖了
+ *   width 没清 margin，于是「width:100% + 8px」让按钮右侧顶出卡片 8px，
+ *   被 .card 的 overflow:hidden 裁成切平角的方框。
+ *
+ * 改法：
+ *   - width:100% 改成 inline-block + 左右 padding，宽度贴合文字
+ *     （4 字 × 14px ≈ 56px + 2×26px ≈ 108px）；
+ *   - .adbar 加 text-align:center，按钮水平居中；
+ *   - margin 清零，彻底避免 100%+margin 再溢出；
+ *   - 「开启拦截 / 关闭拦截」都是 4 字，切换时按钮宽度不跳。
+ * 选择器带 .card.adcen 前缀抬高特异性，确保压过 v0.6.15 的旧规则。
+ * -------------------------------------------------------------------------- */
+.card.adcen .adbar { display: block; font-size: 0; white-space: normal;
+    margin-top: 0; text-align: center; }
+.card.adcen .adbar .blc.wide { display: inline-block; box-sizing: border-box;
+    width: auto; min-width: 108px; margin: 0; padding: 0 26px;
+    height: 38px; line-height: 38px; text-align: center;
+    border-radius: 10px; font-size: 14px; text-decoration: none; }
+.card.adcen .adbar .blc.wide b { font-weight: 700; }
+.card.adcen .adbar .blc.narrow { display: inline-block; box-sizing: border-box;
+    width: 96px; height: 30px; line-height: 30px; padding: 0; margin: 0;
+    border-radius: 10px; text-align: center; font-size: 12px; text-decoration: none; }
+
+/* ----------------------------------------------------------------------------
+ * v0.6.17 追加：「暂停拦截」四档按钮不再溢出卡片右缘
+ *
+ *   卡片内可用宽 = 320 - 2×10(margin) - 2×14(padding) = 272px
+ *   原样式 4×64 + 3×6(margin-right) = 274px -> 超出 2px
+ *   因为 .adpbs 设了 white-space:nowrap，第 4 个「24小时」不换行，
+ *   直接溢出卡片右缘被裁掉一半。
+ *   修复：间距 6px -> 5px，4×64 + 3×5 = 271px，稳稳放得下。
+ * -------------------------------------------------------------------------- */
+.adpbs .adpb { margin-right: 5px; }
+.adpbs .adpb:last-child { margin-right: 0; }
+
+/* ----------------------------------------------------------------------------
+ * v0.6.17 追加：Mihomo 免流页两个按钮不再换行
+ *   .bl3 容器补 font-size:0（否则 inline-block 之间的 HTML 换行被当空格渲染），
+ *   并复位最后一个按钮的 margin-right。宽度仍 86px，2×86+9=181 < 272。
+ * -------------------------------------------------------------------------- */
+.bl3 { font-size: 0; }
+.bl3 .blc:last-child { margin-right: 0; }
+
+/* ===== v0.6.18 追加：广告拦截页「开启拦截」按钮尺寸与文字站位修正 ===== */
+/* ----------------------------------------------------------------------------
+ * v0.6.18 追加：防护规则卡主按钮（开启拦截 / 关闭拦截）文字贴顶 + 宽度不匹配
+ *
+ * 用户反馈（2026-11-02）：这个按钮「大小与文字站位」不对。
+ *
+ * 根因（逐条算过）：
+ *   1) 按钮内容是 <b>开启拦截</b>，而全局 .blc b（第 1165 行）写死了
+ *      font-size:15px / line-height:17px / font-family:num。
+ *      <b> 是 display:block，**不会继承**父级 .blc.wide 的 line-height:38px，
+ *      于是 38px 高的按钮里，文字只按 17px 行高排在顶部 —— 视觉上整体偏上、
+ *      下方空一大块，这就是「文字站位不对」。
+ *   2) v0.6.17 把 min-width 定成 108px（按 4 字 × 14px 估的），但实际字号被
+ *      .blc b 顶到 15px，4 字约 60px，而内宽只有 108-2×26=56px —— 文字撑破
+ *      内容盒，看起来又窄又挤，像「按钮框太大」。
+ *
+ * 修法：把 <b> 的字号/行高/字体全部显式钉死，不再依赖继承；宽度按
+ *       「4 字 × 15px + 左右各 30px」= 120px 重算。
+ *       选择器带上 .card.adcen 前缀，确保压过 v0.6.17 的同名规则
+ *       （v0.6.17 用的是 .card.adcen .adbar .blc.wide，权重更高）。
+ * -------------------------------------------------------------------------- */
+.card.adcen .adbar .blc.wide {
+    display: inline-block; box-sizing: border-box;
+    width: auto; min-width: 120px; margin: 0; padding: 0 30px;
+    height: 38px; line-height: 38px; text-align: center;
+    border-radius: 10px; font-size: 15px; text-decoration: none; }
+.card.adcen .adbar .blc.wide b {
+    display: block; font-family: inherit; font-weight: 700;
+    font-size: 15px; line-height: 38px; letter-spacing: 0; }
+/* 「重新应用」次级按钮：同样钉死 <b>，否则它也会贴顶 */
+.card.adcen .adbar .blc.narrow b {
+    display: block; font-family: inherit; font-weight: 700;
+    font-size: 12px; line-height: 30px; }
+/* ===== v0.6.19 追加：中继页「状态卡 + 平铺菜单 + 右侧开关」+ WiFi 双频二维码轮播 ===== */
+/* ==== NF-RLFLAT: 中继「顶部状态卡 + 平铺菜单」样式（按参考图重做） ==== */
+/* 顶部状态卡：左侧两行文字（状态 / 频段），右侧开关按钮。
+ * 用 position:relative + 右浮动做左右排布 —— litehtml 对 flex 支持不可靠，
+ * 这里显式给 .rltog 绝对定位到卡片右侧垂直居中，最稳。 */
+.card.rltop { padding: 14px 14px 15px; position: relative; min-height: 46px; }
+.rltopL { display: block; padding-right: 96px; }   /* 给右侧开关留位置，避免长文字压到开关 */
+.rltph { font-size: 16px; line-height: 22px; font-weight: 600; color: inherit; }
+.rltsub { margin-top: 3px; font-size: 12px; line-height: 17px; }
+body.dark  .rltsub { color: #8a93a3; }
+body.light .rltsub { color: #6b7280; }
+/* 中继开关：一个胶囊按钮，显示「已开启 / 已关闭」，点它切换中继。
+ * 之前这里漏写了 .rltog 规则，导致 <a class="rltog on">已关闭</a> 按裸链接
+ * 渲染成一行文字 —— 用户看到的就是「已关闭」重复出现、找不到开关。 */
+a.rltog {
+  position: absolute; right: 14px; top: 50%;
+  display: block; width: 76px; height: 32px; line-height: 32px;
+  margin-top: -16px; padding: 0;
+  text-align: center; text-decoration: none; white-space: nowrap;
+  font-size: 13px; font-weight: 600;
+  border-radius: 16px;
+  background: rgba(128,138,152,.22); color: inherit; opacity: .55;
+}
+a.rltog.on { background: #2f6fe0; color: #ffffff; }
+body.light a.rltog { background: rgba(128,138,152,.18); color: #6b7280; }
+body.light a.rltog.on { background: #2f6fe0; color: #ffffff; }
+/* 平铺菜单卡片：行与行之间分隔线，整行可点，右侧箭头（参考图） */
+.card.rlmenu { padding: 0; overflow: hidden; }
+a.rmenu {
+  display: block; position: relative;
+  height: 46px; line-height: 46px;
+  padding: 0 38px 0 14px;
+  text-decoration: none; color: inherit; font-size: 15px;
+  border-bottom: 1px solid rgba(128,128,128,.16);
+}
+a.rmenu:last-child { border-bottom: none; }
+a.rmenu.card { line-height: 46px; margin-bottom: 0; }
+.rmt { display: block; }
+.rmv {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  font-size: 20px; line-height: 1;
+}
+body.dark  .rmv { color: #5c6573; }
+body.light .rmv { color: inherit; opacity: .55; }
+
+.qrc .qrrow a { text-decoration: none; }
+/* 屏宽 320，卡片宽 300 + 左右 margin 10 = 320 正好一整屏；翻页靠 .qhd .pd 的两个圆点。
+ * 注意：litehtml 对本项目的 inline style 支持未验证，所以位移写成两条固定规则
+ * （.pg0 / .pg1），由二进制把类名拼进 HTML。 */
+.qrc .qrrow { margin-left: 0; }
+.qrc .qrrow.pg0 { margin-left: 0; }
+.qrc .qrrow.pg1 { margin-left: -320px; }
+.qrc .qrrow a { text-decoration: none; }
+.qrc .qhd .pd a { display: inline-block; padding: 0 2px; }
+/* 「合并双频」小按钮：放在二维码卡标题行里（频段标签右侧），不额外占行高 */
+.qhd .mgbt { display: inline-block; height: 20px; line-height: 20px; padding: 0 8px; margin-left: 6px;
+             font-size: 11px; border-radius: 10px; text-decoration: none;
+             background: rgba(120,130,145,.22); color: inherit; opacity: .55; }
+.qhd .mgbt.on { background: rgba(47,111,224,.28); color: #8fb6ff; }
+body.light .qhd .mgbt { background: rgba(120,130,145,.14); color: inherit; opacity: .62; }
+body.light .qhd .mgbt.on { background: rgba(47,111,224,.14); color: #2f6fe0; }
+
+/* ============================================================================
+ * WiFi 页 OPPO/ColorOS 风格改版（U60Pro新面孔 WiFi/中继界面改造）
+ * 目标：蓝色渐变主题 + 圆角卡片 + 设置行分组，原创布局，功能令牌全保留。
+ * 仅作用于 body.one.wifi 下的元素，不影响其他页面。
+ * ========================================================================== */
+body.wifi .ptitle { margin: 10px 16px 0; height: 30px; line-height: 30px; }
+body.wifi .ptitle b { font-size: 21px; font-weight: 600;  }
+body.wifi .ptitle > span { color: inherit; }
+body.wifi .ptsw { margin-top: 2px; }
+
+/* 背景：深蓝到亮蓝渐变（仅 WiFi 页） */
+body.wifi, body.light.wifi, body.dark.wifi { background: transparent; }
+body.wifi, body.light.wifi, body.dark.wifi { background: transparent; }
+
+/* WiFi 信息大卡（QRCARDS 由二进制生成，结构不可改，仅调样式）
+ * 注意：轮播靠 .qrrow.pg0/.pg1 位移 -320px，卡片必须保持 300px 宽 + 左右 margin 10px
+ * （320 正好一屏），不能改成 100% 宽，否则第二张卡定位错乱。
+ * .qrc 保持满宽（不加左右 margin），否则 300px 卡片会溢出被裁。 */
+body.wifi .qrc { margin: 10px 0 0; }
+body.wifi .qrc .card.qrcard {
+  width: 300px; margin: 0 10px; border-radius: 20px; padding: 16px 18px;
+  background: linear-gradient(135deg, #3d8bff 0%, #1a6ee0 42%, #0a4ab8 100%);
+  border: 1px solid rgba(255,255,255,.18);
+  
+  box-sizing: border-box;
+}
+body.wifi .qrc .card.qrcard.qd { padding: 16px 18px; }
+body.wifi .qhd { height: 24px; line-height: 24px; margin-bottom: 10px; }
+body.wifi .qhd .qbd {
+  background: rgba(255,255,255,.22); color: #fff; font-size: 13px; height: 24px; line-height: 24px; border-radius: 12px; padding: 0 12px;
+}
+body.wifi .qhd .mgbt {
+  display: inline-block; height: 24px; line-height: 24px; padding: 0 10px; margin-left: 8px;
+  border-radius: 12px; background: rgba(255,255,255,.14); color: #e6f0ff; font-size: 12px; text-decoration: none;
+}
+body.wifi .qhd .pd { padding-top: 8px; }
+body.wifi .qhd .pd i { background: rgba(255,255,255,.35); }
+body.wifi .qhd .pd i.on { background: #fff; }
+body.wifi .qd .qrq { width: 108px; height: 108px; background: #fff; border-radius: 12px; padding: 4px; margin-right: 14px; }
+body.wifi .qd .nm { font-size: 18px; line-height: 24px; color: #fff; margin: 2px 0 8px; text-shadow: 0 1px 4px rgba(0,20,70,.3); }
+body.wifi .qd .pw { color: #d6e6ff; }
+body.wifi .qd .gr { margin-top: 4px; }
+body.wifi .qd .gr span { color: rgba(255,255,255,.85); width: 50%; font-size: 12px; line-height: 19px; }
+body.wifi .qd .gr b { color: #fff; }
+
+/* 设置分组 */
+body.wifi .setgrp { margin: 14px 16px 0; }
+body.wifi .setcap { font-size: 13px; color: rgba(255,255,255,.75); margin: 0 4px 8px; text-shadow: 0 1px 3px rgba(0,20,60,.3); }
+body.wifi .card.setcard {
+  display: block; border-radius: 18px; margin: 0; padding: 4px 16px;
+  background: rgba(127,127,127,.13); border: 1px solid rgba(127,127,127,.20);
+  
+}
+body.dark.wifi .card.setcard { background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.16); }
+body.wifi .card.setcard .row { padding: 13px 0; }
+body.wifi .card.setcard .row + .row, body.wifi .card.setcard .cli + .cli { border-top: 1px solid rgba(20,30,50,.08); }
+body.wifi .card.setcard .lab { font-size: 15px; color: inherit; }
+body.wifi .card.setcard .lab .st { font-size: 12px; color: inherit; opacity: .62; margin-top: 2px; }
+body.wifi .card.setcard .chev { color: inherit; opacity: .55; display: block; float: right; width: 14px; height: 24px; line-height: 24px; text-align: center; font-size: 18px; }
+body.wifi .card.setcard .ctrl { width: 60px; }
+body.wifi .card.setcard .sw.on { background: #2f6fe0; }
+body.wifi .card.setcard .sw.off { background: rgba(20,30,50,.16); }
+body.wifi .card.setcard .cli { padding: 10px 0; font-size: 14px; color: inherit; }
+body.wifi .card.setcard .cli .cn { color: inherit; }
+body.wifi .card.setcard .cli .cip { color: inherit; opacity: .62; }
+body.wifi .dvcap { font-weight: 500; }
+
+/* 行左侧图标 */
+body.wifi .lic { display: inline-block; width: 30px; height: 30px; margin-right: 12px; border-radius: 9px; vertical-align: middle; position: relative; top: -1px; }
+body.wifi .l24 { background: linear-gradient(135deg, #4a90ff, #2f6fe0); }
+body.wifi .l5  { background: linear-gradient(135deg, #7aa5ff, #4a90ff); }
+body.wifi .lp  { background: linear-gradient(135deg, #58c2ff, #2f8fe0); }
+body.wifi .ln  { background: linear-gradient(135deg, #4ac4a0, #2fa080); }
+body.wifi .lc  { background: linear-gradient(135deg, #5a9fff, #3a7fe0); }
+body.wifi .la  { background: linear-gradient(135deg, #ff9a5a, #e06a2f); }
+body.wifi .lm  { background: linear-gradient(135deg, #b06aff, #7a3fe0); }
+body.wifi .ld  { background: linear-gradient(135deg, #5ad0ff, #2f9fe0); }
+
+/* WiFi 中继入口：v0.3.8.53 起二进制直接输出 .card.wfentry 结构
+ * （<a class=card wfentry><span class=wfent-tx><span class=et>标题</span>
+ *   <span class=k>状态</span></span><span class=wfgo>›</span></a>），
+ * 与「WiFi 设置 / 广告拦截 / Mihomo / 云控」四张卡完全同构，
+ * 宽度、圆角、高度、小字位置、箭头位置全部自动一致，无需单独规则。 */
+
+/* 中继页 & 其他子页：保持卡片式 */
+body.wifi .rlcfg { border-radius: 18px; }
+/* rlkbd 圆角走 .card 默认 */
+
+/* ============================================================================
+ * 中继页（subpages/uplink.html）OPPO/ColorOS 风格改版
+ * 顶部返回栏 + 状态卡 + 平铺菜单卡，蓝色渐变背景，白色圆角卡片。
+ * ========================================================================== */
+body.wifi .subtop { margin: 6px 16px 0; }
+
+/* 顶部状态卡：白色圆角大卡 */
+body.wifi .card.rltop {
+  margin: 12px 16px 0; border-radius: 18px; padding: 16px 18px; min-height: 46px;
+  background: rgba(127,127,127,.13);
+  border: 1px solid rgba(127,127,127,.20); 
+}
+body.wifi .rltph { color: inherit; font-size: 17px; }
+body.wifi .rltsub { color: inherit; opacity: .62; }
+body.wifi a.rltog {
+  position: absolute; right: 16px; top: 50%; width: 80px; height: 34px; line-height: 34px;
+  margin-top: -17px; border-radius: 17px; font-size: 13px; font-weight: 600;
+  background: rgba(20,30,50,.14); color: #5d6673;
+}
+body.wifi a.rltog.on { background: #2f6fe0; color: #fff; }
+
+/* 平铺菜单卡：白色圆角大卡，整行可点 */
+body.wifi .card.rlmenu {
+  margin: 14px 16px 0; border-radius: 18px; padding: 0;
+  background: rgba(127,127,127,.13); border: 1px solid rgba(127,127,127,.20);
+  
+}
+body.wifi a.rmenu { height: 50px; line-height: 50px; padding: 0 40px 0 18px; font-size: 15px; color: inherit; border-bottom: 1px solid rgba(20,30,50,.08); }
+body.wifi a.rmenu:last-child { border-bottom: none; }
+body.wifi .rmt { color: inherit; }
+body.wifi .rmv { color: inherit; opacity: .55; }
+
+/* ============================================================================
+ * WiFi 页设置行细节：.row（table 开关行）与 .srow（block 可点击行）
+ * ========================================================================== */
+/* 开关行（.row table-cell）：图标 + 标题 + 副标题在左，开关在右
+ * .lab 是 table-cell，内部用 inline-block（float 在 table-cell 不生效）。
+ * .st 副标题 block，需左缩进避开图标（30px 图标 + 10px 间距 = 40px）。 */
+body.wifi .card.setcard .row .lab .lic { margin-right: 10px; margin-top: 2px; }
+body.wifi .card.setcard .row .lab { padding-top: 2px; }
+body.wifi .card.setcard .row .lab .st { padding-left: 40px; }
+/* 可点击整行（.srow block）：图标 + 标题 + 副标题 + 右箭头，整行可点 */
+body.wifi .card.setcard a.srow {
+  display: block; position: relative; text-decoration: none;
+  padding: 13px 0; border-top: 1px solid rgba(20,30,50,.08);
+}
+body.wifi .card.setcard a.srow:first-child { border-top: none; }
+body.wifi .card.setcard a.srow .lic { float: left; margin-right: 12px; margin-top: 2px; }
+body.wifi .card.setcard a.srow .stx { display: block; overflow: hidden; font-size: 15px; color: inherit; line-height: 30px; padding-left: 42px; }
+body.wifi .card.setcard a.srow .sts { display: block; font-size: 12px; color: inherit; opacity: .62; line-height: 17px; margin-top: 1px; }
+body.wifi .card.setcard a.srow .chev { position: absolute; right: 2px; top: 50%; margin-top: -12px; }
+
+/* ============================================================================
+ * 中继子页（upsaved/upscan/upset/upedit）OPPO 风格适配
+ * 蓝色渐变背景 + 白色圆角卡片，字段文字深色。
+ * ========================================================================== */
+body.wifi .card.rlcfg {
+  margin: 12px 16px 0; border-radius: 18px; padding: 16px 18px;
+  background: rgba(127,127,127,.13); border: 1px solid rgba(127,127,127,.20);
+  
+}
+body.wifi .card.rlcfg .rlet { font-size: 15px; font-weight: 600; color: inherit; height: 22px; line-height: 22px; }
+body.wifi .card.rlcfg .rles { font-size: 12px; color: inherit; opacity: .62; height: auto; line-height: 17px; margin-top: 4px; width: auto; }
+body.wifi .card.rlcfg .rlnote { margin: 10px 0 0; font-size: 12px; line-height: 17px; color: inherit; opacity: .62; }
+body.wifi .card.rlcfg .rlstt { margin-top: 8px; font-size: 15px; font-weight: 600; color: #2f6fe0; }
+body.wifi .card.rlcfg .rlbar { margin-top: 10px; }
+body.wifi .card.rlcfg .rlfl { border: 1px solid rgba(20,30,50,.12); background: rgba(20,30,50,.04); }
+body.wifi .card.rlcfg .rlfl.cur { border-color: #2f6fe0; }
+body.wifi .card.rlcfg .rlfv { color: inherit; }
+body.wifi .card.rlcfg .rlfv.dim { color: inherit; opacity: .55; }
+body.wifi .rlkbd { margin: 14px 10px 0; border-radius: 16px; padding: 10px 6px 12px; background: rgba(127,127,127,.13); border: 1px solid rgba(127,127,127,.20); }
+  margin: 14px 16px 0; border-radius: 18px; padding: 10px 6px 12px;
+  background: rgba(127,127,127,.13); border: 1px solid rgba(127,127,127,.20);
+  
+}
+body.wifi .rlgo2 { margin: 14px 16px 0; border-radius: 18px; padding: 12px 14px; }
+/* .blc 按钮（中继频段/加密选择）在白色卡片内：白底深色字 + 边框 */
+body.wifi .card.rlcfg .blc {
+  background: rgba(127,127,127,.14); border: 1px solid rgba(20,30,50,.14); color: inherit;
+}
+body.wifi .card.rlcfg .blc span { color: #5d6673; }
+body.wifi .card.rlcfg .blc.on, body.wifi .card.rlcfg .blc.on span {
+  background: #2f6fe0; border-color: #2f6fe0; color: #fff;
+}
+
+/* ===== AT 指令页（控制中心） ===== */
+.atcmd-card { margin: 12px 12px 0; }
+.atcmd-card .atval { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 18px; color: #ffe08a; margin-top: 4px; letter-spacing: 1px; word-break: break-all; }
+.atcmd-quick { margin: 10px 12px 0; }
+.atqtitle { font-size: 11px; opacity: .55; letter-spacing: .5px; margin-bottom: 8px; }
+.atqgrid { display: flex; flex-wrap: wrap; margin: -3px; }
+.atq { display: inline-block; width: 25%; box-sizing: border-box; padding: 8px 2px; margin: 3px; text-align: center; border-radius: 10px; text-decoration: none; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: #4fd07a; background: rgba(255,255,255,.07); }
+body.light .atq { color: #189a48; background: rgba(20,30,50,.06); }
+.atcmd-kbd { margin: 10px 12px 0; padding: 8px 6px 12px; }
+.atkrow { font-size: 0; white-space: nowrap; text-align: center; margin-bottom: 8px; }
+.atkrow a { display: inline-block; width: 30%; height: 44px; line-height: 44px; margin: 0 1%; text-align: center; border-radius: 12px; text-decoration: none; font-size: 14px; color: inherit; background: rgba(255,255,255,.08); }
+body.light .atkrow a { background: rgba(20,30,50,.06); }
+.atkrow a.go { width: 34%; background: #1fb5ba; color: #fff; font-weight: 700; }
+.atkpgrid { display: flex; flex-wrap: wrap; }
+.atk { display: inline-block; width: 17.6%; height: 42px; line-height: 42px; box-sizing: border-box; margin: 0 1.2% 6px; text-align: center; border-radius: 10px; text-decoration: none; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 16px; color: inherit; background: rgba(255,255,255,.08); }
+body.light .atk { background: rgba(20,30,50,.06); }
+.atk.fn { font-size: 12px; }
+.atresp { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.5; white-space: pre-wrap; word-break: break-all; color: #a8e6b0; }
+body.light .atresp { color: #1a7a3a; }
+
+/* ===== 电池条（BATT-BAR-ANIM v3）：容器只占位，像素全交给原生代码画 =====
+ * 条子的轨道底、已充段、充电循环全部由 htmlmain.c 逐帧绘制，用 alpha 叠在真实
+ * 背景上。若 CSS 这边还留着自己的底色或填充条，整页帧与动画帧就是两种画法，
+ * 交替发布会闪（历史 bug 的根因）。所以这里把容器和里面的 <i> 都变成透明或
+ * 不可见，只保留原来的高度占位。
+ * 覆盖：首页充电/电池卡（.pbar.pbatchg）与电池与充电页（.bar）。 */
+.nfb { background: transparent !important; border: 0 !important; }
+.nfb i { display: none !important; }
+
+/* ===== NF-WIFI-CARD: WiFi 页大卡（wfhero）样式，随安装包一起下发 ===== */
+/* ===== WiFi 页 v2：标准配色 + 折叠页入口（v0.3.6 基线） ===== */
+/* 用户要求：不要蓝底，与其他界面统一（标准 body.dark/light 底色 + 标准 .card 配色）；
+ * WiFi 频段/已连接设备改为折叠页入口（点进去设置），中继页美化。
+ * 仅做布局调整，不覆盖 body 底色和 .card 背景。 */
+/* WiFi 信息卡（尺寸与下方中继入口卡 .rlent 一致：height:40px, padding:9px 14px） */
+.card.wfhero { padding: 7px 14px; }
+.wfhero-top { overflow: hidden; }
+.wfhero-ssid { font-size: 18px; line-height: 24px; font-weight: 600; word-break: break-all; color: inherit; }
+.wfhero-meta { font-size: 0; margin-top: 6px; }
+.wfmeta { display: inline-block; font-size: 12px; line-height: 17px; margin-right: 8px; color: inherit; opacity: .85; }
+.wfmeta i { font-style: normal; opacity: .55; margin-right: 4px; }
+.wfmeta .wfkey { text-decoration: none; color: inherit; }
+/* v1 大卡：状态行 + 密码行（标准配色） */
+.wfhero-sw { float: right; margin-top: 2px; }
+.wfhero-state { font-size: 12px; line-height: 18px; margin-top: 3px; opacity: .7; }
+.wfhero-pw { font-size: 12px; line-height: 18px; margin-top: 3px; opacity: .85; }
+.wfhero-pw .wfkey { word-break: break-all; }
+.wfhero-pw .wfeye { text-decoration: none; margin-left: 8px; font-size: 13px; opacity: .7; }
+/* WiFi 信息卡：保留全局 .card 渐变玻璃质感（用户要求恢复原卡片外观）
+ * WiFi 主页密码二维码（原生绘制 #qrpw）：卡片右侧，密码/加密行区域 */
+.card.wfhero { position: relative; }
+.card.wfhero #qrpw { position: absolute; right: 14px; top: 30px; width: 64px; height: 64px;
+                     font-size: 0; line-height: 0; overflow: hidden; }
+/* 入口卡片（尺寸与下方中继入口卡 .rlent 一致：height:40px 单行紧凑） */
+/* 与 .adent 对齐：height40 + padding:0，内层 .et 撑满行高，小字同行在右，箭头绝对定位 */
+.card.wfentry { display: block; height: 40px; padding: 0; overflow: hidden; position: relative; }
+.wfent-ic { float: left; width: 30px; height: 30px; line-height: 30px; text-align: center; font-size: 16px; margin-right: 10px; border-radius: 8px; }
+body.dark .wfent-ic { background: rgba(255,255,255,.08); color: #9fc0ff; }
+body.light .wfent-ic { background: rgba(47,111,224,.10); color: #2f6fe0; }
+.wfent-tx { display: block; height: 40px; line-height: 40px; box-sizing: border-box; padding: 0 34px 0 14px; white-space: nowrap; overflow: hidden; }
+.wfent-tx .et { display: inline; font-size: 15px; line-height: 40px; font-weight: 700; }
+.wfent-tx .k { display: inline; font-size: 12px; line-height: 40px; margin-top: 0; margin-left: 8px; }
+.wfgo { position: absolute; right: 14px; top: 10px; float: none; margin: 0; font-size: 15px; line-height: 20px; opacity: .55; }
+/* NFC 行（带开关）：开关绝对定位右侧垂直居中，避免与双行文本错位 */
+.card.wfentry.wfrow { display: block; position: relative; }
+.card.wfentry.wfrow .wfent-tx { padding-right: 50px; }
+.card.wfentry.wfrow .sw { position: absolute; right: 14px; top: 7px; float: none; margin-top: 0; }
+/* 频段卡片（子页，尺寸与标准 .card 一致：height:40px 单行紧凑） */
+.card.wfband { height: 40px; padding: 9px 14px; }
+.wfband-top { overflow: hidden; }
+.wfband-nm { float: left; }
+.wfband-nm b { display: block; font-size: 15px; line-height: 20px; font-weight: 600; }
+.wfband-nm span { display: block; font-size: 11px; line-height: 15px; opacity: .6; }
+.wfband-top .sw { float: right; margin-top: 2px; }
+.wfband-st { clear: both; font-size: 12px; line-height: 16px; margin-top: 2px; opacity: .65; }
+
+/* 设备列表子页 */
+.wfgcap { font-size: 13px; line-height: 18px; opacity: .65; margin-bottom: 6px; }
+.wfdevlist { padding: 12px 14px; }
+
+/* 中继页美化（uplink.html，标准配色下） */
+.card.rlcfg { padding: 13px 14px 12px; }
+.rlcfg .rlet { font-size: 15px; font-weight: 600; }
+.rlcfg .rles { font-size: 12px; line-height: 18px; opacity: .7; margin-top: 2px; }
+.rlstt { font-size: 13px; font-weight: 600; margin-top: 8px; }
+/* .rlbar / .rlsecrow 尺寸沿用现有规则，只做配色微调 */
+.rlbar .blc, .rlsecrow .blc { border-radius: 8px; }
+.rlbar .blc.on, .rlsecrow .blc.on { background: #2f6fe0; color: #fff; }
+.rlnote { font-size: 11px; line-height: 17px; opacity: .6; margin-top: 8px; }
+/* ===== NF-RL-LAYOUT：WiFi 中继页新布局格式（2026-11-17） =====
+ * 目标：中继页与 WiFi 主页使用同一套布局格式（用户要求「布局格式」）：
+ *   - 顶部 .ptitle 大标题 + 右侧状态，与 WiFi 主页一致
+ *   - 卡片分区：小标题 + 内容区块，卡片之间明显间距
+ *   - 手动设置字段做成整行可点（.rlrow），右侧箭头
+ *   - 动作按钮横向一排
+ * 只改布局与颜色，不动任何功能令牌；底色透明，壁纸透出。
+ * 可用内容宽 = 320 - 10*2(margin) - 14*2(padding) = 272px
+ * ==================================================================== */
+/* NF-RL-LAYOUT */
+
+/* ---- 顶部标题栏：左侧返回 + 大标题 + 右侧状态 ---- */
+body.wifi .ptitle.rlpt { height: 30px; line-height: 30px; margin: 8px 14px 0; overflow: hidden; }
+body.wifi .ptitle.rlpt .rlback {
+  float: left; margin-right: 6px;
+  text-decoration: none; font-size: 22px; line-height: 30px;
+  opacity: .75; color: inherit;
+}
+body.wifi .ptitle.rlpt b { float: left; font-size: 19px; font-weight: 400; }
+body.wifi .ptitle.rlpt .ptst { float: right; font-size: 12px; opacity: .6; }
+
+/* ---- 状态卡 .rlhero ---- */
+body.wifi .card.rlhero { padding: 12px 14px 13px; }
+/* 分区小标题（各卡通用） */
+body.wifi .card.rlcfg .rlcat,
+body.wifi .card.rlhero .rlcat {
+  font-size: 11px; line-height: 16px; letter-spacing: .5px;
+  opacity: .55; margin-bottom: 8px;
+}
+/* 状态值：不写死黄绿，跟随主题，加粗显示 */
+body.wifi .card.rlhero .rlstate {
+  font-size: 17px; line-height: 24px; font-weight: 600;
+  margin-bottom: 10px; word-break: break-all; color: inherit;
+}
+
+/* ---- 动作按钮：横向一排（table 布局，litehtml 最稳） ---- */
+body.wifi .card.rlhero .rlbar,
+body.wifi .card.rlcfg .rlbar {
+  display: table; table-layout: fixed;
+  width: 272px; border-collapse: collapse; border-spacing: 0;
+  margin: 0; font-size: 0; white-space: normal; text-align: left;
+}
+body.wifi .card.rlhero .rlbar .blc,
+body.wifi .card.rlcfg .rlbar .blc {
+  display: table-cell; float: none;
+  height: 34px; line-height: 34px;
+  margin: 0; padding: 0 2px;
+  border-radius: 9px; font-size: 12px;
+  text-align: center; vertical-align: middle;
+  overflow: hidden; white-space: nowrap;
+  background: rgba(127,127,127,.14);
+  border: 1px solid rgba(127,127,127,.22);
+  color: inherit; text-decoration: none;
+}
+/* 「中继 已关闭」字数最多 124px，其余三等分 49px（124+49*3=271） */
+body.wifi .card.rlhero .rlbar .blc,
+body.wifi .card.rlcfg .rlbar .blc { width: 49px; }
+body.wifi .card.rlhero .rlbar .blc:first-child,
+body.wifi .card.rlcfg .rlbar .blc:first-child { width: 124px; }
+body.wifi .card.rlhero .rlbar .blc.on,
+body.wifi .card.rlcfg .rlbar .blc.on {
+  background: #2f6fe0; border-color: #2f6fe0; color: #fff;
+}
+
+/* ---- 状态卡脚注 ---- */
+body.wifi .card.rlhero .rlhero-ft {
+  font-size: 11px; line-height: 17px; opacity: .55; margin-top: 10px;
+}
+
+/* ---- 手动设置字段行：整行可点，左标题右值 + 箭头 ---- */
+body.wifi .card.rlcfg a.rlrow {
+  display: block; position: relative; text-decoration: none;
+  padding: 11px 20px 11px 0;
+  border-top: 1px solid rgba(127,127,127,.16);
+}
+body.wifi .card.rlcfg a.rlrow:first-of-type { border-top: none; }
+body.wifi .card.rlcfg a.rlrow .k {
+  display: block; font-size: 11px; line-height: 15px; opacity: .55;
+}
+body.wifi .card.rlcfg a.rlrow .rlfv {
+  display: block; font-size: 15px; line-height: 21px; margin-top: 1px;
+  overflow: hidden; white-space: nowrap; color: inherit;
+}
+body.wifi .card.rlcfg a.rlrow .rlfv.dim { opacity: .5; }
+body.wifi .card.rlcfg a.rlrow .rlgo {
+  position: absolute; right: 2px; top: 50%; margin-top: -11px;
+  font-size: 17px; line-height: 22px; opacity: .4;
+}
+
+/* ---- 加密方式四选：272 / 4 = 68px ---- */
+body.wifi .card.rlcfg .rlsecrow {
+  display: table; table-layout: fixed;
+  width: 272px; border-collapse: collapse; border-spacing: 0;
+  margin: 10px 0 0 0; font-size: 0; white-space: normal;
+}
+body.wifi .card.rlcfg .rlsecrow .blc {
+  display: table-cell; float: none;
+  width: 68px; height: 30px; line-height: 28px;
+  margin: 0; padding: 0 1px;
+  border-radius: 9px; font-size: 12px;
+  text-align: center; vertical-align: middle;
+  overflow: hidden; white-space: nowrap;
+  background: rgba(127,127,127,.14);
+  border: 1px solid rgba(127,127,127,.22);
+  color: inherit; text-decoration: none;
+}
+body.wifi .card.rlcfg .rlsecrow .blc.on {
+  background: #2f6fe0; border-color: #2f6fe0; color: #fff;
+}
+
+/* ---- 已保存/附近网络列表项：统一成可点行 ---- */
+body.wifi .rlnlist a,
+body.wifi .rlnlist .rln {
+  display: block; text-decoration: none; color: inherit;
+  padding: 10px 0; border-top: 1px solid rgba(127,127,127,.16);
+}
+body.wifi .rlnlist a:first-child,
+body.wifi .rlnlist .rln:first-child { border-top: none; }
+
+/* ---- 键盘卡与保存按钮 ---- */
+body.wifi .card.rlkbd { padding: 8px 6px 12px; }
+body.wifi .rlgo2 { text-align: center; }
+
+/* ---- 保存并连接按钮：整宽、主题色 ---- */
+body.wifi a.card.rlgo2 {
+  display: block; text-decoration: none; text-align: center;
+  background: #2f6fe0; border: 1px solid #2f6fe0;
+  color: #fff; font-size: 15px; line-height: 22px; padding: 11px 14px;
+}/* 中继入口卡右侧箭头（与 .wfgo 一致） */
+/* rlent 定位交给 .card */
+body.wifi .rlent .rlgo-arrow { float: right; font-size: 17px; line-height: 30px; opacity: .45; color: inherit; text-decoration: none; margin-left: 6px; }
+  /* ===== 切卡页 SIM 卡槽卡片（并排两列，simslot.sh 渲染） ===== */
+  .simrow { margin: 10px 10px 0; font-size: 0; white-space: nowrap; }
+  body.light .simrow { color: inherit; }
+  .simrow .simcard {
+    display: inline-block; vertical-align: top; width: 142px; height: 108px;
+    margin: 0 6px 0 0; padding: 10px 10px 0; box-sizing: border-box;
+    border-radius: 14px; text-decoration: none; overflow: hidden;
+    white-space: normal; font-size: 12px;
+  }
+  .simrow .simcard:last-child { margin-right: 0; }
+  body.dark  .simrow .simcard { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #e9eef5; }
+  body.light .simrow .simcard { background: rgba(20,30,50,.04); border: 1px solid rgba(20,30,50,.10); color: #1b1d22; }
+  .simrow .simcard.active { border-color: #2f6fe0; border-width: 1.5px; }
+  body.light .simrow .simcard.active { border-color: #2f6fe0; }
+  .simhd { font-size: 14px; line-height: 18px; overflow: hidden; white-space: nowrap; }
+  .simhd b { font-weight: 600; }
+  .simhd .simtag, .simtag { display: inline-block; float: right; font-size: 10px; height: 16px; line-height: 16px;
+                            padding: 0 6px; border-radius: 8px; }
+  .simtag.on  { background: #2f6fe0; color: #fff; }
+  .simtag.nmb { background: rgba(47,111,224,.28); color: #8fb6ff; }
+  .simtag.off { background: rgba(127,127,127,.22); color: #9aa2ad; }
+  .simkind { font-size: 11px; line-height: 15px; margin-top: 4px; opacity: .6; }
+  .simop { font-size: 15px; line-height: 20px; margin-top: 2px; overflow: hidden; white-space: nowrap; }
+  .simop.dim { opacity: .55; }
+  .simnet { margin-top: 3px; }
+  .simnt { display: inline-block; font-size: 10px; height: 15px; line-height: 15px; padding: 0 6px;
+           border-radius: 7px; background: rgba(127,127,127,.18); }
+  .simnow { font-size: 10px; line-height: 14px; margin-top: 3px; color: #2f6fe0; }
+  .simhint { font-size: 10px; line-height: 14px; margin-top: 3px; opacity: .5; }
+  .simrow .simbtn { display: block; height: 26px; line-height: 26px; margin-top: 6px; border-radius: 13px;
+                    text-align: center; font-size: 12px; background: #2f6fe0; color: #fff; text-decoration: none; }
+  /* 双卡双待开关卡 */
+  .card.tgw.simdual { margin: 10px 10px 0; }
+  .card.tgw.simnet2 { margin: 10px 10px 0; }
+  .simfoot { margin: 10px 14px 0; font-size: 11px; line-height: 16px; opacity: .55; }
+/* ===== NF-RL-FIX4: 中继页按钮条等宽分配 =====
+ * 卡片内容宽 268px。中继 40% / 断开 18% / 2.4G 18% / 5G 18%，间距 2% x 3 = 100%。
+ * 用 inline-block + box-sizing 百分比，不依赖 table-layout 的内容测量
+ * （FIX2 的 table-layout:fixed + width:auto 会让 litehtml 按文字长度分列，
+ *   结果「5G」被撑大、「断开」被挤小）。 */
+body.wifi .card.rlcfg .rlbar,
+body.wifi .card.rlcfg .rlsecrow {
+  display: block; width: auto !important; box-sizing: border-box;
+  margin: 8px 0 0; padding: 0;
+  font-size: 0; white-space: nowrap; text-align: left;
+}
+
+body.wifi .card.rlcfg .rlbar .blc,
+body.wifi .card.rlcfg .rlsecrow .blc {
+  display: inline-block; float: none; box-sizing: border-box;
+  height: 34px; line-height: 32px;
+  margin: 0 2% 0 0; padding: 0 1px !important;
+  border-radius: 9px; font-size: 12px;
+  text-align: center; vertical-align: middle;
+  overflow: hidden; white-space: nowrap;
+  background: rgba(127,127,127,.14);
+  border: 1px solid rgba(127,127,127,.22);
+  color: inherit; text-decoration: none;
+}
+
+/* NF-RL-FIX5：百分比改固定像素
+ *
+ * 上一版（FIX4）用 40% / 18% x3 + 2% x3 margin = 100%，理论上正好铺满。
+ * 但 litehtml 会把每个百分比按容器宽取整成整数像素，四舍五入的累积误差
+ * 使总宽超过容器（实测容器约 249px，取整后合计 >249），
+ * 于是最后一个「删除」/「5G」被挤到下一行 → 出屏。
+ *
+ * 改法：直接用整数像素，并把总和控制在容器内并留 8px 余量。
+ * 实测卡片内容可用宽 ≈ 249px（.card margin 10 + padding 14，
+ * 再叠加 border-radius:16px + overflow:hidden 的裁切余量）。
+ *   中继条：98 + 46*3 + 4*3 = 248  -> 留 1px，仍嫌紧，降到 46 -> 96 + 46*3 + 4*3 = 246
+ *   加密四选：58*4 + 4*3 = 244
+ */
+body.wifi .card.rlcfg .rlbar .blc { width: 46px !important; margin: 0 4px 0 0 !important; }
+body.wifi .card.rlcfg .rlbar .blc:first-child { width: 96px !important; }
+body.wifi .card.rlcfg .rlbar .blc:last-child { margin-right: 0 !important; }
+body.wifi .card.rlcfg .rlsecrow .blc { width: 58px !important; margin: 0 4px 0 0 !important; }
+body.wifi .card.rlcfg .rlsecrow .blc:last-child { margin-right: 0 !important; }
+
+body.wifi .card.rlcfg .rlbar .blc.on,
+body.wifi .card.rlcfg .rlsecrow .blc.on {
+  background: #2f6fe0; border-color: #2f6fe0; color: #fff;
+}
+
+/* 状态卡：取消 .ml 浮动，避免标题与状态值重叠 */
+body.wifi .card.rlcfg .ml { float: none; width: auto; }
+body.wifi .card.rlcfg .atval { font-size: 20px; margin-top: 2px; }
+body.wifi .card.rlcfg .rlnote { margin: 8px 0 0; }
+/* 键盘保持原 .rlk/.rlkbd 布局，仅防溢出 */
+body.wifi .card.rlkbd { overflow: hidden; }/* ===== NF-ADBAR-FIX: 广告拦截 / 云控解除 按钮行改为等宽并排 =====
+ * 现象：主按钮与「重新应用」上下分成两行（照片与帧缓冲均可见）。
+ * 根因：.blc.wide 的 min-width:120px 在 litehtml 按 content-box 处理，
+ *       再加 padding:0 30px → 实际占 180px；180 + 96(narrow) + 间距 > 272，
+ *       而 .adbar 是 white-space:normal，于是换行。
+ * 改法：容器 nowrap，两个按钮各占 48% + 2% 间距，宽度显式钉死，不受文字/内边距影响。
+ */
+.card.adcen .adbar {
+  display: block; font-size: 0; white-space: nowrap;
+  margin-top: 9px; text-align: center;
+}
+.card.adcen .adbar .blc.wide,
+.card.adcen .adbar .blc.narrow {
+  display: inline-block; box-sizing: border-box;
+  width: 48% !important; min-width: 0 !important; max-width: none !important;
+  height: 36px !important; line-height: 36px !important;
+  margin: 0 2% 0 0 !important; padding: 0 !important;
+  border-radius: 10px; text-align: center; text-decoration: none;
+  vertical-align: middle;
+}
+.card.adcen .adbar .blc.narrow {
+  width: 48% !important; font-size: 13px;
+}
+.card.adcen .adbar .blc:last-child { margin-right: 0 !important; }
+/* 内部 <b> 必须钉死行高，否则 display:block 的 b 会贴顶 */
+.card.adcen .adbar .blc.wide b,
+.card.adcen .adbar .blc.narrow b {
+  display: block; font-family: inherit; font-weight: 700;
+  font-size: 14px; line-height: 36px; letter-spacing: 0;
+}
+.card.adcen .adbar .blc.narrow b { font-size: 13px; line-height: 36px; }/* ===== NF-FIX-A: 锁频页（网络模式页）底部按钮条居中 =====
+ * 模板（二进制 strings 第 1518 行）：
+ *   <div class='blbar'>%s<a href='act:bl:apply' class='btn blbtn%s'>%s<small>%s</small></a></div>
+ * 「全部恢复」= .btn.blside，「应用」= .btn.blbtn。
+ * 但 .blbar / .blside 在 style.css 中完全没有定义，于是两个 inline-block
+ * 按钮从行首左对齐，右半边空着。
+ * 修法：容器 text-align:center + font-size:0 消除空白节点，两按钮居中并排。
+ */
+.blbar {
+  display: block; margin: 10px 10px 2px;
+  text-align: center; font-size: 0; white-space: nowrap;
+}
+.blbar .btn.blside,
+.blbar .btn.blbtn {
+  display: inline-block; box-sizing: border-box;
+  width: 128px; height: 40px; line-height: 38px;
+  margin: 0; padding: 0;
+  border-radius: 11px; text-align: center;
+  font-size: 14px; text-decoration: none; vertical-align: top;
+}
+.blbar .btn.blside + .btn.blbtn { margin-left: 10px; }
+/* 应用按钮带 <small> 副标题，按两行排 */
+.blbar .btn.blbtn {
+  height: 44px; line-height: 19px; padding-top: 4px;
+}
+.blbar .btn.blbtn small {
+  display: block; font-size: 10px; line-height: 15px;
+  white-space: nowrap; overflow: hidden; opacity: .8;
+}
+/* 应用按钮二态：主色 / 灰（arm = 待应用提醒） */
+.blbar .btn.blbtn.on { background: #2f6fe0; border-color: #2f6fe0; color: #fff; }
+.blbar .btn.blside.arm { color: #2f6fe0; }
+
+/* ===== NF-FIX-B: SIM 卡槽页两张卡片背景与下方卡片统一 =====
+ * 问题：.simrow .simcard 用 rgba(255,255,255,.06) 平铺半透明白，
+ *       而下方「双卡双待 / 网络模式」是 .card 主题渐变，两种质感并存。
+ * 修法：卡槽卡改为继承 .card 的渐变外观（不写 background，让 .card 生效），
+ *       仅保留极淡描边区分「在用/待激活」。
+ */
+/* 卡槽卡改用与 .card 完全相同的背景（取 style.css 第 501 行原值） */
+.simrow .simcard,
+body.dark .simrow .simcard {
+  background: linear-gradient(180deg, rgba(46,50,60,.44), rgba(14,16,22,.38));
+  border: 1px solid rgba(255,255,255,.14);
+}
+body.light .simrow .simcard {
+  background: linear-gradient(180deg, rgba(255,255,255,.70), rgba(238,242,248,.58));
+  border: 1px solid rgba(255,255,255,.7);
+}
+/* 在用卡仅用主色描边强调，背景保持一致 */
+.simrow .simcard.active,
+body.dark .simrow .simcard.active {
+  background: linear-gradient(180deg, rgba(46,50,60,.44), rgba(14,16,22,.38));
+  border: 1.5px solid #2f6fe0;
+}
+body.light .simrow .simcard.active {
+  background: linear-gradient(180deg, rgba(255,255,255,.70), rgba(238,242,248,.58));
+  border: 1.5px solid #2f6fe0;
+}
+
+/* ===== NF-FIX-C: 卡槽页「网络模式」文字回车换行 → 收成一行 =====
+ * 结构：<a class="card tgw simnet2"><span class="tl">网络模式</span>
+ *         <span class="k">自动 · 有 5G 用 5G，没有就用 4G</span><span class="dv">›</span></a>
+ * .tgw .tl / .tgw .k 都是 display:block，而 .dv 没定位，
+ * 说明文字过长被挤成两行。改为 tl 与 k 同一行、k 省略号截断、dv 右侧固定。
+ */
+.card.tgw.simnet2 { display: block; position: relative; padding-right: 30px; }
+.card.tgw.simnet2 .tl {
+  display: inline-block; float: none; vertical-align: middle;
+  font-size: 14px; line-height: 19px; white-space: nowrap;
+}
+.card.tgw.simnet2 .k {
+  display: inline-block; float: none; vertical-align: middle;
+  margin-left: 8px; font-size: 11px; line-height: 15px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  max-width: 168px; opacity: .62;
+}
+.card.tgw.simnet2 .dv {
+  display: block; position: absolute; right: 12px; top: 50%;
+  margin-top: -11px; font-size: 17px; line-height: 22px; opacity: .45;
+}/* ===== NF-FIX-A2: 锁频页底部按钮条居中（强制生效版） =====
+ * 上一版 .blbar 的 width/居中没生效：因为 .blbar 位于 <div class='blg bl3'> 内，
+ * 而 .blg{font-size:0} 与 .blg .blc 等规则带更高特异性/写在更后面，
+ * 且 litehtml 对 text-align:center + inline-block 的居中支持不稳。
+ * 改法：容器改成 width + margin:0 auto 明确居中（不依赖 text-align），
+ *       按钮宽度用 !important 钉死，确保不被 .btn 的 94px 基础宽度压回去。
+ */
+div.blbar {
+  display: block !important;
+  width: 274px !important;
+  margin: 12px auto 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+  font-size: 0 !important;
+  white-space: nowrap !important;
+}
+div.blbar > a.btn {
+  display: inline-block !important;
+  box-sizing: border-box !important;
+  width: 130px !important;
+  height: 42px !important;
+  line-height: 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 11px !important;
+  text-align: center !important;
+  font-size: 14px !important;
+  text-decoration: none !important;
+  vertical-align: top !important;
+}
+div.blbar > a.btn.blbtn {
+  width: 130px !important;
+  height: 46px !important;
+  line-height: 18px !important;
+  padding-top: 5px !important;
+  margin-left: 12px !important;
+}
+div.blbar > a.btn.blbtn small {
+  display: block !important;
+  font-size: 10px !important;
+  line-height: 14px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  opacity: .8 !important;
+}
+div.blbar > a.btn.blbtn.on { background: #2f6fe0 !important; border-color: #2f6fe0 !important; color: #fff !important; }
+div.blbar > a.btn.blside.arm { color: #2f6fe0 !important; }
+/* ===== NF-CURVE-CB 2026-11-17: 24 小时柱状曲线的定位 =====
+ * hr_curve 生成 .adc > .ax(基线) + .gk(网格线) + .cb(柱)。
+ * .cb 原本就有 position:absolute/bottom:0，但 .ax / .gk 从没定义过，
+ * 在 litehtml 下会退回行内元素，把 .adc 撑高并把柱子挤出可视区。 */
+.adc .ax { position: absolute; left: 0; bottom: 0; display: block;
+    width: 100%; height: 1px; }
+body.dark  .adc .ax { background: rgba(255,255,255,.16); }
+body.light .adc .ax { background: rgba(20,30,50,.14); }
+.adc .gk { position: absolute; top: 0; display: block;
+    width: 1px; height: 100%; }
+body.dark  .adc .gk { background: rgba(255,255,255,.08); }
+body.light .adc .gk { background: rgba(20,30,50,.07); }
+/* 柱高为 0 时的高度在行内样式里给了 3px，这里只确保圆角与底色生效 */
+.adc .cb.z { border-radius: 2px; }
+
+/* ===== NF-CURVE-LN 2026-11-17: 24 小时心率折线的定位与配色 =====
+ * 背景：hr_curve 一直输出 <b class="ln"> 组成的折线，但 style.css 里
+ *       从来没有 `.adc .ln` 的定义，于是这些 3x2 的小方块退回普通行内元素，
+ *       既没有定位也没有背景色 —— 页面上只剩「峰值/合计」数字，线是空白。
+ * 做法：与 .adc .cb 一样钉成 position:absolute，用 bottom + left 定位，
+ *       并按「心率线」的观感给一条亮青色发光线，峰值点更亮。
+ * 注意：litehtml 不支持 box-shadow，用叠加色块近似发光。 */
+.adc .ln { position: absolute; display: block;
+    box-sizing: border-box; width: 3px; height: 2px; border-radius: 1px; }
+body.dark  .adc .ln { background: #4ad6c8; }
+body.light .adc .ln { background: #17b8a6; }
+/* 峰值点：白色高亮，作为折线的「心跳尖」 */
+body.dark  .adc .ln.pk { background: #eafffb; }
+body.light .adc .ln.pk { background: #0b8f81; }
+/* 基线：贴底的浅色横线，让 0 值区段也有参照 */
+.adc .ax { position: absolute; left: 0; bottom: 0; display: block;
+    width: 100%; height: 1px; }
+body.dark  .adc .ax { background: rgba(255,255,255,.14); }
+body.light .adc .ax { background: rgba(20,30,50,.12); }
+/* 每 6 小时一条竖向网格线 */
+.adc .gk { position: absolute; top: 0; display: block;
+    width: 1px; height: 100%; }
+body.dark  .adc .gk { background: rgba(255,255,255,.07); }
+body.light .adc .gk { background: rgba(20,30,50,.06); }
+/* ===== NF-CURVE-LN2 2026-11-17: 0 值段暗线 + 底座抬升 =====
+ * 问题：24 小时里多数小时为 0 时，折线整段落在 bottom:0，与卡片底边重合，
+ *       视觉上就是一条边框，用户会认为「曲线没显示」。
+ * 做法：0 值段用暗青色（.ln.z）且整体 bottom 抬高 4px，形成一条浮在
+ *       卡片内部的基础线；有数据的小时仍为亮青色，峰值点为白色心跳尖。 */
+body.dark  .adc .ln.z { background: rgba(74,214,200,.38); }
+body.light .adc .ln.z { background: rgba(23,184,166,.38); }
+
+/* ===== NF-CURVE-LN3 2026-11-17: 朴素心率折线（对齐用户旧版截图） =====
+ * 设计：
+ *   - 3x3px 实色小段拼接成连续折线，0 值段也实色（不再半透明），
+ *     保证 24 小时里多数小时为 0 时，整条线仍清晰可见。
+ *   - 去掉网格线与基线，只留折线本身（旧版截图就是这样）。
+ *   - 峰值点用更亮的白青色，形成「心跳尖」。 */
+.adc .ln { position: absolute; display: block; box-sizing: border-box;
+    width: 3px; height: 3px; border-radius: 1px; }
+body.dark  .adc .ln   { background: #4ad6c8; }
+body.light .adc .ln   { background: #17b8a6; }
+body.dark  .adc .ln.z { background: #2f8f88; }
+body.light .adc .ln.z { background: #56c2b6; }
+body.dark  .adc .ln.pk { background: #f2fffd; }
+body.light .adc .ln.pk { background: #0b8f81; }
+/* 网格与基线不再使用，保留定义但隐藏，避免旧元素残留出现杂线 */
+.adc .ax, .adc .gk { display: none; }
+
+
+/* NF-NBAR-CSS v0.3.8.40 */
+/* ===== NF-NBAR v0.3.8.36: 顶部下拉通知栏 =====
+ * 结构（由 src/nbar_block.inc 的 nbar_html() 生成）：
+ *   .nbp 面板 → .nbhd 头部（大时间 + 运营商/日期）→ .nbst 概要行
+ *   → .nbq 四个快捷开关 → .nbtt 分组小标题 → .nbc 通知卡（x3）→ .nbf 底部按钮
+ *
+ * ⚠ litehtml 的实现限制（踩过的坑，改之前先看）：
+ *   · 没有 flex / grid，只有 inline-block、float、table
+ *   · **不支持 box-sizing: border-box**：写 width:71px + padding + border 时，实际宽度是
+ *     71 + 左右 padding + 左右 border，四个开关会挤成 3+1 两行。所以这里的宽度一律
+ *     按「外框宽度」算：width 已包含 padding 与 border（自己减掉），max-width 兜底。
+ *   · 不支持 position: absolute，也不能用负 margin 把元素拉出容器。
+ *   · white-space: nowrap 生效，文字不会折行；超出靠 overflow: hidden 裁掉。
+ * 面板总宽 320，左右各留 10~14，四开关可用宽度约 292。
+ */
+body.mo .nbp { width: 320px; padding: 6px 0 0; font-size: 13px; }
+/* 头部：左边大号时间，右边两行（运营商 / 日期），都靠右 */
+.nbp .nbhd { height: 46px; padding: 2px 14px 0; overflow: hidden; }
+.nbp .nbht { display: inline-block; width: 110px; vertical-align: top;
+             font-size: 34px; line-height: 42px; font-weight: 700; letter-spacing: -1px; }
+.nbp .nbhr { display: inline-block; width: 168px; vertical-align: top; text-align: right; padding-top: 3px; }
+.nbp .nbho { display: block; font-size: 13px; line-height: 18px; font-weight: 700; }
+.nbp .nbd  { display: block; font-size: 11px; line-height: 16px; }
+/* 概要行：电量 / 已连接台数 / WiFi */
+.nbp .nbst { padding: 0 14px; font-size: 11.5px; line-height: 16px; }
+/* 亮度行：左边「亮度」标签，右边百分比。滑条本身由原生 nbar_draw_bright() 画在
+ * 标签行下沿（NBAR_BR_Y=96），所以这里只留出空间，不画任何东西。
+ * ⚠ 总高必须严格保持 26px（padding-top 10 + height 16）：
+ *   y = 6(面板) + 48(头部) + 16(概要) + 26(本行) = 96，正好原生滑条的坐标。
+ *   改 padding 或 height 会让滑条错位压在别的元素上。
+ * 【v0.3.8.40 优化 · 「亮度」二字】原来左右 20px、字号 11px、深色主题用 #8d97a3：
+ *   · 比概要行（14px）多缩进 6px，和上面「电量…已连接…」左边缘对不齐；
+ *   · 11px 灰字配右边 11px 加粗白字，标签像被淡化，辨识度差。
+ *   现在左边缘对齐到 14px；字号提到 12px 并加粗（litehtml 支持 font-weight）；
+ *   标签色从 #8d97a3 提到 #bec9d6，与右侧数值亮度接近，整体读作「亮度 34%」。 */
+/* 【v0.3.8.40 · 「亮度」二字已去掉】
+ * 用户要求把亮度行左边的「亮度」两个字整段去掉，只保留右侧百分比。
+ * 左槽（.nbrl）保留成空占位，宽度不变，这样百分比仍然贴右边缘、
+ * 与概要行右端对齐；如果删掉 .nbrl，litehtml 会把百分比顶到左边。 */
+.nbp .nbr { padding: 10px 14px 0; height: 16px; overflow: hidden; }
+.nbp .nbrl { display: inline-block; width: 212px; vertical-align: top;
+             font-size: 12px; line-height: 16px; font-weight: 700; }
+.nbp .nbrv { display: inline-block; width: 80px; vertical-align: top; text-align: right;
+             font-size: 12px; line-height: 16px; font-weight: 700; }
+/* 原生滑条的占位：把后面的开关往下推，避开亮度条。
+ * 【v0.3.8.40 修复】原来是 24px → 卡片顶边算到 y=126，而 nbar_block.inc 里
+ * 图标是按「卡片顶边 = 120」用固定坐标画的（NBAR_TILE_Y0=120，圆心 141），
+ * 两者差 6~8px，图标会贴到卡片上边框、整体偏上。
+ * 这里改成 18px：6(面板上内边距)+48(头部)+16(概要)+26(亮度行)+18+6(.nbq 上内边距)
+ * = 120，正好与原生假设一致；亮度条最低点到 105，与卡片留出 15px 空隙，
+ * 不会再出现「调亮度的和四个按钮挨在一起」。 */
+.nbp .nbbflat { height: 18px; font-size: 0; line-height: 0; overflow: hidden; }
+/* 四个快捷开关：一排 4 个。外框总宽 68，间距 4 → 68*4 + 4*3 = 284，容器 300 装得下。
+ * padding 左右各 4、border 1，内容宽 58，够放「移动数据」四字（11.5px≈46px）。 */
+/* 容器内容宽 = 320 - 10 - 10 = 300。litehtml 不支持 box-sizing，
+ * 每个开关外框 = width + 左padding + 右padding + 左border + 右border。
+ * 取 width58 + 3+3 + 1+1 = 66，间距 2 → 66*4 + 2*3 = 270 ≤ 300，单行放得下。
+ * （之前 60+4+4+1+1=70、间距 3 → 289 > 300 的内容区 280，所以被挤成 3+1 两行。） */
+.nbp .nbq { padding: 6px 8px 0; overflow: hidden; white-space: nowrap; }
+/* 每个开关：外框 66 + 左右 padding 2+2 + 左右 border 1+1 = 72，
+ * 4 个 288 + 间距 2*3 = 294 ≤ 300，刚好一行。
+ * 底色透明（直接露出面板雾面），只留一圈很淡的描边，跟下拉面板同一底色。 */
+.nbp .nbqt { display: inline-block; vertical-align: top;
+             width: 66px; height: 74px; margin: 0 2px 0 0; padding: 6px 2px 0;
+             border: 1px solid #2b303b; border-radius: 13px;
+             text-decoration: none; text-align: center; overflow: hidden; }
+.nbp .nbqt.last { margin-right: 0; }
+/* 圆形图标的位置占位：圆圈和图标本身由原生 nbar_draw_tileicons() 画， */
+.nbp .nbqi { display: block; width: 32px; height: 32px; margin: 0 auto; }
+.nbp .nbql { display: block; margin-top: 4px; font-size: 10.5px; line-height: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.nbp .nbqs { display: block; margin-top: 2px; font-size: 9.5px; line-height: 13px; white-space: nowrap; overflow: hidden; }
+/* 分组小标题 */
+.nbp .nbtt { padding: 10px 14px 4px; font-size: 11px; line-height: 14px; }
+/* 通知卡：标题一行 + 摘要一行，整块可点。左右各 10 → 宽 300 */
+.nbp .nbc { display: block; width: 276px; margin: 0 10px 5px; padding: 7px 11px 8px;
+            border-radius: 13px; text-decoration: none; overflow: hidden; }
+.nbp .nbc b { display: block; font-size: 12.5px; line-height: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.nbp .nbcs { display: block; margin-top: 1px; font-size: 11px; line-height: 15px; white-space: nowrap; overflow: hidden; }
+/* 底部两个大按钮：外框 145*2 + 4 = 294，容器 300 */
+.nbp .nbf { padding: 6px 10px 0; overflow: hidden; }
+.nbp .nbfb { display: inline-block; width: 145px; height: 34px;
+             margin-right: 4px; border-radius: 17px; text-align: center;
+             font-size: 12.5px; line-height: 34px; font-weight: 700; text-decoration: none; }
+.nbp .nbfb.last { margin-right: 0; }
+/* 面板内「关闭移动数据」确认卡 */
+.nbp .nbcf { margin: 22px 14px 0; padding: 16px 14px 14px; border-radius: 15px; }
+.nbp .nbcf b { display: block; font-size: 14px; line-height: 19px; font-weight: 700; }
+.nbp .nbcfn { display: block; margin-top: 4px; font-size: 11.5px; line-height: 16px; }
+.nbp .nbcfb { margin-top: 16px; overflow: hidden; }
+.nbp .nbcfb .nbfb { width: 132px; }
+/* 深色主题（默认） */
+.nbp.dark, body.dark .nbp { color: #eef1f6; }
+body.dark .nbp .nbho { color: #eef1f6; }
+body.dark .nbp .nbd  { color: #9aa3ae; }
+body.dark .nbp .nbst { color: #8d97a3; }
+body.dark .nbp .nbrl { color: #bec9d6; }
+body.dark .nbp .nbrv { color: #ffffff; }
+body.dark .nbp .nbtt { color: #98a2ae; }
+body.dark .nbp .nbqt { background: transparent; border-color: #2b303b; }
+body.dark .nbp .nbqt.on { background: transparent; border-color: #2b303b; }
+body.dark .nbp .nbql { color: #eef1f6; }
+body.dark .nbp .nbqs { color: #9aa3ae; }
+body.dark .nbp .nbqt.on .nbqs { color: #dce9ff; }
+body.dark .nbp .nbc { background: transparent; border: 1px solid #2b303b; }
+body.dark .nbp .nbc b { color: #eef1f6; }
+body.dark .nbp .nbcs { color: #98a2ae; }
+body.dark .nbp .nbfb { background: #2a2d36; color: #dfe4ec; }
+body.dark .nbp .nbfb.p { background: #1f6fe0; color: #ffffff; }
+body.dark .nbp .nbcf { background: #23262e; }
+body.dark .nbp .nbcfn { color: #98a2ae; }
+/* 浅色主题 */
+body.light .nbp .nbho { color: #1b1d22; }
+body.light .nbp .nbd  { color: #6b7280; }
+body.light .nbp .nbst { color: #7a8290; }
+body.light .nbp .nbrl { color: #5d6673; }
+body.light .nbp .nbrv { color: #1b1d22; }
+body.light .nbp .nbtt { color: #7a8290; }
+body.light .nbp .nbqt { background: transparent; border-color: #d9dee7; }
+body.light .nbp .nbqt.on { background: transparent; border-color: #d9dee7; }
+body.light .nbp .nbql { color: #1b1d22; }
+body.light .nbp .nbqs { color: #6b7280; }
+body.light .nbp .nbqt.on .nbql { color: #ffffff; }
+body.light .nbp .nbqt.on .nbqs { color: #dce9ff; }
+body.light .nbp .nbc { background: transparent; border: 1px solid #d9dee7; }
+body.light .nbp .nbc b { color: #1b1d22; }
+body.light .nbp .nbcs { color: #6b7280; }
+body.light .nbp .nbfb { background: #eef1f6; color: #2b2f38; }
+body.light .nbp .nbfb.p { background: #1f6fe0; border-color: #2f7ff0; color: #ffffff; }
+body.light .nbp .nbcf { background: #ffffff; border: 1px solid #dde1e8; }
+body.light .nbp .nbcfn { color: #6b7280; }
+
+/* NF-FDCSS */
+/* NF-FDCSS */
+/* ══════════ 查找设备（finddevice.html）v0.3.8.40 ══════════
+   独立命名空间 .fd*，只为本页服务，不改动任何既有选择器。 */
+.card.fdhero { padding: 10px 12px 11px; }
+.fdhero .fdk { font-size: 11px; line-height: 15px; color: #8a929d; }
+.fdhero .fdcity { font-size: 22px; line-height: 28px; font-weight: 700; margin-top: 2px;
+                  white-space: nowrap; overflow: hidden; }
+.fdhero .fdcoord { font-family: num; font-size: 13px; line-height: 18px; margin-top: 1px; color: #9aa4b0; }
+.fdhero .fdbadge { display: inline-block; margin-top: 7px; padding: 2px 8px; border-radius: 9px;
+                   font-size: 11px; line-height: 15px; }
+body.dark  .fdhero .fdbadge { background: #2c3340; color: #b9c1ce; }
+body.light .fdhero .fdbadge { background: #eef1f6; color: #55606e; }
+body.dark  .fdhero .fdcity { color: #e9ebee; }
+body.light .fdhero .fdcity { color: #1b1d22; }
+
+.card.fdc { padding: 8px 12px 9px; }
+.fdc .fdt { font-size: 12px; line-height: 17px; margin-bottom: 2px; color: #8a929d; }
+.fdc .fdr { display: block; height: 22px; line-height: 22px; }
+.fdc .fdr .k { float: left; font-size: 12px; color: #8a929d; }
+.fdc .fdr .v { float: right; font-family: num; font-size: 13px; max-width: 200px;
+               white-space: nowrap; overflow: hidden; }
+.fdc .fdr .v .fx { font-style: normal; margin-left: 5px; font-size: 10.5px; color: #7d8590; }
+body.dark  .fdc .fdr .v { color: #e9ebee; }
+body.light .fdc .fdr .v { color: #1b1d22; }
+
+.card.fdrl { display: block; text-decoration: none; }
+.card.fdrl .tl { float: left; }
+.card.fdrl .k { float: right; margin-right: 14px; color: #8a929d; }
+.card.fdrl .dv { float: right; margin-left: 6px; color: #7d8590; }
+
+.card.fdn { padding: 8px 12px 9px; }
+.fdn .fdnt { font-size: 12px; line-height: 17px; margin-bottom: 2px; color: #8a929d; }
+.fdn .k { display: block; font-size: 11px; line-height: 17px; color: #8a929d; }
+body.light .fdn .k { color: #6b7280; }
+.fdhero .fdstat { margin-top: 5px; font-size: 11px; line-height: 15px; }
+.fdhero .fdstat.ok { color: #5ec85e; }
+.fdhero .fdstat.wait { color: #e0a030; }
+
+
+
+/* yunkong boot switch v7: 沿用 .adsw 的 absolute 定位（实测与热区对齐），
+   仅换不透明底色，独立类名避免影响广告源页的 .adsw 按钮 */
+.adsr .bootsw { position: absolute; right: 8px; top: 5px; display: block;
+    box-sizing: border-box; width: 52px; height: 24px; line-height: 22px;
+    text-align: center; border-radius: 12px; font-size: 11px; text-decoration: none; }
+.adsr .bootsw.on  { background: #2f6fe0; border: 1px solid #2f6fe0; color: #ffffff; }
+.adsr .bootsw.off { background: #4a5160; border: 1px solid #4a5160; color: #e8ecf2; }
+
+/* 绑定码卡片：之前 .fdbindcard 完全没定义，卡片只用全局 .card 默认值，
+   绑定码那行会跟上面「手机查看位置」标题同字号，一眼看不出这是要抄的码。
+   这里把它做成大号等宽码，手机上照着手输不容易错。 */
+.card.fdbindcard { padding: 9px 12px 10px; }
+.fdbindcard .fdnt { font-size: 12px; line-height: 17px; margin-bottom: 3px; color: #8a929d; }
+.fdbindcard .k { display: block; font-size: 11px; line-height: 16px; color: #8a929d; }
+body.light .fdbindcard .k { color: #6b7280; }
+.fdbindcard .fdcity { font-family: num; font-size: 19px; line-height: 26px;
+                      font-weight: 700; letter-spacing: 1px; margin-top: 3px; }
+/* ── 绑定卡片：左二维码 + 右绑定码（finddevice）────────────────────────
+   二维码不是 <img>，是屏幕程序按 #qrbind 这个选择器原生画上去的：
+   渲染引擎 load_image() 是空实现，图片一律显示不出来。
+   所以这里的 .fdbq 只是一个"占位盒子"，给二进制一个可量的矩形。 */
+.card.fdbindcard { padding: 10px 12px 11px; overflow: hidden; }
+.fdbindcard .fdbq { float: left; width: 88px; height: 88px; margin: 1px 12px 0 0; }
+.fdbindcard .fdbt { overflow: hidden; }
+.fdbindcard .fdbt .fdnt { font-size: 12px; line-height: 17px; margin-bottom: 2px; color: #8a929d; }
+.fdbindcard .fdbt .k { display: block; font-size: 11px; line-height: 16px; color: #8a929d; }
+.fdbindcard .fdbt .fdbk { font-family: num; font-size: 19px; line-height: 26px;
+                          font-weight: 700; letter-spacing: 1px; margin: 1px 0 0; }
+body.light .fdbindcard .fdbt .fdbk { color: #1b1d22; }
+.fdbindcard .fdbt .fdk2 { font-size: 10.5px; line-height: 15px; margin-top: 2px; }
+body.dark  .fdbindcard .fdbt .fdk2 { color: #6f7783; }
+body.light .fdbindcard .fdbt .fdk2 { color: #7b8492; }
+
+/* 地名：超宽时由屏幕程序原生滚动（#fdcity）。
+   CSS 这里只负责"不许换行、溢出裁掉"，保证盒子的高度和行高稳定，
+   否则原生拿到的高度会随文字长度变化。 */
+.fdhero .fdcity { white-space: nowrap; overflow: hidden; }
+
+/* ===== NFX: 网络页整页版式（03-signal.html） ===== */
+/* ============================================================
+   NFX — 网络页（03-signal.html）整页版式
+   独立前缀 nfx*：不与既有 .nb/.nbl/.nbv/.nbr/.nbc 等类名重叠，
+   避免旧规则（如 .nbl{width:150px}、.nbv{width:44px}）把新布局压坏。
+   ============================================================ */
+
+/* ---- 顶部上下行 + 速率曲线 ---- */
+/* ---- NF-DIAL: 上下行大圆环卡（照参考图：环居中、环内下行数值、
+   环上左右峰值、环下上行 + 60 秒波动说明） ----
+   环由屏幕程序原生绘制（#nfxd-ring），CSS 只预留一个正方形占位盒，
+   让 litehtml 把盒子摆好、环画在盒子正中。 */
+.card.nfxd{padding:4px 10px 0;text-align:center}
+/* 峰值行：左右贴边 */
+.nfxdpeak{overflow:hidden;line-height:15px;font-size:10px;opacity:.62;white-space:nowrap}
+.nfxdpk{float:left}
+.nfxdpk.r{float:right}
+.nfxdpk b{font-weight:normal;font-size:12px;opacity:1}
+/* 环占位：直径 140，水平居中。* 不用 position:absolute（litehtml 不可靠），
+   改成普通文档流 + padding-top 的方式把文字压到环中心。 */
+.nfxdring{width:110px;height:110px;margin:0 auto 0;overflow:visible}
+/* 环内左右两侧：左=下行，右=上行（区分上下行） */
+.nfxdside{display:block;box-sizing:border-box;width:50%;float:left;text-align:center}
+.nfxdside.l{padding-top:36px;text-align:right;padding-right:7px}
+.nfxdside.r{padding-top:36px;text-align:left;padding-left:7px}
+.nfxdk{display:block;font-size:9px;line-height:11px;opacity:.60}
+/* 「下行」「上行」小标题跟随各自动态条的主色（下行青蓝 / 上行暖橙） */
+.nfxdside.l .nfxdk{color:#6ee0ff;opacity:.95}
+.nfxdside.r .nfxdk{color:#ffb07a;opacity:.95}
+.nfxdn{display:block;font-size:14px;line-height:16px;font-weight:bold;white-space:nowrap}
+.nfxdu{display:block;font-size:9px;line-height:11px;opacity:.60}
+/* 曲线：贴在环下方 */
+.nfxdchart{display:none}
+.nfxdhint{margin-top:3px;font-size:9px;line-height:12px;opacity:.4;white-space:nowrap;overflow:hidden}
+.nfx2hint{margin-top:2px;font-size:9px;line-height:12px;opacity:.42;white-space:nowrap;overflow:hidden;text-align:left}
+
+.card.nfx1{padding:10px 12px 9px}
+.nfxr{font-size:0;overflow:hidden}
+.nfxc{display:inline-block;box-sizing:border-box;width:50%;vertical-align:middle;padding-right:4px}
+.nfxc.r{padding-right:0;padding-left:4px}
+
+/* 圆环占位：34x34 固定盒；环本身由屏幕程序原生绘制，
+   位置取 #nfxc-d / #nfxc-u 父框（litehtml 不给空 inline-block 布局框）。 */
+.nfxring{display:inline-block;box-sizing:border-box;width:34px;height:34px;vertical-align:middle;margin-right:7px}
+
+.nfxt{display:inline-block;vertical-align:middle}
+.nfxk{display:block;font-size:11px;line-height:14px;opacity:.62;white-space:nowrap}
+.nfxv{display:block;font-size:19px;line-height:22px;white-space:nowrap}
+.nfxv em{font-style:normal;font-size:10px;margin-left:2px;opacity:.6}
+
+.nfxchart{height:52px;margin:3px 0 0}
+.nfxf{margin-top:3px;font-size:10px;line-height:13px;opacity:.55;white-space:nowrap;overflow:hidden}
+.nfxl{float:left}
+.nfxfr{float:right}
+
+/* ---- 5G 信号 ---- */
+.card.nfx2{padding:6px 12px 7px}
+.nfx2h{height:18px;line-height:18px;overflow:hidden;margin-bottom:2px}
+.nfx2t{float:left;font-size:13px}
+.nfx2s{float:right}
+.nfx2r{font-size:0;overflow:hidden;padding:2px 0}
+.nfx2k{display:inline-block;box-sizing:border-box;width:58px;vertical-align:middle;font-size:11px;line-height:14px;opacity:.65}
+.nfx2b{display:inline-block;box-sizing:border-box;width:142px;height:8px;vertical-align:middle;background:rgba(255,255,255,.14);border-radius:4px;overflow:hidden}
+body.light .nfx2b{background:rgba(20,30,50,.1)}
+.nfx2b i{display:block;height:8px;border-radius:4px;background:#5b97ff}
+.nfx2b i.good{background:#4fd07a}
+.nfx2b i.mid{background:#f0c250}
+.nfx2b i.bad{background:#ff6a52}
+.nfx2v{display:inline-block;box-sizing:border-box;width:70px;vertical-align:middle;text-align:right;font-size:13px;line-height:14px}
+.nfx2v em{font-style:normal;font-size:9px;margin-left:2px;opacity:.6}
+
+/* ---- 流量卡：本月已用 + 本周一周立柱，与频段卡分开的独立整卡 ---- */
+/* 流量卡现在整张可点（进流量套餐设置页）：锚点要当块级卡片用，去下划线 */
+a.card.nfxq{display:block;text-decoration:none;color:inherit}
+/* 卡尾一行轻提示，告诉用户这里能点进设置 */
+.nfx3tap{clear:both;margin-top:4px;font-size:10px;line-height:13px;opacity:.42;white-space:nowrap;overflow:hidden}
+.card.nfxq{padding:5px 10px 7px}
+body.light .card.nfxq{padding:5px 10px 7px}
+/* ---- 流量卡（图二式）：顶行说明 → 超大用量数字 → 粗进度条 → 星期柱 ---- */
+/* 顶行：左「本月已用」，右「上限 99990 GB · 0% · 每月1日清零」 */
+.dphead{clear:both;overflow:hidden;line-height:15px;white-space:nowrap}
+.dphk{float:left;font-size:11px;line-height:15px;opacity:.62}
+.dphv{float:right;font-size:11px;line-height:15px;opacity:.55;overflow:hidden}
+/* 超大数字 + 小号单位：数字 30px，单位贴着基线右下 */
+/* litehtml 下 inline span 会被断行，直接把单位并进数字同一段文本流，
+   用 font-size 差值做出「大数字 + 小单位」，不用两个盒子。 */
+/* litehtml 会把行内子元素强行断行，所以用 float 并排两块，
+   父级 overflow:hidden 清浮动，高度锁定在一行。 */
+.dpval{clear:both;overflow:hidden;padding:0;height:30px}
+.dpnum{float:left;font-size:28px;line-height:30px;font-weight:bold;white-space:nowrap}
+.dpunit{float:left;font-size:11px;line-height:30px;margin-left:3px;white-space:nowrap;opacity:.6}
+/* 进度条：比原来更粗（6px），整行铺满 */
+.pbar.mb2{height:6px;margin:2px 0 1px;background:rgba(255,255,255,.13);border-radius:3px;overflow:hidden}
+body.light .pbar.mb2{background:rgba(20,30,50,.1)}
+.pbar.mb2 span{display:block;height:6px;border-radius:3px;overflow:hidden}
+.pbar.mb2 i{display:block;height:6px;border-radius:3px;background:#5b97ff}
+/* 星期行标题 */
+.dpweek{clear:both;overflow:hidden;line-height:14px;margin-top:1px;white-space:nowrap}
+.dpwk{float:left;font-size:10px;line-height:14px;opacity:.55}
+.dpwd{float:right;font-size:10px;line-height:14px;opacity:.45}
+
+/* ---- 频段 / 带宽 卡：整块左右对齐行列表，与 5G 信号卡同宽 ----
+   （流量已拆出独立整卡，本卡只放频段/带宽行） */
+.card.nfxc2{padding:2px 10px 3px}
+.nfxll{display:block;clear:both;overflow:hidden;line-height:23px;white-space:nowrap}
+.nfxll + .nfxll{border-top:1px solid rgba(255,255,255,.07)}
+body.light .nfxll + .nfxll{border-top-color:rgba(20,30,50,.08)}
+.nfxllk{float:left;font-size:12px;line-height:23px;opacity:.62}
+.nfxllv{float:right;font-size:13px;line-height:23px;white-space:nowrap;overflow:hidden}
+
+/* 本月已用行（卡内）：左标题 + 右数值，紧凑小号 */
+.nfx3h{display:block;clear:both;overflow:hidden;line-height:23px;
+       border-top:1px solid rgba(255,255,255,.07);margin-top:0}
+body.light .nfx3h{border-top-color:rgba(20,30,50,.08)}
+.nfx3t{float:left;font-size:12px;line-height:23px;opacity:.62}
+.nfx3v{float:right;font-size:13px;line-height:23px;white-space:nowrap}
+
+/* 月流量进度条 + 清零说明 */
+.pbar.mb2{height:6px;margin:4px 0 2px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden}
+body.light .pbar.mb2{background:rgba(20,30,50,.1)}
+.pbar.mb2 span{display:block;height:6px;border-radius:3px;overflow:hidden}
+.pbar.mb2 i{display:block;height:6px;border-radius:3px;background:#5b97ff}
+.pbar.mb2 i.teal{background:#1fd1d6}
+.pbar.mb2 i.mid{background:#f0c250}
+.pbar.mb2 i.bad{background:#ff6a52}
+.nfx3n{font-size:10px;line-height:12px;opacity:.5;white-space:nowrap;overflow:hidden}
+
+/* ---- 本周流量 + 周立柱（并入频段卡，紧凑） ---- */
+.nfx3h2{clear:both;overflow:hidden;line-height:20px;border-top:1px solid rgba(255,255,255,.07)}
+.nfx3t2{float:left;font-size:12px;line-height:20px;opacity:.62}
+.nfx3v2{float:right;font-size:12px;line-height:20px;opacity:.85}
+
+/* 周立柱 */
+.wkw{font-size:0;margin-top:2px}
+.wkd{display:inline-block;box-sizing:border-box;width:34px;vertical-align:bottom;text-align:center;padding:0}
+.wkb{height:30px;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.12);font-size:0;line-height:0}
+.wkb u{display:block;width:100%;height:0;text-decoration:none;font-size:0;line-height:0}
+.wkb i{display:block;width:52%;margin:0 auto;height:0;border-radius:3px 3px 0 0;background:#5b97ff;opacity:.75}
+.wkd.on .wkb i.cur{background:#4fd07a;opacity:1}
+.wkv{display:block;font-size:7px;line-height:9px;opacity:.55;white-space:nowrap;overflow:hidden}
+.wkn{display:block;font-size:10px;line-height:12px;opacity:.6;white-space:nowrap}
+.wkd.on .wkn{font-size:10px;opacity:.95}
+
+/* ---- v0.3.8.5 「关于本机」底部屏幕更新卡（一键更新 / 本机更新）---- */
+/* 这段会被 install.sh 以「缺 .nfuprow 标记才追加」的方式并进设备 style.css，
+   所以标记选择要稳定（.nfuprow 是本版独有），以后改样式请保留该标记。 */
+.card.abup { padding: 10px 14px 12px; }
+.nfuprow { overflow: hidden; font-size: 0; line-height: 20px; }
+.nfuprow .k { float: left; font-size: 12px; }
+.nfuprow .v { float: right; font-size: 12px; text-align: right; }
+.nfupmsg { margin: 6px 0 2px; font-size: 11px; line-height: 16px; overflow: hidden; }
+body.dark  .nfupmsg { color: #9aa3b0; }
+body.light .nfupmsg { color: #5d6673; }
+/* 云控页两个主按钮：并排一行各占半宽。背景画在 div 上（litehtml 不画 <a> 的背景） */
+.ccrow { display: block; margin: 6px 0 0; font-size: 0; white-space: nowrap; height: 34px; text-align: center; }
+.ccbw {
+  display: inline-block; box-sizing: border-box;
+  width: 120px; height: 34px; margin: 0 8px 0 0; padding: 0;
+  border: 1px solid #4a5568; border-radius: 10px;
+  background-color: #39445a; background: #39445a;
+  text-align: center; vertical-align: top; overflow: hidden;
+}
+.ccbw.last { margin-right: 0; }
+.ccbw a { display: block; width: 118px; height: 32px; text-decoration: none; }
+.ccbw a b {
+  display: block; font-family: inherit; font-weight: 700;
+  font-size: 13px; line-height: 32px; color: #f1f3f6; text-align: center;
+}
+body.light .ccbw { border-color: #b9c2ce; background-color: #e8edf5; background: #e8edf5; }
+body.light .ccbw a b { color: #1d2430; }
+
+/* ---- v0.3.8.48 监控页返回热区 ----
+ * 监控页标题只有「监控」两个字（float:left 后浮盒约 38px 宽），
+ * 点在标题右侧空白处落不进 anchor。这里把 .tlx 的热区一直撑到
+ * 状态栏右缘，整条高度 40px 都是返回按钮，避免「点了没反应」。
+ * 用 padding 而不是固定 width：文字仍是左上角原位，只是可点范围变大。 */
+.subtop .tlx { display: block; padding-right: 200px; margin-right: -200px; }
+
+/* NF-NBAR-GLASS: 下拉通知面板原来是「完全透明 + 只有描边」，文字直接贴在
+ * 壁纸上，看着像浮在照片上的散装文字，没有任何玻璃质感。这里补上真正的
+ * 玻璃层：
+ *   1) .nbp 面板整体一层半透雾白底（深主题偏暗、浅主题偏白），让整块面板
+ *      成为一个「亚克力片」，而不是散在壁纸上的矢量元素。
+ *   2) .nbqt 快捷开关 / .nbc 通知卡 各自再加一层更薄的半透底 + 圆角，
+ *      形成面板内再次分层的「玻璃叠玻璃」效果。
+ *   3) 顶部一道白色高光线，收口于面板边缘，和卡片保持同一套玻璃语言。
+ * 注意 litehtml 不支持 backdrop-filter，模糊由渲染器的壁纸模糊层负责，
+ * 这里只负责「着色 + 层次 + 边缘」。 */
+body.dark .nbp {
+    background: linear-gradient(180deg, rgba(30,34,44,0.62), rgba(22,25,33,0.72));
+    border-radius: 0 0 16px 16px;
+    padding-bottom: 6px;
+}
+body.light .nbp {
+    background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(238,242,248,0.86));
+    border-radius: 0 0 16px 16px;
+    padding-bottom: 6px;
+}
+/* 快捷开关：半透玻璃小方块 */
+body.dark .nbp .nbqt,
+body.dark .nbp .nbqt.on {
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.20);
+    border-radius: 11px;
+}
+body.light .nbp .nbqt,
+body.light .nbp .nbqt.on {
+    background: rgba(255,255,255,0.66);
+    border: 1px solid rgba(120,140,170,0.26);
+    border-radius: 11px;
+}
+/* 通知卡：更薄一层，圆角 + 微弱高光边 */
+body.dark .nbp .nbc {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.20);
+    border-radius: 12px;
+}
+body.light .nbp .nbc {
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(120,140,170,0.22);
+    border-radius: 12px;
+}
+/* NF-NBAR-GLASS2: 去掉 nbhd / nbp 的横线——用户反馈顶部多出两条横线 */
+/* 底部按钮在玻璃底上要能站得住 */
+body.dark .nbp .nbfb { background: rgba(255,255,255,0.16); color: #eef1f6; }
+
+/* NF-NBAR-GLASS4: 通知面板卡片 / 快捷开关 —— 底色用「下拉面板本身的背景色」，
+ * 不做透明、不发白。面板底是 30,34,44 → 22,25,33 的深色渐变，这里取同一色系实色，
+ * 玻璃感只靠边缘高光与顶部微亮来实现，绝不改变底色观感。
+ */
+body.dark .nbp .nbqt,
+body.dark .nbp .nbqt.on {
+    background: #1e222c;
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 13px;
+}
+body.light .nbp .nbqt,
+body.light .nbp .nbqt.on {
+    background: #f6f8fb;
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 13px;
+}
+body.dark .nbp .nbc {
+    background: #1e222c;
+    border: 1px solid rgba(255,255,255,0.11);
+    border-radius: 13px;
+}
+body.light .nbp .nbc {
+    background: #f6f8fb;
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 13px;
+}
+body.dark .nbp .nbcf { background: #1e222c; }
+body.light .nbp .nbcf { background: #f6f8fb; }
+
+/* ===== NF-NBAR-3D: 下拉通知栏跟主页卡片统一到同一套 3D 玻璃 =====
+ * 背景：原来 .nbqt/.nbc 是实色 #1e222c（body.dark）/ #f6f8fb（body.light），
+ * 实色走的是 fill_background_box，绕过了 glass3d_px，所以看上去是扁的色块。
+ * 这里改成跟 .card 同样的「半透渐变 + 1px 描边」：
+ *   · 渐变 → draw_linear_gradient → glass3d_px（边缘折射 / 断面变实 / 斜切边）
+ *   · 描边 → draw_borders → stroke_rounded（与主页卡片同一条 1px 线）
+ * 这样通知栏里的开关和通知卡跟主界面卡片是同一材质，不会“一面板两种质感”。
+ * 透明度比主页卡片略实一点（.52/.46）：面板本身已经是雾面底，
+ * 完全套用 .44/.38 会太淡、卡片边界糊在面板里。
+ */
+body.dark .nbp .nbqt,
+body.dark .nbp .nbqt.on {
+    background: linear-gradient(180deg, rgba(52,57,68,0.52), rgba(18,20,27,0.46));
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 13px;
+}
+body.light .nbp .nbqt,
+body.light .nbp .nbqt.on {
+    background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(238,242,248,0.62));
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 13px;
+}
+body.dark .nbp .nbc {
+    background: linear-gradient(180deg, rgba(52,57,68,0.50), rgba(18,20,27,0.44));
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 13px;
+}
+body.light .nbp .nbc {
+    background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(238,242,248,0.62));
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 13px;
+}
+body.dark .nbp .nbcf {
+    background: linear-gradient(180deg, rgba(52,57,68,0.56), rgba(18,20,27,0.50));
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 15px;
+}
+body.light .nbp .nbcf {
+    background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(238,242,248,0.66));
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 15px;
+}
+/* 底部两个按钮同材质（保留实心主色按钮 .p 的强调） */
+body.dark .nbp .nbfb {
+    background: linear-gradient(180deg, rgba(52,57,68,0.52), rgba(18,20,27,0.46));
+    border: 1px solid rgba(255,255,255,0.14);
+    color: #eef1f6;
+}
+body.dark .nbp .nbfb.p { background: linear-gradient(180deg, #2a7ce8, #1a63cf); border-color: rgba(255,255,255,0.22); color: #ffffff; }
+body.light .nbp .nbfb {
+    background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(238,242,248,0.62));
+    border: 1px solid rgba(255,255,255,0.7);
+    color: #2b2f38;
+}
+body.light .nbp .nbfb.p { background: linear-gradient(180deg, #2a7ce8, #1a63cf); border-color: rgba(255,255,255,0.5); color: #ffffff; }

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}} one">
+  {{STATUSBAR}}
+  <div class="ptitle"><b>设置</b><span class="nfqq">Q售后群：1134476195</span></div>
+  <a href="act:sub:appearance.html" class="card stap"><span id="chev4" class="chev"></span><span class="apvs2"><span id="apv-h" class="apvm"></span><span id="apv-l" class="apvm"></span><i style="display:none">{{TIME}}</i></span><span class="aptx"><span class="et">外观</span><span class="k">{{APSUM}}</span><span class="k">文字颜色 {{APTHEME}}</span></span></a>
+  <div class="duo">
+    <a href="act:sub:screen.html" class="card half sth"><span id="ico-scr" class="sico scr"></span><span class="sttx"><span class="et">屏幕</span><span class="k">{{BRIGHT}}% · {{AUTOOFFSHORT}}</span></span></a><a href="act:sub:power.html" class="card half sth"><span id="ico-pwr" class="sico pwr"></span><span class="sttx"><span class="et">省电</span><span class="k">{{WSLEEPSHORT}}</span></span></a>
+  </div>
+  <div class="tg">
+    <a href="act:cover" class="card tgc tgr{{COVERDIS}}"><span class="sw {{COVERCLASS}}"><span class="kn"></span></span><span class="tl">唤醒封面</span></a><a href="act:locktoggle" class="card tgc tgr"><span class="sw {{LOCKCLASS}}"><span class="kn"></span></span><span class="tl">锁屏密码</span></a>
+    <a href="act:batpct" class="card tgc tgr"><span class="sw {{BATPCTCLASS}}"><span class="kn"></span></span><span class="tl">电量百分比</span></a><a href="act:usbpower" class="card tgc tgr"><span class="sw {{USBPWRCLASS}}"><span class="kn"></span></span><span class="tl">反向供电</span></a>
+    <a href="act:lang" class="card tgc tgr"><span class="tv">{{LANGSHORT}}</span><span class="tl">{{LANGTL}}</span></a><a href="act:sub:sigadv.html" class="card tgc tgr"><span id="chev6" class="chev"></span><span class="tl">高级设置</span></a>
+  </div>
+  <div class="card rfc"><span class="k rfl">数据刷新</span>{{REFRESHSEG}}</div>
+  <a href="act:sub:sys.html" class="sysl"><span id="chev5" class="chev"></span>本机　CPU {{CPUUSAGE}}% · {{CPUTEMP}}℃ · 内存 {{MEM}}% · {{UPSHORT}}</a>
+  {{TOAST}}
+  <div class="pgpad"></div>
+  {{DOTS}}
+</body>
+</html>

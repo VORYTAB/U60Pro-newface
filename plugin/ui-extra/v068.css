@@ -1,0 +1,31 @@
+/* ===== v0.6.8 追加：温控阈值折行错位 + 入口卡片多出一个字符 ===== */
+/* ① 温控阈值（battery.html）整块错位、按钮点不动
+ *   屏幕代码生成的是 <div class='blg b7'>（7 档：40~70℃），但 style.css 里只有
+ *   .b5（充电上限/限流 5 档），从来没有 .b7。于是 7 个按钮套用 .blc 默认宽度 63px：
+ *       7 × 63 + 6 × 8 = 489px
+ *   而 .card.bset 内容宽只有 278px（320 − 左右各 10 外边距 − 左右各 11 内边距）
+ *   ⇒ 折成好几行、压到下面说明文字上（「错位」）；litehtml 对折行后的行内块命中区
+ *   算不对，所以点哪个都没反应（「操作不了」）。
+ *   278px 内正好放下：7 × 36 + 6 × 3 = 270px。 */
+.blg.b7 { font-size: 0; white-space: nowrap; }
+.bset .blg.b7 { margin-top: 5px; }
+.b7 .blc { width: 36px; height: 30px; padding-top: 0; margin-right: 3px; vertical-align: top; }
+.b7 .blc:last-child { margin-right: 0; }
+.b7 .blc b { font-family: inherit; font-size: 11.5px; line-height: 28px; letter-spacing: -0.3px; }
+/* ② 入口卡片左下角多出一个字符
+ *   <a class="card adent"> 内装块级子元素时，litehtml 会把 <a> 拆成匿名块，在卡片
+ *   左下角留下一个孤立字符方块（同屏两张卡 ⇒ 两个「0」）。v0.6.6 只补了
+ *   a.card.adent{display:block}，不足以消除；改成与中继入口卡 .rlent 及屏幕代码
+ *   自己生成的卡片一致的「div.card + 内层 a.adet」结构，不再产生孤立块。 */
+.adent .adet { display: block; height: 40px; line-height: 40px; box-sizing: border-box; padding: 0 14px; text-decoration: none; color: inherit; font-size: 15px; }
+.adent .adt { font-size: 15px; }
+.adent .ads { font-size: 12px; margin-left: 8px; }
+.adent .adar { position: absolute; right: 14px; top: 10px;
+               font-size: 15px; line-height: 20px; opacity: .55;
+               float: none; margin: 0; }
+.card.adent { height: 40px; padding: 0; }
+body.dark  .adent .ads    { color: inherit; opacity: .55; }
+body.light .adent .ads    { color: #5d6673; }
+body.dark  .adent .ads.on { color: #4ade80; }
+body.light .adent .ads.on { color: #12a150; }
+

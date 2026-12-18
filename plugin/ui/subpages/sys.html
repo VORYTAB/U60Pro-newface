@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}} one">
+  {{STATUSBAR}}
+  <div class="subtop"><a href="act:backfunc" id="bk" class="bk"></a><a href="act:backfunc" class="tl">关于本机</a></div>
+  <div class="card abc">
+    <div class="abhd"><span class="abmodel">中兴 U60 Pro</span><span class="k abr">{{ABMODEL}}</span></div>
+    <div class="kv"><span class="k">软件版本</span><span class="v n">{{ABVER}}</span></div>
+    <div class="kv"><span class="k">屏幕程序</span><span class="v">{{ABDEVUI}}</span></div>
+    <a href="act:revealimei" class="kv"><span class="k">IMEI</span><span class="v n">{{IMEI}}<span id="eye" class="eye"></span></span></a>
+    <div class="kv"><span class="k">已运行</span><span class="v">{{ABUP}}</span></div>
+  </div>
+  <a href="act:revealimei" class="card abc">
+    <div class="k abt">SIM 卡</div>
+    <div class="kv"><span class="k">号码</span><span class="v n">{{SIMNUM}}</span></div>
+    <div class="kv"><span class="k">运营商</span><span class="v">{{SIMOP}}</span></div>
+    <div class="kv"><span class="k">ICCID</span><span class="v n">{{SIMICCID}}</span></div>
+    <div class="kv"><span class="k">IMSI</span><span class="v n">{{SIMIMSI}}</span></div>
+  </a>
+  <div class="card abg">
+    <div class="abgc"><div class="k">CPU</div><span class="n abgv">{{CPUUSAGE}}</span><span class="k">% · {{CPUTEMP}}℃</span></div>
+    <div class="abgc sep"><div class="k">内存</div><span class="n abgv">{{MEM}}</span><span class="k">%</span></div>
+    <div class="abgc sep"><div class="k">电池</div><span class="n abgv">{{BATV}}</span><span class="k">V · {{BATTEMP}}℃</span></div>
+  </div>
+  <!--NFUPD-BEGIN-->
+  <div class="card abup" id="nfupcard">
+    <div class="k abt">屏幕更新</div>
+    <div class="nfuprow"><span class="k">当前</span><span class="v n" id="nfupnow">{{ABDEVUI}}</span></div>
+    <div class="nfuprow"><span class="k">最新</span><span class="v n" id="nfuplast">v0.4.2</span></div>
+    <div class="nfupmsg" id="nfupmsg">点下方按钮检查并更新屏幕程序</div>
+    <div class="nfupbtns">
+      <a href="act:nfup:go" class="bsbtn abupd" id="nfupgo">一键更新</a>
+      <a href="act:nfup:local" class="bsbtn abupd ghost" id="nfuplc">本机更新</a>
+    </div>
+  </div>
+  <!--NFUPD-END-->
+  <!--NFFR-BEGIN-->
+  <div class="card abfr" id="nffrcard">
+    <div class="k abt">恢复出厂设置</div>
+    <div class="abfrtip">清除全部设置与已安装的软件，设备将重启。此操作不可撤销，请提前备份。</div>
+    <div class="nfupbtns">
+      <a href="act:nfreset:confirm" class="bsbtn abfrc" id="nffrgo">恢复出厂设置</a>
+    </div>
+    <div class="nfupmsg" id="nffrmsg">点上方按钮进入二次确认</div>
+  </div>
+  <!--NFFR-END-->
+  {{TOAST}}
+</body>
+</html>

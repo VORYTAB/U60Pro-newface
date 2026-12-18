@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}} one">
+  {{STATUSBAR}}
+  <div class="ptitle"><b>网络</b><span class="pill {{SIGQC}}"><i></i>{{CMODE}} · {{WAN}}{{NETTAG}}</span></div>
+  <div class="card nfxd">
+    <div class="nfxdpeak"><span class="nfxdpk">峰值↓ <b>{{PEAKDN}}</b></span><span class="nfxdpk r">峰值↑ <b>{{PEAKUP}}</b></span></div>
+    <div class="nfxdring" id="nfxd-ring">
+      <div class="nfxdside l" id="nfxd-side-l"><span class="nfxdk">↓下行</span><span class="nfxdn">{{RXV}}</span><span class="nfxdu">{{RXU}}</span></div>
+      <div class="nfxdside r" id="nfxd-side-r"><span class="nfxdk">↑上行</span><span class="nfxdn">{{TXV}}</span><span class="nfxdu">{{TXU}}</span></div>
+    </div>
+  </div>
+  <div class="card nfx2">
+    <div class="nfx2h"><span class="nfx2t">5G信号</span><span class="nfx2s">{{QBARS}}</span></div>
+    <div class="nfx2r"><span class="nfx2k">信号强度</span><span class="nfx2b"><i class="{{SIGQC}}" style="width:{{RSRPW}}%"></i></span><span class="nfx2v">{{RSRPX}}<em>dBm</em></span></div>
+    <div class="nfx2r"><span class="nfx2k">信噪比</span><span class="nfx2b"><i class="{{SINRC}}" style="width:{{SINRW}}%"></i></span><span class="nfx2v">{{SINRX}}<em>dB</em></span></div>
+    <div class="nfx2r"><span class="nfx2k">RSRQ</span><span class="nfx2b"><i class="good" style="width:{{RSRQ_W}}%"></i></span><span class="nfx2v">{{RSRQ}}<em>dB</em></span></div>
+  </div>
+  <div class="card nfxc2">
+    <a href="act:sub:carriers.html" class="nfxll"><span class="nfxllk">频段 / 带宽 ›</span><span class="nfxllv">{{BANDSUM}}</span></a>
+    <div class="nfxll"><span class="nfxllk">ARFCN / PCI</span><span class="nfxllv">{{ARFCN}} · {{PCI}}</span></div>
+    <div class="nfxll"><span class="nfxllk">QCI / AMBR</span><span class="nfxllv">{{QCI}} · {{AMBR}}</span></div>
+    <div class="nfxll"><span class="nfxllk">延迟</span><span class="nfxllv">{{LATVAL}} ms</span></div>
+    <a href="act:sub:netmode.html" class="nfxll"><span class="nfxllk">选网 ›</span><span class="nfxllv">{{NETMODE}}</span></a>
+  </div>
+  <a href="act:sub:dataplan.html" class="card nfxq">
+    <div class="dphead"><span class="dphk">本月已用</span><span class="dphv">{{MONTHPCT2}}</span></div>
+    <div class="dpval"><span class="dpnum">{{MONTHVAL}}</span><span class="dpunit">{{MONTHUNIT}}</span></div>
+    {{MONTHBAR}}
+    <div class="dpweek"><span class="dpwk">本周</span><span class="dpwd">今日 {{DAYVOL}}</span></div>
+    {{WKBARS}}
+  </a>
+  <div class="duo">
+    <a href="act:sub:nbr.html" class="card half tl2"><span id="chev3" class="chev"></span><span class="et">附近基站</span><span class="k">邻区排行 · 可锁定</span></a>{{RESCUEENT}}
+  </div>
+  {{NEIGHBORCARDS}}
+  <div class="btns four"><a href="act:sub:lock.html" class="btn">锁频</a><a href="act:stpage" class="btn">测速</a><a href="act:sub:simslot.html" class="btn">卡槽</a><a href="act:sub:charts.html" class="btn">监控</a></div>
+  {{TOAST}}
+  <div class="pgpad"></div>
+  {{DOTS}}
+</body>

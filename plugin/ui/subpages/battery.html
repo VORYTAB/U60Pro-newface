@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}} one">
+  {{STATUSBAR}}
+  <div class="subtop"><a href="act:backfunc" id="bk" class="bk"></a><a href="act:backfunc" class="tl">电池与充电</a></div>
+  <div class="card bhero">
+    <div class="bst"><b>{{BST1}}</b><span class="k">{{BST2}}</span></div>
+    <div class="n bbig">{{BPCT}}<span class="u">%</span></div>
+    <div class="bar nfb"><i class="{{CAPTIER}}" style="width:{{BBAR}}%"></i></div>
+    <div class="b3"><div class="kc"><span class="k">输入</span><span class="v n">{{BIN}}</span></div><div class="kc"><span class="k">温度</span><span class="v n">{{BTMP}}</span></div><div class="kc"><span class="k">健康/循环</span><span class="v n">{{BHL}}</span></div></div>
+    <div class="b3"><div class="kc"><span class="k">充电器</span><span class="v n">{{CHGIN}}</span></div><div class="kc"><span class="k">电池电流</span><span class="v n">{{BCUR}}</span></div><div class="kc"><span class="k">温控</span><span class="v n">{{BTMP}}</span></div></div>
+    <div class="k cbl">{{BPEAK}}</div>
+  </div>
+  <a href="act:dps" class="card tgw"><span class="sw {{DPSCLASS}}"><span class="kn"></span></span><span class="tl">直供电</span><span class="k">{{DPSSUB}}</span></a>
+  <div class="card bset">
+    <div class="cstp"><span class="cstl">充电上限</span><a href="act:chgcap:{{CAPDEC}}" class="cstb{{CAPDECX}}">－</a><span class="cstv{{CAPVX}}">{{CAPV}}</span><a href="act:chgcap:{{CAPINC}}" class="cstb{{CAPINCX}}">＋</a></div>
+    <div class="cbar"><i class="lv {{CAPTIER}}" style="width:{{BBAR}}%"></i><i class="cp{{CAPMK}}" style="left:{{CPPOS}}%"></i></div>
+    <div class="k cbl"><span class="r">{{CAPR}}</span>电量 {{BPCT}}%</div>
+  </div>
+  <div class="card bset">
+    <div class="cstp"><span class="cstl">充电限流</span><a href="act:chgcur:{{CURDEC}}" class="cstb{{CURDECX}}">－</a><span class="cstv{{CURVX}}">{{CURV}}</span><a href="act:chgcur:{{CURINC}}" class="cstb{{CURINCX}}">＋</a></div>
+    <div class="k cbl">电流越小越凉快，充得越慢</div>
+  </div>
+  {{TOAST}}
+  <div class="pgpad"></div>
+</body>
+</html>

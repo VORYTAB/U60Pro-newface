@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}} ctl">
+  {{STATUSBAR}}
+  <div class="ptitle"><b>控制中心</b></div>
+  <div class="tiles">
+    <a href="act:sub:battery.html" class="card tile"><span class="th">电池与充电</span><span class="ts">{{BATTILE}}</span></a>
+    <a href="act:sub:finddevice.html" class="card tile"><span class="th">查找设备</span><span class="ts">绑定码 · 位置同步</span></a>
+    <a href="act:stpage" class="card tile"><span class="th">测速</span><span class="ts">{{STTILE}}</span></a>
+    <a href="act:sub:sms.html" class="card tile"><span class="th">{{SMSBADGE}}短信</span><span class="ts">{{SMSLAST}}</span></a>
+    <a href="act:sub:atcmd.html" class="card tile"><span class="th">AT 指令</span><span class="ts">{{ATREADY}}</span></a>
+    <a href="act:sub:imei.html" class="card tile"><span class="th">改串工具</span><span class="ts">IMEI 查询 / 一键改串</span></a>
+    {{RLTILE}}
+    {{UPLINKTILE}}
+    {{TZTILE}}
+    {{WMROW}}
+  </div>
+  <div class="quick {{QUICKCLS}}">
+    <a href="act:mobdata" class="card tile qkt"><span class="k">移动数据</span><span class="sw {{MOBCLASS}}"><span class="kn"></span></span></a>
+    <a href="act:dps" class="card tile qkt"><span class="k">直供电</span><span class="sw {{DPSCLASS}}"><span class="kn"></span></span></a>
+    <a href="act:usbnet" class="card tile qkt"><span class="k">USB网络</span><span class="sw {{USBNETCLASS}}"><span class="kn"></span></span></a>
+    <a href="act:usbmode" class="card tile qkt hasst"><span class="k">USB模式</span><span class="ts">{{ADBSTATE}}</span></a>
+    {{LOCKTILE}}
+    {{MEMTILE}}
+  </div>
+  {{DEVBAR}}
+  {{TOAST}}{{MOBDLG}}{{MEMDLG}}
+  <div class="pgpad"></div>
+  {{DOTS}}
+</body>
+</html>

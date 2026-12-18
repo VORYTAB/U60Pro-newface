@@ -1,0 +1,50 @@
+/* ===== v0.6.17 追加：广告拦截页按钮修复（防护规则大按钮贴合文字 + 暂停档位不溢出） ===== */
+/* ----------------------------------------------------------------------------
+ * v0.6.17 追加：防护规则卡「开启拦截 / 关闭拦截」主按钮改为贴合文字长度、居中
+ *
+ * 用户反馈（2026-11-01）：按钮铺满整行（width:100%）左右太长，希望宽度贴合文字。
+ *
+ * 根因回顾（一起修掉）：
+ *   .blc 基础规则带 margin-right:8px，v0.6.15 的 .adbar .blc.wide 只覆盖了
+ *   width 没清 margin，于是「width:100% + 8px」让按钮右侧顶出卡片 8px，
+ *   被 .card 的 overflow:hidden 裁成切平角的方框。
+ *
+ * 改法：
+ *   - width:100% 改成 inline-block + 左右 padding，宽度贴合文字
+ *     （4 字 × 14px ≈ 56px + 2×26px ≈ 108px）；
+ *   - .adbar 加 text-align:center，按钮水平居中；
+ *   - margin 清零，彻底避免 100%+margin 再溢出；
+ *   - 「开启拦截 / 关闭拦截」都是 4 字，切换时按钮宽度不跳。
+ * 选择器带 .card.adcen 前缀抬高特异性，确保压过 v0.6.15 的旧规则。
+ * -------------------------------------------------------------------------- */
+.card.adcen .adbar { display: block; font-size: 0; white-space: normal;
+    margin-top: 0; text-align: center; }
+.card.adcen .adbar .blc.wide { display: inline-block; box-sizing: border-box;
+    width: auto; min-width: 108px; margin: 0; padding: 0 26px;
+    height: 38px; line-height: 38px; text-align: center;
+    border-radius: 10px; font-size: 14px; text-decoration: none; }
+.card.adcen .adbar .blc.wide b { font-weight: 700; }
+.card.adcen .adbar .blc.narrow { display: inline-block; box-sizing: border-box;
+    width: 96px; height: 30px; line-height: 30px; padding: 0; margin: 0;
+    border-radius: 10px; text-align: center; font-size: 12px; text-decoration: none; }
+
+/* ----------------------------------------------------------------------------
+ * v0.6.17 追加：「暂停拦截」四档按钮不再溢出卡片右缘
+ *
+ *   卡片内可用宽 = 320 - 2×10(margin) - 2×14(padding) = 272px
+ *   原样式 4×64 + 3×6(margin-right) = 274px -> 超出 2px
+ *   因为 .adpbs 设了 white-space:nowrap，第 4 个「24小时」不换行，
+ *   直接溢出卡片右缘被裁掉一半。
+ *   修复：间距 6px -> 5px，4×64 + 3×5 = 271px，稳稳放得下。
+ * -------------------------------------------------------------------------- */
+.adpbs .adpb { margin-right: 5px; }
+.adpbs .adpb:last-child { margin-right: 0; }
+
+/* ----------------------------------------------------------------------------
+ * v0.6.17 追加：Mihomo 免流页两个按钮不再换行
+ *   .bl3 容器补 font-size:0（否则 inline-block 之间的 HTML 换行被当空格渲染），
+ *   并复位最后一个按钮的 margin-right。宽度仍 86px，2×86+9=181 < 272。
+ * -------------------------------------------------------------------------- */
+.bl3 { font-size: 0; }
+.bl3 .blc:last-child { margin-right: 0; }
+

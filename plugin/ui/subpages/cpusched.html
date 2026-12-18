@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}} one">
+  {{STATUSBAR}}
+  <div class="subtop"><a href="act:backfunc" id="bk" class="bk"></a><a href="act:backfunc" class="tl">CPU 温控调试</a></div>
+  <div class="card bhero">
+    <div class="bst"><b>当前调度</b><span class="k">{{CSCFG}}</span></div>
+    <div class="n bbig">{{CSCPU}}<span class="u">℃</span></div>
+    <div class="bar"><i class="{{CSCLASS}}" style="width:{{CSBAR}}%"></i></div>
+    <div class="b3"><div class="kc"><span class="k">CPU 温度</span><span class="v n">{{CSCPU}}</span></div><div class="kc"><span class="k">电池温度</span><span class="v n">{{CSBATT}}</span></div><div class="kc"><span class="k">频率</span><span class="v n">{{CSFREQ}}</span></div></div>
+    <div class="b3"><div class="kc"><span class="k">当前档位</span><span class="v n">{{CSACTIVE}}</span></div><div class="kc"><span class="k">调度器</span><span class="v n">{{CSGOV}}</span></div><div class="kc"><span class="k">状态</span><span class="v n">{{CSRUN}}</span></div></div>
+  </div>
+  <div class="card bset">
+    <div class="cstp"><span class="cstl">调度模式</span></div>
+    <div class="blg b5">
+      <a href="act:cpusched:mode:default" class="blc{{CSM_DEF}}"><b>默认</b><span>恢复基线</span></a>
+      <a href="act:cpusched:mode:powersave" class="blc{{CSM_PS}}"><b>省电</b><span>powersave</span></a>
+      <a href="act:cpusched:mode:standard" class="blc{{CSM_ST}}"><b>标准</b><span>schedutil</span></a>
+      <a href="act:cpusched:mode:performance" class="blc{{CSM_PERF}}"><b>性能</b><span>performance</span></a>
+      <a href="act:cpusched:mode:auto" class="blc{{CSM_AUTO}}"><b>自动</b><span>温控</span></a>
+    </div>
+    <div class="k cbl">模式由后台调度守护进程持续维护，切换后立即生效。</div>
+  </div>
+  <div class="card bset">
+    <div class="cstp"><span class="cstl">自动温控参数</span></div>
+    <div class="blg b5">
+      <a href="act:cpusched:rule:battery" class="blc{{CSR_BAT}}"><b>电池</b><span>仅电池温度</span></a>
+      <a href="act:cpusched:rule:cpu" class="blc{{CSR_CPU}}"><b>CPU</b><span>仅 CPU 温度</span></a>
+      <a href="act:cpusched:rule:both" class="blc{{CSR_BOTH}}"><b>双温</b><span>两者任一</span></a>
+    </div>
+    <div class="cstp"><span class="cstl">电池阈值</span><a href="act:cpusched:batt:-5" class="cstb">－</a><span class="cstv">{{CSBATT_LIM}}</span><a href="act:cpusched:batt:5" class="cstb">＋</a></div>
+    <div class="cstp"><span class="cstl">CPU 阈值</span><a href="act:cpusched:cpu:-5" class="cstb">－</a><span class="cstv">{{CSCPU_LIM}}</span><a href="act:cpusched:cpu:5" class="cstb">＋</a></div>
+    <div class="k cbl">自动模式下温度超过阈值降频，降温后自动恢复性能。</div>
+  </div>
+  <div class="card bset">
+    <div class="cstp"><span class="cstl">守护进程</span></div>
+    <div class="imact">
+      <a href="act:cpusched:start" class="go">启动</a>
+      <a href="act:cpusched:stop" class="fn">停止</a>
+      <a href="act:cpusched:restart" class="fn">重启</a>
+    </div>
+    <div class="k cbl">停止后不改变当前 CPU 调度，可随时重新启动。</div>
+  </div>  <div class="card bset">
+    <div class="cstp"><span class="cstl">CPU 占用修复</span></div>
+    <div class="imact">
+      <a href="act:cpusched:restart" class="go">立即清理</a>
+    </div>
+    <div class="k cbl">清理厂商 AT 测试进程 ds_atctrl_test 空转占用，降低 CPU 占用率；重启调度守护即触发，无需额外操作。</div>
+  </div>
+  {{CSTOAST}}
+  {{TOAST}}
+  <div class="pgpad"></div>
+</body>
+</html>

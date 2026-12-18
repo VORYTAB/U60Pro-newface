@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop"><a href="act:backfunc" id="bk" class="bk"></a><a href="act:backfunc" class="tl">改串工具</a></div>
+  <div class="card mon atcmd-card">
+    <div class="ml"><span class="k">当前 IMEI</span><div class="atval">{{IMEICUR}}</div></div>
+  </div>
+  <div class="card mon atcmd-quick">
+    <div class="atqtitle">快捷指令</div>
+    <div class="atqgrid">
+      <a href="act:imei:query" class="atq">查询串号</a>
+      <a href="act:imeiin:clr" class="atq">清空</a>
+      <a href="act:imeiin:del" class="atq">删除</a>
+      <a href="act:imei:write" class="atq">提交改串</a>
+    </div>
+  </div>
+  <div class="card mon atcmd-card">
+    <div class="ml"><span class="k">目标 IMEI</span><div class="atval">{{IMEIENTRY}}</div></div>
+    <div class="imhint {{IMEIHINTCLS}}">{{IMEIHINT}}</div>
+  </div>
+  <div class="card mon atcmd-kbd">
+    <div class="atkrow">
+      <a href="act:imeiin:clr" class="atk fn">清空</a>
+      <a href="act:imeiin:del" class="atk fn">删除</a>
+      <a href="act:imei:write" class="atk go">提交</a>
+    </div>
+    <div class="atkpgrid">
+      <a href="act:imeiin:1" class="atk">1</a><a href="act:imeiin:2" class="atk">2</a><a href="act:imeiin:3" class="atk">3</a><a href="act:imeiin:4" class="atk">4</a><a href="act:imeiin:5" class="atk">5</a>
+      <a href="act:imeiin:6" class="atk">6</a><a href="act:imeiin:7" class="atk">7</a><a href="act:imeiin:8" class="atk">8</a><a href="act:imeiin:9" class="atk">9</a><a href="act:imeiin:0" class="atk">0</a>
+    </div>
+  </div>
+  <div class="immsg atresp">{{IMEIMSG}}</div>
+  <div class="pgpad"></div>
+</body>
+</html>

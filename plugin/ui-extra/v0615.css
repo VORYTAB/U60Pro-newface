@@ -1,0 +1,36 @@
+/* ===== v0.6.15 追加：广告拦截页「规则源开关 + 关闭拦截大按钮」 ===== */
+/* ----------------------------------------------------------------------------
+ * 规则源管理（四源各自独立开关，与后台「广告拦截」共用同一份名单）
+ *   .adsr   一行          .adsn2 源名          .adsc 规则数
+ *   .adsw   右侧小按钮（on=当前已启用→点它停用；off=当前已停用→点它启用）
+ *   .adsub2 章节标题旁的次要说明
+ * -------------------------------------------------------------------------- */
+.adsr { display: block; position: relative; height: 34px;
+    border-bottom: 1px solid rgba(127,127,127,.13); padding: 0 8px; }
+.adsr:last-of-type { border-bottom: none; }
+.adsr.dim .adsn2 { opacity: .48; }
+.adsr .adsn2 { display: inline-block; font-size: 12.5px; line-height: 34px; vertical-align: top; }
+.adsr .adsc { display: inline-block; margin-left: 7px; font-size: 10px; line-height: 15px;
+    vertical-align: 9px; }
+body.dark  .adsr .adsc { color: #7f8a99; } body.light .adsr .adsc { color: #6b7482; }
+.adsr .adsw { position: absolute; right: 8px; top: 5px; display: block; box-sizing: border-box;
+    width: 52px; height: 24px; line-height: 24px; text-align: center; border-radius: 8px;
+    font-size: 11.5px; text-decoration: none; }
+body.dark  .adsr .adsw.on  { background: rgba(242,193,78,.16); border: 1px solid rgba(242,193,78,.42); color: #f2c14e; }
+body.light .adsr .adsw.on  { background: rgba(200,140,0,.10);  border: 1px solid rgba(200,140,0,.38);  color: #9a6a00; }
+body.dark  .adsr .adsw.off { background: rgba(76,196,106,.16); border: 1px solid rgba(76,196,106,.42); color: #4cc46a; }
+body.light .adsr .adsw.off { background: rgba(18,161,80,.10);  border: 1px solid rgba(18,161,80,.38);  color: #12a150; }
+.adsect .adsub2 { font-weight: 400; font-size: 11px; }
+body.dark  .adsect .adsub2 { color: inherit; opacity: .55; } body.light .adsect .adsub2 { color: #5d6673; }
+
+/* ----------------------------------------------------------------------------
+ * 「关闭拦截 / 开启拦截」大按钮（防护规则卡里，主操作）
+ *   复用后台的 .blc 风格，但用 .wide 铺满一行、字号加大、颜色随开关状态变。
+ * -------------------------------------------------------------------------- */
+.adbar { display: block; font-size: 0; }
+.adbar .blc.wide { display: block; box-sizing: border-box; width: 100%; height: 38px;
+    line-height: 38px; text-align: center; border-radius: 10px; font-size: 14px;
+    text-decoration: none; }
+.adbar .blc.wide b { font-weight: 700; }
+body.dark  .adbar .blc.wide { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); color: #f1f3f6; }
+body.light .adbar .blc.wide { background: rgba(255,255,255,.65); border: 1px solid rgba(20,30,50,.13); color: inherit; }

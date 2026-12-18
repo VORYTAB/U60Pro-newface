@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}} one">
+  {{STATUSBAR}}
+  <div class="subtop"><a href="act:backfunc" id="bk" class="bk"></a><a href="act:backfunc" class="tl">查找设备</a></div>
+
+  <div class="card fdhero">
+    <div class="fdk">设备所在位置</div>
+    <div class="fdcity" id="fdcity">位置未同步</div>
+    <div class="fdcoord">—</div>
+    <div class="fdbadge">— · — · —</div>
+    <div class="fdstat wait">等待后台同步位置 · 更新于 —</div>
+    <div class="fdstat">等待后台同步位置</div>
+  </div>
+
+  <div class="card fdc">
+    <div class="fdt">接入基站</div>
+    <div class="fdr"><span class="k">Cell ID</span><span class="v">—<i class="fx"></i></span></div>
+    <div class="fdr"><span class="k">TAC</span><span class="v">—</span></div>
+    <div class="fdr"><span class="k">PCI</span><span class="v">—</span></div>
+    <div class="fdr"><span class="k">频段 / 信号</span><span class="v">— · — dBm · 未知</span></div>
+    <div class="fdr"><span class="k">制式</span><span class="v">—</span></div>
+  </div>
+
+  <a href="act:sub:finddevice.html" class="card tgw fdrl"><span class="tl">刷新位置</span><span class="k">重新读取</span><span class="dv">›</span></a>
+
+  <div class="card fdbindcard">
+    <div class="fdbq" id="qrbind"></div>
+    <div class="fdbt">
+      <div class="fdnt">手机扫码绑定</div>
+      <div class="k">扫码即绑定这台手机，随时看实时位置并可导航</div>
+      <div class="fdbk">未生成</div>
+      <div class="k fdk2">绑定码 未生成 · 换上手机重扫即可</div>
+    </div>
+  </div>
+  <div class="card fdn">
+    <div class="fdnt">说明</div>
+    <div class="k">· 位置来自后台定位服务，无卫星信号时自动用基站估算。</div>
+    <div class="k">· 本机 GPS 未对上层开放，当前无法给出卫星坐标。</div>
+    <div class="k">· 手机扫码即绑定，绑定后随时看实时位置、一键导航。</div>
+  </div>
+
+  {{TOAST}}
+  <div class="pgpad"></div>
+</body>
+</html>

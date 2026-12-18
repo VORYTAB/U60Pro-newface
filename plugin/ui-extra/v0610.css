@@ -1,0 +1,14 @@
+/* ===== v0.6.10 追加：入口卡浮动残留源头根治 + 固定高度裁切 ===== */
+/* 本文件从 v0.6.4 起被追加过三代样式，.adent .adar 原先在旧段落里写着
+ * `float: right; margin-top: -20px`（浮动 + 负 margin）。v0.6.9 只在文件末尾
+ * 用同权重选择器覆盖，靠「样式表顺序后者胜出」生效；一旦 litehtml 的选择器
+ * 排序与预期不一致，旧的浮动写法就会重新生效，卡片左下角便又冒出孤立字符
+ * 方块、三行文字重新错位。v0.6.10 已把旧段落改为绝对定位（源头根治），
+ * 这里既给旧设备补齐同一套声明，也作兜底，确保将来再追加样式也不会把浮动
+ * 带回来。 */
+.adent .adar { float: none; margin: 0; position: absolute; right: 14px; top: 10px;
+               font-size: 15px; line-height: 20px; opacity: .55; }
+/* 卡片固定 40px 高，兜住任何溢出行盒，杜绝左下角杂散字符方块 */
+.card.adent { height: 40px; overflow: hidden; }
+.card.adent > .adet { display: block; }
+

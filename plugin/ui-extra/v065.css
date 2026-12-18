@@ -1,0 +1,16 @@
+/* ===== v0.6.5 追加：屏幕端「Mihomo 免流」入口 + 启动/停止/重启三按钮 ===== */
+/* 入口卡片复用 v0.6.4 的 .card.adent / .adr 样式，这里只补子页 mihomo.html 的按钮：
+ * 卡片内宽约 268px，窄按钮 74+6=80px ×3 = 240px，正好一行排得下。
+ * 注意：light 主题下 v0.6.4 的 body.light .card.adcfg .blc 权重更高，所以
+ * .narrow / .warn 必须各补一条 light 版，否则窄按钮会被还原成 96px 而换行。 */
+.card.adcfg .blc.narrow { width: 82px; min-width: 0; height: 30px; line-height: 30px; padding: 0; margin-right: 6px; }
+body.light .card.adcfg .blc.narrow { width: 82px; min-width: 0; height: 30px; line-height: 30px; padding: 0; margin-right: 6px; }
+.card.adcfg .blc.warn { background: rgba(245,108,108,.20); border: 1px solid rgba(245,108,108,.42); color: #ffb4b4; }
+body.light .card.adcfg .blc.warn { background: rgba(245,108,108,.14); border: 1px solid rgba(245,108,108,.38); color: #c0392b; }
+
+/* ===== v0.6.6 追加：入口卡片的 <a> 必须显式声明为块级 ===== */
+/* 只写 .card.adent{display:block} 时 litehtml 会把含块级子元素的 <a> 当行内元素拆匿名块，
+   卡片上会多出一个字符（屏幕左下角那个「1」）。官方界面里每个
+   a.card.* 都有一条 a.card.*{display:block}，这里照做。 */
+a.card.adent { display: block; }
+

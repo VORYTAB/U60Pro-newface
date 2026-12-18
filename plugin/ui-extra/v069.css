@@ -1,0 +1,23 @@
+/* ===== v0.6.9 追加：入口卡片左下角杂散字符 + 文字错位（根治） ===== */
+/* 现象：WiFi 页「广告拦截 / Mihomo 免流」卡片左下角多出一个孤立字符方块，
+ *       同一张卡里的「广告拦截  四源防护  ›」三行文字互相错位。
+ * 真因：这两张卡用的是 <a class="adar"> 上的 float:right + margin-top:-20px。
+ *       litehtml 对负 margin 的浮动元素支持不完整：浮动框被挤出 .adet 的
+ *       22px 行盒后，它所在的匿名块不会被回收，于是把这个「孤儿行盒」画到
+ *       卡片左下角 —— 就是那个多出来的字符；同时浮动高度参与父块计算，
+ *       把后面两行文字顶得上下不齐（错位）。
+ *       v0.6.6 / v0.6.8 只改了卡片的父子结构（div.card + a.adet），没动这个
+ *       浮动，所以两次都没修掉。
+ * 修法：照搬同页已长期稳定工作的中继入口卡 .rlent 的写法 —— 容器
+ *       position:relative + font-size:0 消除行内块间隙，右箭头改
+ *       position:absolute 定位，彻底不用 float 和负 margin。 */
+.card.adent { display: block; height: 40px; position: relative; padding: 0;
+              font-size: 0; white-space: nowrap; }
+.adent .adet { display: block; font-size: 15px; height: 22px; line-height: 22px;
+               text-decoration: none; color: inherit; }
+.adent .adt  { font-size: 15px; }
+.adent .ads  { font-size: 12px; margin-left: 8px; }
+.adent .adar { position: absolute; right: 14px; top: 10px;
+               font-size: 15px; line-height: 20px; opacity: .55;
+               float: none; margin-top: 0; }
+

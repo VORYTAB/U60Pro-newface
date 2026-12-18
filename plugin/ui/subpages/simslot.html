@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop"><a href="act:backfunc" id="bk" class="bk"></a><a href="act:backfunc" class="tl">SIM卡</a></div>
+  <div class="card tgw simdual"><a href="act:simdual" class="sw off"><span class="kn"></span></a><span class="tl">双卡双待</span><span class="k">只用卡槽1，另一张卡不待机</span></div>
+  <div class="simrow"><div class="card simcard active">
+  <div class="simhd"><b>卡槽1</b><span class="simtag on">在用</span></div>
+  <div class="simkind">实体卡</div>
+  <div class="simop">移动</div>
+  <div class="simnet"><span class="simnt">5G SA</span></div>
+  <div class="simnow">使用中</div>
+</div><a href="act:simsw:2" class="card simcard simlink">
+  <div class="simhd"><b>卡槽2</b><span class="simtag off">待激活</span></div>
+  <div class="simkind">内置卡</div>
+  <div class="simop dim">点击切换尝试</div>
+  <div class="simnet"><span class="simnt">&nbsp;</span></div>
+  <div class="simhint">点此切换 &rsaquo;</div>
+</a></div>
+  
+  <a href="act:sub:netmode.html" class="card tgw simnet2"><span class="tl">网络模式</span><span class="k">当前 5G SA · 点这里换模式</span><span class="dv">›</span></a>
+  <div class="k simfoot">移动网络新开约 20 秒，WiFi 不受影响</div>
+  {{TOAST}}
+  <div class="pgpad"></div>
+</body>
+</html>

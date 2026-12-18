@@ -1,0 +1,64 @@
+/* ==== NF-HSRDET v0.4.1 ==== */
+/* 高铁模式详情页（ui/subpages/hsrdetail.html）
+ * 只描述事实、不吹效果：内核支持什么就写什么。
+ * 全部用现有卡片体系 + float 三栏，不引入 position:fixed/transform，
+ * 因为屏幕用 litehtml，这两样都不支持（项目里反复踩过）。 */
+
+.card.hsrd-hero { padding: 10px 14px 12px; }
+.hsrd-state { font-size: 20px; line-height: 26px; font-weight: 700; }
+.hsrd-sub { font-size: 12px; line-height: 17px; margin-top: 3px; opacity: .66; }
+.hsrd-badge {
+    display: inline-block; font-size: 11px; line-height: 18px;
+    padding: 0 8px; border-radius: 9px; margin-left: 6px;
+    vertical-align: 3px;
+}
+body.dark .hsrd-badge { background: rgba(31,181,186,.20); color: #7fe3e6; }
+body.light .hsrd-badge { background: rgba(0,140,145,.14); color: #0b6f72; }
+body.dark .hsrd-badge.warn { background: rgba(230,160,60,.20); color: #f0c179; }
+body.light .hsrd-badge.warn { background: rgba(190,120,20,.14); color: #96620c; }
+
+/* 生效项数进度：同色渐变，无灰色轨道 */
+.hsrd-bar { height: 6px; border-radius: 3px; margin-top: 9px; overflow: hidden; }
+body.dark .hsrd-bar { background: rgba(255,255,255,.10); }
+body.light .hsrd-bar { background: rgba(0,0,0,.07); }
+.hsrd-fill { height: 6px; border-radius: 3px; }
+body.dark .hsrd-fill { background: linear-gradient(90deg, #17858a, #4fd6db); }
+body.light .hsrd-fill { background: linear-gradient(90deg, #0d8e93, #35b8bd); }
+.hsrd-bartx { font-size: 11px; line-height: 16px; margin-top: 5px; opacity: .62; }
+
+/* 键值行 */
+.hsrd-row {
+    display: block; overflow: hidden;
+    font-size: 13px; line-height: 30px;
+    border-bottom: 1px solid rgba(128,128,128,.12);
+}
+.hsrd-row .n { float: left; opacity: .82; }
+.hsrd-row .v { float: right; font-weight: 600; }
+body.dark .hsrd-row .v.ok { color: #4fd6db; }
+body.light .hsrd-row .v.ok { color: #0d8e93; }
+.hsrd-row .v.no { opacity: .5; }
+
+.hsrd-sect { font-size: 12px; line-height: 18px; padding: 0 2px; margin-bottom: 2px; opacity: .6; }
+.hsrd-tip {
+    font-size: 11px; line-height: 17px; padding: 0 14px;
+    margin-top: 8px; opacity: .58;
+}
+
+/* ---- 实时网络三格（延迟 / 丢包 / 抖动）---- */
+.card.hsrq { padding: 10px 8px 11px; }
+.hsrq-hd { height: 20px; line-height: 20px; padding: 0 6px; overflow: hidden; }
+.hsrq-t { float: left; font-size: 13px; font-weight: 600; }
+.hsrq-s { float: right; font-size: 11px; opacity: .62; }
+body.dark .hsrq-s { color: #4fd6db; }
+body.light .hsrq-s { color: #0d8e93; }
+
+.hsrq-row { margin-top: 6px; font-size: 0; white-space: nowrap; }
+.hsrq-c {
+    display: inline-block; width: 33.3%; text-align: center;
+    vertical-align: top;
+}
+.hsrq-v { display: block; font-size: 22px; line-height: 28px; font-weight: 700; }
+.hsrq-u { font-size: 12px; font-weight: 600; margin-left: 1px; opacity: .7; }
+.hsrq-l { display: block; font-size: 11px; line-height: 16px; opacity: .58; }
+/* 三格之间加细分隔线，用后一格左侧边框实现，不额外加元素 */
+.hsrq-c + .hsrq-c { border-left: 1px solid rgba(128,128,128,.14); }

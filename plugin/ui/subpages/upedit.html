@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}} one wifi">
+  {{STATUSBAR}}
+  <div class="subtop"><a href="act:backfunc" id="bk" class="bk"></a><a href="act:backfunc" class="tl">手动添加</a></div>
+  <div class="card rlcfg">
+    <div class="rlet">上游 Wi-Fi 信息</div>
+    <div class="rlfl {{RLFS0}}"><a href="act:rlfield:0" class="rlfw"><span class="k">Wi-Fi 名称</span><span class="rlfv">{{RLSSID}}</span></a></div>
+    <div class="rlfl {{RLFS1}}"><a href="act:rlfield:1" class="rlfw"><span class="k">密码</span><span class="rlfv dim">{{RLPASS}}</span></a></div>
+    <div class="rlsecrow">
+      <a href="act:rlsec:0" class="blc {{RLSC0}}">开放</a>
+      <a href="act:rlsec:1" class="blc {{RLSC1}}">WPA2</a>
+      <a href="act:rlsec:2" class="blc {{RLSC2}}">WPA3</a>
+      <a href="act:rlsec:3" class="blc {{RLSC3}}">混合</a>
+    </div>
+  </div>
+  <div class="card rlkbd">{{RLKEYS}}</div>
+  <a href="act:rlsave" class="card resetbtn2 rlgo2">保存并连接</a>
+  {{TOAST}}
+<div class="pgpad"></div>
+</body>
+</html>
